@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعدادات - تبديل البطاقات</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color:#e63946;
+            --primary-light:#e63946;
+            --primary-dark: #d32f2f;
+            --white-color: #FFFFFF;
+            --light-gray-color: #f5f5f5;
+            --dark-gray-color: #333;
+            --text-gray: #666;
+            --nav-bg-color: #ffffff;
+            --nav-border-color: #f0f0f0;
+            --card-red: #e63946;
+            --card-red-dark: #d32f2f;
+            --success-color: #28a745;
+            --error-color: #ff3b30;
+        }
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            padding-bottom: 90px;
+        }
+        
+        /* الحاوية الرئيسية */
+        .main-container {
+            display: flex;
+            width: 100%;
+            max-width: 1200px;
+            height: 85vh;
+            gap: 20px;
+        }
+        
+        /* الكارد الأحمر (الجهة اليمنى) - مع صورة ثابتة */
+        .red-card {
+            flex: 1;
+            background: linear-gradient(to bottom, var(--card-red), var(--card-red-dark));
+            border-radius: 25px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(230, 57, 70, 0.3);
+            min-width: 0;
+            position: relative;
+        }
+        
+        .red-card-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            color: white;
+            text-align: center;
+            height: 100%;
+        }
+        
+        .image-container {
+            width: 100%;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: none;
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* كارد الإعدادات (الجهة اليسرى) */
+        .settings-card {
+            flex: 1;
+            background-color: var(--white-color);
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(255, 59, 48, 0.2);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+        
+        .card-header {
+            background: linear-gradient(to right, var(--primary-color), var(--primary-light));
+            padding: 30px;
+            text-align: center;
+            color: var(--white-color);
+            position: relative;
+        }
+        
+        .card-header h1 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .user-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .user-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            object-fit: cover;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .user-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .avatar-placeholder {
+            font-size: 35px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* أيقونة رفع الصورة على الأفاتار */
+        .avatar-upload-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            background-color: var(--primary-color);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            z-index: 10;
+        }
+        
+        .avatar-upload-overlay:hover {
+            background-color: var(--primary-dark);
+            transform: scale(1.1);
+        }
+        
+        .avatar-upload-overlay i {
+            font-size: 14px;
+        }
+        
+        .user-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+        
+        .settings-list {
+            padding: 20px 0;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .settings-item {
+            display: flex;
+            align-items: center;
+            padding: 18px 25px;
+            border-bottom: 1px solid var(--light-gray-color);
+            text-decoration: none;
+            color: var(--dark-gray-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .settings-item:last-child {
+            border-bottom: none;
+        }
+        
+        .settings-item:hover {
+            background-color: var(--light-gray-color);
+        }
+        
+        .settings-item i {
+            font-size: 20px;
+            color: var(--primary-color);
+            width: 25px;
+            margin-left: 15px;
+        }
+        
+        .item-content {
+            flex: 1;
+        }
+        
+        .item-content h3 {
+            font-size: 16px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+        
+        .item-content p {
+            font-size: 13px;
+            color: var(--text-gray);
+            margin: 0;
+        }
+        
+        .item-arrow {
+            color: #ccc;
+            font-size: 16px;
+        }
+        
+        .logout-btn {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 12px 25px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        .logout-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+        
+        .logout-item {
+            color: var(--primary-color) !important;
+        }
+        
+        .logout-item i {
+            color: var(--primary-color) !important;
+        }
+        
+        /* ===== أنماط التحقق من صحة المدخلات ===== */
+        .input-field {
+            position: relative;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        
+        .input-field.invalid input {
+            border-color: var(--error-color) !important;
+            background-color: rgba(255, 59, 48, 0.05);
+        }
+        
+        .input-field.valid input {
+            border-color: var(--success-color) !important;
+        }
+        
+        .error-message {
+            color: var(--error-color);
+            font-size: 12px;
+            margin-top: 5px;
+            text-align: right;
+            display: none;
+            font-weight: 500;
+        }
+        
+        .input-field.invalid .error-message {
+            display: block;
+        }
+        
+        .input-field i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--card-red);
+            font-size: 16px;
+            z-index: 1;
+        }
+        
+        .input-field input {
+            width: 100%;
+            padding: 12px 40px 12px 15px;
+            border: 2px solid #f0f0f0;
+            border-radius: 0;
+            font-family: 'Cairo', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .input-field input:focus {
+            outline: none;
+            border-color: var(--card-red);
+            box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.1);
+        }
+        
+        .red-auth-card .input-field input {
+            background: rgba(255,255,255,0.9);
+        }
+        
+        /* ===== شريط التنقل السفلي ===== */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: white;
+            border-top: 1px solid #e5e5e5;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 65px;
+            padding: 0 8px;
+            z-index: 100;
+            box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.05);
+            left: 0;
+            right: 0;
+        }
+
+        .nav-horizontal {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-item {
+            text-align: center;
+            flex: 1;
+            padding: 0;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 80%;
+            width: 30%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            margin: 0 4px;
+            color: #888;
+            background-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item i,
+        .nav-item span {
+            display: block !important;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-text {
+            font-size: 0.7rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            z-index: 2;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(220, 38, 38, 0.08);
+            transform: translate(-50%, -50%);
+            transition: width 0.4s ease, height 0.4s ease;
+            z-index: 1;
+        }
+
+        .nav-item:active::before {
+            width: 90px;
+            height: 120px;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: rgba(0, 0, 0, 0.02);
+            color: #666;
+            transform: translateY(-1px);
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)) !important;
+            color: white !important;
+            box-shadow: 0 -1px -3px rgba(220, 38, 38, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active .nav-icon {
+            color: white !important;
+            transform: scale(1.05);
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
+        }
+
+        .nav-item.active .nav-text {
+            color: white !important;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .nav-item:active {
+            transform: scale(0.96) translateY(-1px);
+            transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(45deg, 
+                rgba(255, 255, 255, 0.08), 
+                rgba(255, 255, 255, 0.12), 
+                rgba(255, 255, 255, 0.08));
+            border-radius: 13px;
+            z-index: 0;
+            animation: shine 3s infinite;
+            opacity: 0.4;
+        }
+
+        @keyframes shine {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        @media (min-width: 1200px) {
+            .bottom-nav {
+                height: 70px;
+                padding: 0 12px;
+            }
+            
+            .nav-item {
+                margin: 0 6px;
+                border-radius: 14px;
+                height: 82%;
+            }
+            
+            .nav-icon {
+                font-size: 1.3rem;
+                margin-bottom: 4px;
+            }
+            
+            .nav-text {
+                font-size: 0.75rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .bottom-nav {
+                height: 60px;
+                padding: 0 4px;
+            }
+            
+            .nav-item {
+                margin: 0 2px;
+                border-radius: 10px;
+                height: 75%;
+            }
+            
+            .nav-icon {
+                font-size: 1rem;
+                margin-bottom: 2px;
+            }
+            
+            .nav-text {
+                font-size: 0.6rem;
+            }
+        }
+        
+        /* ===== نافذة منبثقة مع بطاقتين منفصلتين (حواف حادة) وتأثير التضليل ===== */
+        .account-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            /* إضافة تأثير الضبابية للخلفية */
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            width: 100%;
+            max-width: 1000px;
+            background-color: transparent;
+            position: relative;
+            min-height: 600px;
+        }
+        
+        .close-modal-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: white;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--card-red);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+        
+        .close-modal-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .cards-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            min-height: 600px;
+        }
+        
+        .auth-card {
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+            display: flex;
+            background: white;
+        }
+        
+        .white-auth-card {
+            background: white;
+            z-index: 2;
+            left: 50%;
+            transform: translateX(0);
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .red-auth-card {
+            background: linear-gradient(135deg, var(--card-red), var(--card-red-dark));
+            z-index: 1;
+            left: 0;
+            color: white;
+        }
+        
+        .cards-container.switched .white-auth-card {
+            left: 0;
+        }
+        
+        .cards-container.switched .red-auth-card {
+            left: 50%;
+        }
+        
+        .auth-card-content {
+            padding: 50px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            height: 100%;
+            width: 100%;
+        }
+        
+        .title {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .subtitle {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .text {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .action-btn {
+            background: transparent;
+            border: 2px solid currentColor;
+            color: inherit;
+            padding: 12px 40px;
+            border-radius: 0;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+            width: fit-content;
+        }
+        
+        .action-btn:hover {
+            background: currentColor;
+            color: var(--card-red);
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .white-auth-card .action-btn:hover {
+            background: var(--card-red);
+            color: white;
+            border-color: var(--card-red);
+        }
+        
+        .form-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: var(--dark-gray-color);
+        }
+        
+        .red-auth-card .form-title {
+            color: white;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .social-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 0;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+        
+        .fa-facebook-f { color: #3b5998; }
+        .fa-google-plus-g { color: #db4a39; }
+        .fa-linkedin-in { color: #0077b5; }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+            width: 100%;
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #eee;
+            z-index: 1;
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            color: #666;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .red-auth-card .divider span {
+            background: var(--card-red);
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .red-auth-card .divider::before {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--card-red), var(--card-red-dark));
+            color: white;
+            border: none;
+            border-radius: 0;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 15px;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.4);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .submit-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            font-size: 13px;
+            width: 100%;
+        }
+        
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #666;
+        }
+        
+        .red-auth-card .remember-me {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        .forgot-password {
+            color: var(--card-red);
+            text-decoration: none;
+        }
+        
+        .red-auth-card .forgot-password {
+            color: white;
+            text-decoration: underline;
+        }
+        
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                height: auto;
+                gap: 15px;
+            }
+            
+            .cards-container {
+                height: auto;
+                min-height: 1000px;
+                position: relative;
+            }
+            
+            .auth-card {
+                position: relative;
+                width: 100% !important;
+                left: 0 !important;
+                height: auto;
+                margin-bottom: 20px;
+                transform: none !important;
+            }
+            
+            .cards-container.switched .auth-card {
+                left: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- الكارد الأحمر (الجهة اليمنى) - مع صورة تغطي الكارد بالكامل -->
+        <div class="red-card">
+            <div class="red-card-content">
+                <div class="image-container" id="redCardImage">
+                    <img src="login.svg" alt="صورة شخصية">
+                </div>
+            </div>
+        </div>
+        
+        <!-- كارد الإعدادات (الجهة اليسرى) -->
+        <div class="settings-card">
+            <div class="card-header">
+                <h1>الإعدادات</h1>
+                <div class="user-profile">
+                    <div class="user-avatar" id="userAvatar">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="avatar-upload-overlay" onclick="document.getElementById('avatarUpload').click()">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <input type="file" id="avatarUpload" accept="image/*" style="display: none;" onchange="uploadAvatarImage(event)">
+                    </div>
+                    <div class="user-name" id="userName">المستخدم</div>
+                </div>
+            </div>
+            
+            <div class="settings-list">
+                <div class="settings-item" id="appearanceItem">
+                    <i class="fas fa-palette"></i>
+                    <div class="item-content">
+                        <h3>المظهر العام</h3>
+                        <p>تغيير الثيمات والألوان</p>
+                    </div>
+                    <div class="item-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+                
+                <div class="settings-item" id="accountItem">
+                    <i class="fas fa-user-cog"></i>
+                    <div class="item-content">
+                        <h3>الحساب</h3>
+                        <p>تعديل بيانات الحساب والصورة</p>
+                    </div>
+                    <div class="item-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+                
+                <div class="settings-item logout-item" id="logoutItem">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <div class="item-content">
+                        <h3>تسجيل خروج</h3>
+                        <p>الخروج من حسابك</p>
+                    </div>
+                    <div class="item-arrow">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="padding: 20px 25px;">
+                <button class="logout-btn" id="logoutBtn">تسجيل الخروج</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة منبثقة مع بطاقتين منفصلتين (حواف حادة) وتأثير التضليل -->
+    <div class="account-modal" id="accountModal">
+        <div class="modal-content">
+            <button class="close-modal-btn" onclick="closeAccountModal()"><i class="fas fa-times"></i></button>
+            
+            <div class="cards-container" id="cardsContainer">
+                <!-- البطاقة البيضاء (افتراضياً على اليمين) - إنشاء حساب -->
+                <div class="auth-card white-auth-card" id="whiteAuthCard">
+                    <div class="auth-card-content">
+                        <div class="form-title">إنشاء حساب</div>
+                        
+                        <div class="social-icons">
+                            <div class="social-icon"><i class="fab fa-facebook-f"></i></div>
+                            <div class="social-icon"><i class="fab fa-google-plus-g"></i></div>
+                            <div class="social-icon"><i class="fab fa-linkedin-in"></i></div>
+                        </div>
+                        
+                        <div class="divider">
+                            <span>أو استخدم البريد الإلكتروني</span>
+                        </div>
+                        
+                        <div class="input-field" id="signupNameField">
+                            <i class="fas fa-user"></i>
+                            <input type="text" placeholder="الاسم" id="signupName">
+                        </div>
+                        
+                        <div class="input-field" id="signupEmailField">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="البريد الإلكتروني" id="signupEmail" oninput="validateSignupEmail()">
+                            <div class="error-message" id="signupEmailError">البريد الإلكتروني يجب أن يكون باللغة الإنجليزية ويحتوي على @ و . (مثال: name@domain.com)</div>
+                        </div>
+                        
+                        <div class="input-field" id="signupPasswordField">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="كلمة المرور" id="signupPassword" oninput="validateSignupPassword()">
+                            <div class="error-message" id="signupPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                        </div>
+                        
+                        <button class="submit-btn" id="signupBtn" onclick="handleSignUp()">إنشاء حساب</button>
+                    </div>
+                </div>
+                
+                <!-- البطاقة الحمراء (افتراضياً على اليسار) -->
+                <div class="auth-card red-auth-card" id="redAuthCard">
+                    <div class="auth-card-content">
+                        <div class="title">Emergency</div>
+                        <div class="subtitle">Welcome Back!</div>
+                        <div class="text">
+                            للبقاء على اتصال معنا<br>
+                            الرجاء تسجيل الدخول بمعلوماتك الشخصية
+                        </div>
+                        <button class="action-btn" onclick="switchToLogin()">تسجيل الدخول</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- البطاقتان الثانية (تظهر عند التبديل) - تسجيل الدخول -->
+            <div class="cards-container" id="loginCardsContainer" style="display: none;">
+                <!-- البطاقة الحمراء (الآن على اليمين) -->
+                <div class="auth-card red-auth-card" style="left: 50%;">
+                    <div class="auth-card-content">
+                        <div class="title">Emergency</div>
+                        <div class="subtitle">Create Account</div>
+                        <div class="text">
+                            ليس لديك حساب؟<br>
+                            قم بإنشاء حساب جديد
+                        </div>
+                        <button class="action-btn" onclick="switchToSignup()">إنشاء حساب</button>
+                    </div>
+                </div>
+                
+                <!-- البطاقة البيضاء (الآن على اليسار) - تسجيل الدخول -->
+                <div class="auth-card white-auth-card" style="left: 0;">
+                    <div class="auth-card-content">
+                        <div class="form-title">تسجيل الدخول</div>
+                        
+                        <div class="input-field" id="loginEmailField">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" placeholder="البريد الإلكتروني" id="loginEmail" oninput="validateLoginEmail()">
+                            <div class="error-message" id="loginEmailError">البريد الإلكتروني يجب أن يكون باللغة الإنجليزية ويحتوي على @ و .</div>
+                        </div>
+                        
+                        <div class="input-field" id="loginPasswordField">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" placeholder="كلمة المرور" id="loginPassword" oninput="validateLoginPassword()">
+                            <div class="error-message" id="loginPasswordError">كلمة المرور يجب أن تكون 8 أحرف على الأقل</div>
+                        </div>
+                        
+                        <div class="remember-forgot">
+                            <label class="remember-me">
+                                <input type="checkbox"> تذكرني
+                            </label>
+                            <a href="#" class="forgot-password">نسيت كلمة المرور؟</a>
+                        </div>
+                        
+                        <button class="submit-btn" id="loginBtn" onclick="handleLogin()">دخول</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- الشريط السفلي -->
+    <nav class="bottom-nav">
+        <div class="nav-horizontal">
+            <a href="home.html" class="nav-item" onclick="setActive(this)">
+                <i class="fas fa-home nav-icon"></i>
+                <span class="nav-text">الرئيسية</span>
+            </a>
+            
+            <a href="page_phone.html" class="nav-item" onclick="setActive(this)">
+                <i class="fas fa-address-book nav-icon"></i>
+                <span class="nav-text">جهات الاتصال</span>
+            </a>
+            
+            <a href="menu.html" class="nav-item" onclick="setActive(this)">
+                <i class="fas fa-th nav-icon"></i>
+                <span class="nav-text">التطبيقات</span>
+            </a>
+            
+            <div class="nav-item active" onclick="setActive(this); showAccountModal(event)">
+                <i class="fas fa-sliders-h nav-icon"></i>
+                <span class="nav-text">الإعدادات</span>
+            </div>
+        </div>
+    </nav>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const userAvatar = document.getElementById('userAvatar');
+            const userName = document.getElementById('userName');
+            const accountItem = document.getElementById('accountItem');
+            const logoutItem = document.getElementById('logoutItem');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            let userData = JSON.parse(localStorage.getItem('userData')) || {
+                username: 'المستخدم',
+                avatar: null
+            };
+            
+            function loadUserData() {
+                userName.textContent = userData.username;
+                
+                if (userData.avatar) {
+                    const avatarDiv = document.getElementById('userAvatar');
+                    avatarDiv.innerHTML = `<img src="${userData.avatar}" alt="صورة المستخدم">`;
+                    const uploadIcon = document.createElement('div');
+                    uploadIcon.className = 'avatar-upload-overlay';
+                    uploadIcon.setAttribute('onclick', 'document.getElementById("avatarUpload").click()');
+                    uploadIcon.innerHTML = '<i class="fas fa-camera"></i>';
+                    avatarDiv.appendChild(uploadIcon);
+                    
+                    const fileInput = document.createElement('input');
+                    fileInput.type = 'file';
+                    fileInput.id = 'avatarUpload';
+                    fileInput.accept = 'image/*';
+                    fileInput.style.display = 'none';
+                    fileInput.setAttribute('onchange', 'uploadAvatarImage(event)');
+                    avatarDiv.appendChild(fileInput);
+                } else {
+                    userAvatar.innerHTML = '<div class="avatar-placeholder"><i class="fas fa-user"></i></div>' +
+                        '<div class="avatar-upload-overlay" onclick="document.getElementById(\'avatarUpload\').click()">' +
+                        '<i class="fas fa-camera"></i></div>' +
+                        '<input type="file" id="avatarUpload" accept="image/*" style="display: none;" onchange="uploadAvatarImage(event)">';
+                }
+            }
+            
+            window.uploadAvatarImage = function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        userData.avatar = e.target.result;
+                        localStorage.setItem('userData', JSON.stringify(userData));
+                        loadUserData();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+            
+            if (accountItem) {
+                accountItem.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showAccountModal();
+                });
+            }
+            
+            function logout() {
+                if (confirm('هل أنت متأكد من أنك تريد تسجيل الخروج؟')) {
+                    localStorage.removeItem('userData');
+                    alert('تم تسجيل الخروج بنجاح');
+                    location.reload();
+                }
+            }
+            
+            if (logoutItem) {
+                logoutItem.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    logout();
+                });
+            }
+            
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', logout);
+            }
+            
+            loadUserData();
+        });
+
+        // ===== دوال التحقق من صحة المدخلات =====
+        
+        // التحقق من صحة البريد الإلكتروني
+        function validateEmail(email) {
+            // يجب أن يحتوي على @ و . ويكون باللغة الإنجليزية فقط
+            const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            return emailRegex.test(email);
+        }
+        
+        // التحقق من كلمة المرور (8 أحرف على الأقل)
+        function validatePassword(password) {
+            return password.length >= 8;
+        }
+        
+        // التحقق من البريد الإلكتروني في صفحة إنشاء الحساب
+        function validateSignupEmail() {
+            const emailInput = document.getElementById('signupEmail');
+            const emailField = document.getElementById('signupEmailField');
+            const email = emailInput.value.trim();
+            
+            if (email === '') {
+                emailField.classList.remove('valid', 'invalid');
+                return false;
+            }
+            
+            if (validateEmail(email)) {
+                emailField.classList.remove('invalid');
+                emailField.classList.add('valid');
+                return true;
+            } else {
+                emailField.classList.remove('valid');
+                emailField.classList.add('invalid');
+                return false;
+            }
+        }
+        
+        // التحقق من كلمة المرور في صفحة إنشاء الحساب
+        function validateSignupPassword() {
+            const passwordInput = document.getElementById('signupPassword');
+            const passwordField = document.getElementById('signupPasswordField');
+            const password = passwordInput.value;
+            
+            if (password === '') {
+                passwordField.classList.remove('valid', 'invalid');
+                return false;
+            }
+            
+            if (validatePassword(password)) {
+                passwordField.classList.remove('invalid');
+                passwordField.classList.add('valid');
+                return true;
+            } else {
+                passwordField.classList.remove('valid');
+                passwordField.classList.add('invalid');
+                return false;
+            }
+        }
+        
+        // التحقق من البريد الإلكتروني في صفحة تسجيل الدخول
+        function validateLoginEmail() {
+            const emailInput = document.getElementById('loginEmail');
+            const emailField = document.getElementById('loginEmailField');
+            const email = emailInput.value.trim();
+            
+            if (email === '') {
+                emailField.classList.remove('valid', 'invalid');
+                return false;
+            }
+            
+            if (validateEmail(email)) {
+                emailField.classList.remove('invalid');
+                emailField.classList.add('valid');
+                return true;
+            } else {
+                emailField.classList.remove('valid');
+                emailField.classList.add('invalid');
+                return false;
+            }
+        }
+        
+        // التحقق من كلمة المرور في صفحة تسجيل الدخول
+        function validateLoginPassword() {
+            const passwordInput = document.getElementById('loginPassword');
+            const passwordField = document.getElementById('loginPasswordField');
+            const password = passwordInput.value;
+            
+            if (password === '') {
+                passwordField.classList.remove('valid', 'invalid');
+                return false;
+            }
+            
+            if (validatePassword(password)) {
+                passwordField.classList.remove('invalid');
+                passwordField.classList.add('valid');
+                return true;
+            } else {
+                passwordField.classList.remove('valid');
+                passwordField.classList.add('invalid');
+                return false;
+            }
+        }
+
+        // ===== دوال النافذة المنبثقة =====
+        function setActive(element) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            element.classList.add('active');
+        }
+
+        function showAccountModal(e) {
+            if (e) e.preventDefault();
+            document.getElementById('accountModal').style.display = 'flex';
+            document.getElementById('cardsContainer').style.display = 'block';
+            document.getElementById('loginCardsContainer').style.display = 'none';
+            
+            // إعادة تعيين حقول الإدخال
+            resetSignupFields();
+            resetLoginFields();
+        }
+        
+        function closeAccountModal() {
+            document.getElementById('accountModal').style.display = 'none';
+        }
+        
+        function switchToLogin() {
+            document.getElementById('cardsContainer').style.display = 'none';
+            document.getElementById('loginCardsContainer').style.display = 'block';
+            resetLoginFields();
+        }
+        
+        function switchToSignup() {
+            document.getElementById('loginCardsContainer').style.display = 'none';
+            document.getElementById('cardsContainer').style.display = 'block';
+            resetSignupFields();
+        }
+        
+        // إعادة تعيين حقول إنشاء الحساب
+        function resetSignupFields() {
+            document.getElementById('signupName').value = '';
+            document.getElementById('signupEmail').value = '';
+            document.getElementById('signupPassword').value = '';
+            
+            document.getElementById('signupEmailField').classList.remove('valid', 'invalid');
+            document.getElementById('signupPasswordField').classList.remove('valid', 'invalid');
+        }
+        
+        // إعادة تعيين حقول تسجيل الدخول
+        function resetLoginFields() {
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            
+            document.getElementById('loginEmailField').classList.remove('valid', 'invalid');
+            document.getElementById('loginPasswordField').classList.remove('valid', 'invalid');
+        }
+        
+        // ===== دوال إنشاء الحساب وتسجيل الدخول مع التحقق =====
+        function handleSignUp() {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            
+            // التحقق من الملء
+            if (!name || !email || !password) {
+                alert('الرجاء ملء جميع الحقول');
+                return;
+            }
+            
+            // التحقق من صحة البريد الإلكتروني
+            if (!validateEmail(email)) {
+                alert('البريد الإلكتروني غير صالح. يجب أن يكون باللغة الإنجليزية فقط ويحتوي على @ و . (مثال: name@domain.com)');
+                document.getElementById('signupEmailField').classList.add('invalid');
+                return;
+            }
+            
+            // التحقق من كلمة المرور
+            if (!validatePassword(password)) {
+                alert('كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+                document.getElementById('signupPasswordField').classList.add('invalid');
+                return;
+            }
+            
+            // إذا تم التحقق بنجاح
+            const userData = {
+                username: name,
+                email: email,
+                avatar: null
+            };
+            
+            localStorage.setItem('userData', JSON.stringify(userData));
+            sessionStorage.setItem('username', name);
+            
+            alert('تم إنشاء الحساب بنجاح!');
+            closeAccountModal();
+            location.reload();
+        }
+        
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value;
+            
+            // التحقق من الملء
+            if (!email || !password) {
+                alert('الرجاء ملء جميع الحقول');
+                return;
+            }
+            
+            // التحقق من صحة البريد الإلكتروني
+            if (!validateEmail(email)) {
+                alert('البريد الإلكتروني غير صالح. يجب أن يكون باللغة الإنجليزية فقط ويحتوي على @ و .');
+                document.getElementById('loginEmailField').classList.add('invalid');
+                return;
+            }
+            
+            // التحقق من كلمة المرور
+            if (!validatePassword(password)) {
+                alert('كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+                document.getElementById('loginPasswordField').classList.add('invalid');
+                return;
+            }
+            
+            // إذا تم التحقق بنجاح
+            alert('تم تسجيل الدخول بنجاح!');
+            
+            const username = email.split('@')[0];
+            
+            const userData = {
+                username: username,
+                email: email,
+                avatar: null
+            };
+            
+            localStorage.setItem('userData', JSON.stringify(userData));
+            sessionStorage.setItem('username', username);
+            
+            closeAccountModal();
+            location.reload();
+        }
+        
+        // إغلاق النافذة بالضغط خارجها
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('accountModal');
+            if (e.target === modal) {
+                closeAccountModal();
+            }
+        });
+    </script>
+</body>
+</html>

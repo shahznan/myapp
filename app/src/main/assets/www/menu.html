@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>طوارئ التسمم - دليل الإسعافات الأولية</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --red:#e63946;
+    --bg:#f6f6f6;
+    --dark:#333;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Tajawal',sans-serif;
+}
+
+body{
+    background:var(--bg);
+    padding:90px 0 120px;
+}
+
+/* ===== HEADER ===== */
+.top-header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:var(--red);
+    color:white;
+    padding:18px 5%;
+    z-index:100;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+}
+
+.top-header h1{
+    font-size:1.7rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* ===== MENU ===== */
+.menu-container{
+    margin-top:40px;
+}
+
+.card-list{
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    list-style:none;
+    max-width:1600px;
+    margin:auto;
+    flex-wrap:wrap;
+}
+
+.card-item{
+    width:18%;
+    min-width:230px;
+    cursor:pointer;
+    transition: all 0.2s ease;
+}
+
+.product-card{
+    background:white;
+    border-radius:25px;
+    height:450px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    box-shadow:0 6px 20px rgba(0,0,0,.1);
+    transition:.6s;
+    overflow:hidden;
+}
+
+.card-top{
+    height:120px;
+    background:var(--red);
+    border-radius:20px 20px 50% 50%;
+    position:relative;
+    margin:-25px -20px 0;
+}
+
+.card-icon{
+    position:absolute;
+    top:60px;
+    left:50%;
+    transform:translateX(-50%);
+    width:80px;
+    height:80px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.4rem;
+    color:var(--red);
+    box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+
+.card-body{
+    margin-top:50px;
+    padding:0 18px;
+    text-align:center;
+}
+
+.card-body h3{
+    font-size:1.3rem;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.card-body p{
+    font-size:.9rem;
+    line-height:1.7;
+    color:#555;
+}
+
+.card-actions{
+    text-align:center;
+    padding-bottom:20px;
+}
+
+.btn-action{
+    background:var(--red);
+    color:white;
+    border:none;
+    padding:10px 35px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.3s;
+    font-weight:500;
+}
+
+.btn-action:hover{
+    transform:scale(1.05);
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* ===== ACTIVE CARD ===== */
+.card-item.active .product-card{
+    background:var(--red);
+    color:white;
+    transform:scale(1.12);
+}
+
+.card-item.active .card-top{
+    background:white;
+}
+
+.card-item.active .card-body p{
+    color:white;
+}
+
+.card-item.active .btn-action{
+    background:white;
+    color:var(--red);
+}
+
+/* ===== BOTTOM NAV (IMAGE STYLE) ===== */
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    background:white;
+    height:90px;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    border-top:1px solid #ddd;
+    z-index:99;
+}
+
+.nav-item{
+    text-decoration:none;
+    color:#888;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:1.1rem;
+    transition:0.2s;
+}
+
+.nav-item i{
+    font-size:1.5rem;
+}
+
+.nav-item.active{
+    background:var(--red);
+    color:white;
+    padding:15px 35px;
+    border-radius:18px;
+    box-shadow:0 6px 15px rgba(231,76,60,.4);
+}
+
+/* ===== MOBILE ===== */
+@media(max-width:768px){
+    .card-list{
+        flex-direction:column;
+        align-items:center;
+    }
+    .card-item{
+        width:90%;
+    }
+    .card-item.active .product-card{
+        transform:scale(1.05);
+    }
+    .nav-item.active{
+        padding:12px 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+<h1><i class="fas fa-heartbeat"></i> طوارئ التسمم</h1>
+</header>
+
+<div class="menu-container">
+<ul class="card-list">
+    <!-- التعديل: بطاقة التسمم بالمخدرات تأتي أولاً (بدلاً من الدوائي) -->
+    <li class="card-item">
+        <div class="product-card">
+            <div class="card-top"><div class="card-icon"><i class="fas fa-syringe"></i></div></div>
+            <div class="card-body">
+                <h3>التسمم بالمخدرات</h3>
+                <p>
+                    يحدث بسبب تعاطي جرعات زائدة من المخدرات أو المؤثرات العقلية،
+                    وقد يؤدي إلى فقدان الوعي، توقف التنفس،
+                    تشنجات خطيرة أو الوفاة في الحالات الشديدة.
+                </p>
+            </div>
+            <div class="card-actions"><button class="btn-action" onclick="openDetails('drugs-poisoning')">تفاصيل أكثر</button></div>
+        </div>
+    </li>
+
+    <!-- بطاقة التسمم الدوائي في المركز الثاني (مكان المخدرات سابقاً) -->
+    <li class="card-item">
+        <div class="product-card">
+            <div class="card-top"><div class="card-icon"><i class="fas fa-pills"></i></div></div>
+            <div class="card-body">
+                <h3>التسمم الدوائي</h3>
+                <p>
+                    يحدث عند تناول جرعات زائدة أو غير صحيحة من الأدوية،
+                    وقد يؤدي إلى دوار شديد، فقدان وعي، اضطراب نبض القلب،
+                    أو فشل في الجهاز التنفسي إذا لم يُعالج بسرعة.
+                </p>
+            </div>
+            <div class="card-actions"><button class="btn-action" onclick="openDetails('drug-poisoning')">تفاصيل أكثر</button></div>
+        </div>
+    </li>
+
+    <li class="card-item">
+        <div class="product-card">
+            <div class="card-top"><div class="card-icon"><i class="fas fa-burger"></i></div></div>
+            <div class="card-body">
+                <h3>التسمم الغذائي</h3>
+                <p>
+                    ينتج عن تناول طعام ملوث بالبكتيريا أو الفيروسات،
+                    ويسبب قيء، إسهال، آلام في البطن وارتفاع في درجة الحرارة،
+                    وقد يكون خطيراً للأطفال وكبار السن.
+                </p>
+            </div>
+            <div class="card-actions"><button class="btn-action" onclick="openDetails('food-poisoning')">تفاصيل أكثر</button></div>
+        </div>
+    </li>
+
+    <li class="card-item">
+        <div class="product-card">
+            <div class="card-top"><div class="card-icon"><i class="fas fa-flask"></i></div></div>
+            <div class="card-body">
+                <h3>التسمم الكيميائي</h3>
+                <p>
+                    ينتج عن التعرض لمواد التنظيف، المبيدات أو المواد الصناعية،
+                    ويسبب حروقاً، اختناق، تهيج العين والجلد،
+                    وقد يؤدي إلى أضرار دائمة في حال التأخير بالعلاج.
+                </p>
+            </div>
+            <div class="card-actions"><button class="btn-action" onclick="openDetails('chemical-poisoning')">تفاصيل أكثر</button></div>
+        </div>
+    </li>
+
+    <li class="card-item">
+        <div class="product-card">
+            <div class="card-top"><div class="card-icon"><i class="fas fa-exclamation-triangle"></i></div></div>
+            <div class="card-body">
+                <h3>حالات أخرى</h3>
+                <p>
+                    تشمل لدغات العقارب والأفاعي، التعرض للغازات السامة
+                    مثل أول أوكسيد الكربون، أو حالات اختناق
+                    تحتاج إلى تدخل طبي فوري.
+                </p>
+            </div>
+            <div class="card-actions"><button class="btn-action" onclick="openDetails('other-cases')">تفاصيل أكثر</button></div>
+        </div>
+    </li>
+</ul>
+</div>
+
+<nav class="bottom-nav">
+    <a href="home.html" class="nav-item"><i class="fas fa-home"></i> الرئيسية</a>
+    <a href="page_phone.html" class="nav-item"><i class="fas fa-address-book"></i> جهات الاتصال</a>
+    <a href="menu.html" class="nav-item active"><i class="fas fa-th-large"></i> القائمة</a>
+    <a href="sestting.html" class="nav-item"><i class="fas fa-sliders-h"></i> الإعدادات</a>
+</nav>
+
+<script>
+// وظيفة تنشيط البطاقات (مع تحسين لمنع التعارض مع زر التفاصيل)
+const cards = document.querySelectorAll('.card-item');
+cards.forEach(card => {
+    card.addEventListener('click', (e) => {
+        // منع التنشيط عند الضغط على الزر أو أي عنصر داخله
+        if (e.target.classList.contains('btn-action') || e.target.closest('.btn-action')) {
+            return;
+        }
+        // إزالة الفعالية من جميع البطاقات ثم إضافتها للبطاقة الحالية
+        cards.forEach(c => c.classList.remove('active'));
+        card.classList.add('active');
+    });
+});
+
+// وظيفة فتح صفحة التفاصيل (نفس الروابط الأصلية مع الحفاظ على الوظائف)
+function openDetails(type) {
+    // خريطة الصفحات لكل نوع تسمم - تم الحفاظ على نفس الروابط كما في المطلب
+    const pages = {
+        'drug-poisoning': 'medical_poison.html',
+        'food-poisoning': 'food.html',
+        'chemical-poisoning': 'chemical_poisoning.html',
+        'drugs-poisoning': 'poisen.html',
+        'other-cases': 'another.html'
+    };
+    
+    // التحقق من وجود الصفحة المعنية والتوجيه
+    if (pages[type]) {
+        window.location.href = pages[type];
+    } else {
+        console.warn("نوع التسمم غير معروف: " + type);
+        // يمكن عرض تنبيه اختياري للمستخدم في حال عدم وجود الصفحة
+        alert("سيتم توجيهك إلى صفحة التفاصيل قريباً.");
+    }
+}
+
+// تحسين تفاعلي: إضافة تأثير hover إضافي للبطاقات
+document.addEventListener('DOMContentLoaded', function() {
+    // إضافة سلاسة إضافية عند التحميل (للتأكد من عدم وجود بطاقة نشطة بشكل افتراضي)
+    // الحفاظ على المظهر الأصلي
+    console.log("صفحة طوارئ التسمم جاهزة - تم تبديل ترتيب بطاقتي المخدرات والدوائي");
+    
+    // اختياري: إضافة دعم للتنقل عبر لوحة المفاتيح (تحسين إمكانية الوصول)
+    cards.forEach((card, index) => {
+        card.setAttribute('tabindex', '0');
+        card.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                if (!e.target.classList.contains('btn-action') && !e.target.closest('.btn-action')) {
+                    cards.forEach(c => c.classList.remove('active'));
+                    card.classList.add('active');
+                }
+            }
+        });
+    });
+});
+</script>
+
+</body>
+</html>

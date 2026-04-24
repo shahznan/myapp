@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>دليل التسمم بالمؤثرات العقلية | وزارة الصحة العراقية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== كل الأنماط الأصلية محفوظة بالكامل ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d12b39;
+            --primary-light: #fbebec;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(230, 57, 70, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 999px;
+        }
+
+        /* الهيدر الأحمر */
+        .header {
+            background: var(--primary);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* زر الطوارئ الجديد */
+        .emergency-float-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 99;
+            animation: softPulse 2s infinite;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .emergency-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 30px -10px #dc2626, 0 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .emergency-float-btn i {
+            font-size: 1.8rem;
+            margin-bottom: 3px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .emergency-float-btn span {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            line-height: 1.2;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 20px 30px -5px #dc2626, 0 0 0 4px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+        }
+
+        @media (max-width: 768px) {
+            .emergency-float-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 55px;
+                height: 55px;
+            }
+            
+            .emergency-float-btn i {
+                font-size: 1.5rem;
+                margin-bottom: 2px;
+            }
+            
+            .emergency-float-btn span {
+                font-size: 0.8rem;
+                padding: 1px 5px;
+            }
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* شبكة الفئات */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .case-card.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .case-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .case-card.active .case-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .case-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .case-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .case-card.active .case-info h3,
+        .case-card.active .case-info p {
+            color: white;
+        }
+
+        /* تبويبات */
+        .tabs-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .tabs-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            background: white;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab i {
+            font-size: 1rem;
+            color: var(--gray-400);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab:hover i {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .tab.active i {
+            color: white;
+        }
+
+        /* بطاقة المعلومات */
+        .info-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            min-height: 400px;
+        }
+
+        .info-content {
+            width: 100%;
+            height: 100%;
+        }
+
+        .big-box {
+            width: 100%;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .big-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .big-box::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+
+        .big-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .big-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .big-box h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin: 20px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ffebee;
+            font-weight: 700;
+        }
+
+        .big-box ul {
+            padding-right: 20px;
+            margin: 12px 0;
+        }
+
+        .big-box li {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding-right: 8px;
+            color: #444;
+        }
+
+        .big-box li strong {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .text-highlight {
+            background: #fff5f5;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-right: 4px solid var(--primary);
+        }
+
+        .alert-message {
+            background: #e8f4ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-right: 4px solid #1976d2;
+        }
+
+        .alert-message i {
+            color: #1976d2;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .alert-message p {
+            margin: 0;
+            font-size: 15px;
+            color: #1565c0;
+            font-weight: 500;
+        }
+
+        /* تذييل */
+        .footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 24px 40px;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: white;
+        }
+
+        /* نافذة الطوارئ الجديدة */
+        .emergency-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .emergency-modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 40px 40px 40px 20px;
+            padding: 35px;
+            box-shadow: 0 30px 60px -15px rgba(220, 38, 38, 0.4), 0 0 0 3px #dc2626;
+            animation: slideUp 0.4s ease-out;
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .emergency-modal-header {
+            text-align: center;
+            color: #dc2626;
+            margin-bottom: 25px;
+        }
+
+        .emergency-modal-header i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(220, 38, 38, 0.3));
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-3px); }
+            to { transform: translateX(3px); }
+        }
+
+        .emergency-modal-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-note {
+            color: #334155;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .modal-time {
+            color: #dc2626;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-time i {
+            font-size: 1rem;
+        }
+
+        .emergency-call-btn, .emergency-cancel-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            margin: 12px 0;
+            border: 2px solid transparent;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+        }
+
+        .emergency-call-btn {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            box-shadow: 0 10px 20px -5px #dc2626;
+        }
+
+        .emergency-call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px #b91c1c;
+            border-color: white;
+        }
+
+        .emergency-cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        .emergency-cancel-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* رسالة تأكيد الاتصال */
+        .emergency-confirmation {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 20px 25px;
+            border-radius: 16px;
+            font-weight: bold;
+            z-index: 3000;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            animation: fadeIn 0.3s ease-out;
+            text-align: center;
+            max-width: 300px;
+            border: 3px solid white;
+            display: none;
+        }
+
+        .emergency-confirmation i {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .emergency-confirmation h3 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+
+        .emergency-confirmation p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+            to { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+
+        /* ===== الأنماط الجديدة للكارت المدمج مع خلفية مغوشة (مثل 911) ===== */
+        /* طبقة التغطية الرئيسية */
+        .parental-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+
+        /* تصميم الكارت الداخلي (نفس التصميم الجميل السابق) */
+        .parental-card {
+            background: #ffffff;
+            max-width: 380px;
+            width: 85%;
+            border-radius: 36px;
+            padding: 24px 24px 30px;
+            text-align: center;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.4), 0 0 0 3px #e63946, 0 0 0 6px rgba(255,215,0,0.2);
+            animation: zoomAlert 0.45s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            direction: rtl;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        @keyframes zoomAlert {
+            0% { opacity: 0; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .parental-card .alert-icon {
+            background: linear-gradient(145deg, #e63946, #b91c1c);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            box-shadow: 0 10px 20px rgba(230,57,70,0.45);
+        }
+
+        .parental-card .alert-icon i {
+            font-size: 38px;
+            color: white;
+            filter: drop-shadow(0 3px 5px rgba(0,0,0,0.2));
+        }
+
+        .parental-card h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #b91c1c;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .parental-card .alert-sub {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #2c3e66;
+            background: #fef3f2;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 30px;
+            margin-bottom: 18px;
+        }
+
+        .parental-card .alert-message-short {
+            background: #fff9ef;
+            border-radius: 24px;
+            padding: 12px 16px;
+            margin: 12px 0 15px;
+            border-right: 4px solid #e63946;
+            text-align: right;
+        }
+
+        .parental-card .alert-message-short p {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: #7b2c2c;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .parental-card .alert-message-short p i {
+            color: #e63946;
+            font-size: 0.9rem;
+        }
+
+        .parental-card .alert-message-short ul {
+            list-style: none;
+            padding-right: 0;
+        }
+
+        .parental-card .alert-message-short li {
+            font-size: 0.8rem;
+            padding-right: 22px;
+            position: relative;
+            margin: 8px 0;
+            color: #2d3e50;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        .parental-card .alert-message-short li i {
+            position: absolute;
+            right: 0;
+            top: 2px;
+            color: #e63946;
+            font-size: 0.8rem;
+        }
+
+        .parental-card .alert-action-btn {
+            background: #e63946;
+            border: none;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 800;
+            padding: 10px 20px;
+            border-radius: 50px;
+            width: 85%;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 10px;
+            box-shadow: 0 8px 14px rgba(230,57,70,0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .parental-card .alert-action-btn:hover {
+            background: #b91c1c;
+            transform: scale(1.02);
+            letter-spacing: 0.3px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== كارت التوعية للأهل (مدمج في نفس الصفحة، بخلفية مغوشة مثل 911) ===== -->
+    <div id="parentalOverlay" class="parental-overlay">
+        <div class="parental-card">
+            <div class="alert-icon">
+                <i class="fas fa-shield-heart"></i>
+            </div>
+            <h2>تنبيه للوالدين</h2>
+            <div class="alert-sub">راقب أبناءك .. كن عيناً حانية</div>
+            <div class="alert-message-short">
+                <p><i class="fas fa-exclamation-triangle"></i> إذا لاحظت أي تغير مفاجئ في سلوك أبنائك:</p>
+                <ul>
+                    <li><i class="fas fa-brain"></i> اضطراب النوم أو الهياج الشديد</li>
+                    <li><i class="fas fa-eye"></i> احمرار العينين أو كلام غير مفهوم</li>
+                    <li><i class="fas fa-chart-line"></i> تراجع دراسي أو صحبة مشبوهة</li>
+                </ul>
+                <p style="margin-top: 8px;"><i class="fas fa-phone-alt"></i> لا تتردد في طلب المساعدة أو الاتصال بالطوارئ.</p>
+            </div>
+            <button class="alert-action-btn" id="closeParentalBtn"><i class="fas fa-check-circle"></i> أدخل للدليل العلاجي</button>
+        </div>
+    </div>
+
+    <!-- ===== المحتوى الأصلي للصفحة (مغوش خلف الكارت إلى أن يتم الإغلاق) ===== -->
+    <div id="mainContent" style="filter: blur(10px); transition: filter 0.3s ease; pointer-events: none; user-select: none;">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-right">
+                    <div class="logo-area">
+                        <div class="logo-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="logo-text">
+                            <h1>دليل التسمم بالمؤثرات العقلية</h1>
+                            <p>وزارة الصحة العراقية - مديرية الصحة العامة</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <a href="menu.html" class="back-button" title="العودة للصفحة الرئيسية">
+                        <i class="fas fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- زر الطوارئ الجديد -->
+        <div class="emergency-float-btn" onclick="openEmergencyModal()">
+            <i class="fas fa-phone-alt"></i>
+            <span>911</span>
+        </div>
+
+        <!-- نافذة الطوارئ -->
+        <div id="emergencyModal" class="emergency-modal">
+            <div class="emergency-modal-content">
+                <div class="emergency-modal-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>طوارئ طبية</h2>
+                </div>
+                <div style="margin-bottom: 20px; text-align: center;">
+                    <p class="modal-note">هل تريد الاتصال بالإسعاف الفوري؟</p>
+                    <p class="modal-time"><i class="fas fa-clock"></i> متوفر 24 ساعة</p>
+                </div>
+                <a href="tel:911" class="emergency-call-btn" onclick="makeEmergencyCall(event)">
+                    <i class="fas fa-phone-alt"></i> اتصل بـ 911
+                </a>
+                <button class="emergency-cancel-btn" onclick="closeEmergencyModal()">إلغاء</button>
+            </div>
+        </div>
+
+        <div id="emergencyConfirmation" class="emergency-confirmation">
+            <i class="fas fa-check-circle"></i>
+            <h3>تم بدء الاتصال بالطوارئ</h3>
+            <p>يرجى انتظار وصول المساعدة</p>
+        </div>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="container">
+            <!-- بطاقات الحالات -->
+            <div class="case-grid" id="caseGrid">
+                <div class="case-card active" onclick="setCase('stimulants', this)">
+                    <div class="case-icon"><i class="fas fa-bolt"></i></div>
+                    <div class="case-info"><h3>المنبهات</h3><p>منشطات الجهاز العصبي المركزي</p></div>
+                </div>
+                <div class="case-card" onclick="setCase('depressants', this)">
+                    <div class="case-icon"><i class="fas fa-bed"></i></div>
+                    <div class="case-info"><h3>المنومات</h3><p>مثبطات الجهاز العصبي المركزي</p></div>
+                </div>
+                <div class="case-card" onclick="setCase('cannabis', this)">
+                    <div class="case-icon"><i class="fas fa-cannabis"></i></div>
+                    <div class="case-info"><h3>الحشيش</h3><p>المواد القنبية وتأثيرها العصبي</p></div>
+                </div>
+            </div>
+
+            <!-- تبويبات -->
+            <div class="tabs-wrapper">
+                <div class="tabs-grid" id="tabsGrid">
+                    <div class="tab active" onclick="showTab('desc', this)"><i class="fas fa-info-circle"></i><span>ما هو التسمم</span></div>
+                    <div class="tab" onclick="showTab('symptoms', this)"><i class="fas fa-exclamation-triangle"></i><span>الأعراض</span></div>
+                    <div class="tab" onclick="showTab('emergency', this)"><i class="fas fa-ambulance"></i><span>الطوارئ</span></div>
+                    <div class="tab" onclick="showTab('aid', this)"><i class="fas fa-hand-holding-heart"></i><span>الإسعافات</span></div>
+                </div>
+            </div>
+
+            <!-- بطاقة المعلومات -->
+            <div class="info-card">
+                <div class="info-content">
+                    <div class="page active" id="desc"><div class="big-box" id="descBox"></div></div>
+                    <div class="page" id="symptoms" style="display: none;"><div class="big-box" id="symptomsBox"></div></div>
+                    <div class="page" id="emergency" style="display: none;"><div class="big-box" id="emergencyBox"></div></div>
+                    <div class="page" id="aid" style="display: none;"><div class="big-box" id="aidBox"></div></div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>© 2024 جميع الحقوق محفوظة - وزارة الصحة العراقية</p>
+        </footer>
+    </div>
+
+    <script>
+        // ---------- البيانات الأصلية (محفوظة كما هي) ----------
+        const cases = {
+            stimulants: {
+                title: "التسمم بالمنبهات",
+                sub: "منشطات الجهاز العصبي المركزي",
+                desc: `<h3>ما هو التسمم بالمنبهات؟</h3>
+<p>حالة طبية خطيرة ناتجة عن تناول جرعات عالية من المواد المنبهة للجهاز العصبي المركزي، مما يؤدي إلى تنشيط مفرط لوظائف الجسم الأساسية.</p>
+<div class="text-highlight"><p>تحدث هذه الحالة عادة بسبب:</p><ul><li>تناول جرعات زائدة من المنبهات الدوائية</li><li>استخدام مواد مخدرة منشطة مثل الكوكايين والأمفيتامينات</li><li>خلط عدة مواد منبهة معاً</li><li>تفاعل دوائي غير متوقع</li></ul></div>
+<h3>المواد الشائعة المسببة للتسمم</h3><ul><li><strong>الكوكايين:</strong> من أقوى المنبهات العصبية</li><li><strong>الأمفيتامينات:</strong> مواد اصطناعية منشطة</li><li><strong>المنبهات الطبية:</strong> أدوية علاج فرط النشاط</li><li><strong>الكافيين المركز:</strong> عند تناوله بكميات كبيرة</li><li><strong>المنشطات الرياضية:</strong> بعض المكملات المحظورة</li></ul>
+<h3>المضاعفات المحتملة</h3><p>في الحالات الشديدة، قد يؤدي التسمم إلى:</p><ul><li>فشل قلبي مفاجئ</li><li>ارتفاع حرارة الجسم الخطير</li><li>تلف دماغي دائم</li><li>فشل تنفسي حاد</li></ul>`,
+                symptoms: `<h3>الأعراض الجسدية</h3><ul><li>تسارع شديد في ضربات القلب (أكثر من 120 نبضة/دقيقة)</li><li>ارتفاع حاد في ضغط الدم</li><li>ارتفاع درجة حرارة الجسم (قد تصل إلى 40°م)</li><li>تعرق غزير وجفاف</li><li>ارتجاف واضح في الأطراف</li><li>ضيق شديد في التنفس</li><li>غثيان وتقيؤ مستمر</li><li>صداع حاد لا يحتمل</li></ul><h3>الأعراض النفسية والعصبية</h3><ul><li>قلق حاد وهلع</li><li>هيجان وعصبية مفرطة</li><li>هلاوس سمعية أو بصرية</li><li>اضطراب في التركيز والوعي</li><li>ارتباك وتوهان</li><li>نوبات تشنج في الحالات المتقدمة</li></ul><div class="alert-message"><i class="fas fa-exclamation-triangle"></i><p>إذا ظهرت أي من هذه الأعراض، يجب التصرف فوراً وطلب المساعدة الطبية العاجلة</p></div>`,
+                emergency: `<h3>علامات الخطر المباشر</h3><ul><li>فقدان الوعي المفاجئ</li><li>توقف التنفس أو صعوبة شديدة فيه</li><li>ألم حاد في الصدر</li><li>تشنجات أو نوبات صرعية</li><li>تغير لون الجلد إلى الأزرق</li></ul><h3>خطوات التعامل مع الحالة</h3><div class="text-highlight"><ul><li><strong>ابقَ هادئاً:</strong> لا تذعر، هدوئك ينقذ حياة</li><li><strong>اتصل بالإسعاف فوراً:</strong> اذكر جميع الأعراض بوضوح</li><li><strong>أبقِ المصاب مستيقظاً:</strong> تحدث معه ومنعه من النوم</li><li><strong>أبعد أي أدوات خطرة:</strong> لمنع إيذاء النفس</li><li><strong>افحص النبض والتنفس:</strong> كل دقيقتين</li></ul></div><h3>ماذا تفعل أثناء انتظار الإسعاف؟</h3><ul><li>ضع المصاب في وضعية مريحة</li><li>خفف الملابس الضيقة حول الرقبة والصدر</li><li>استخدم كمادات باردة لخفض الحرارة</li><li>لا تعطه أي طعام أو شراب</li><li>لا تحاول إحداث القيء</li><li>لا تعطه أي أدوية</li><li>ابقَ معه ولا تتركه وحيداً</li></ul>`,
+                aid: `<h3>الإسعافات الأولية الأساسية</h3><div class="text-highlight"><ul><li><strong>فحص ABC:</strong> التأكد من مجرى الهواء، التنفس، الدورة الدموية</li><li><strong>وضعية الإنعاش:</strong> وضع المصاب على جانبه إذا كان فاقداً للوعي</li><li><strong>مراقبة العلامات الحيوية:</strong> كل 5 دقائق</li><li><strong>التواصل مع المصاب:</strong> طمأنته وتوجيهه</li></ul></div><h3>تقنيات التهدئة</h3><ul><li>تحدث بنبرة هادئة وواثقة</li><li>أبعد المؤثرات الصوتية والضوئية القوية</li><li>حافظ على درجة حرارة الغرفة معتدلة</li><li>شجعه على التنفس بعمق وبطء</li></ul><h3>ما يجب تجنبه تماماً</h3><ul><li>لا تستخدم الماء البارد جداً لخفض الحرارة</li><li>لا تقيد حركة المصاب إلا للضرورة القصوى</li><li>لا توبخ المصاب أو تحاسبه على فعله</li><li>لا تتركه بمفرده حتى لو تحسنت حالته</li></ul><h3>بعد انتهاء الحالة الحادة</h3><ul><li>احصل على الرعاية الطبية المتخصصة</li><li>اتبع تعليمات الفريق الطبي بدقة</li><li>احتفظ بعينة من المادة المسببة إن أمكن</li><li>تأكد من المتابعة النفسية والطبية</li></ul>`
+            },
+            depressants: {
+                title: "التسمم بالمنومات",
+                sub: "مثبطات الجهاز العصبي المركزي",
+                desc: `<h3>ما هو التسمم بالمنومات؟</h3><p>حالة طبية طارئة ناتجة عن تناول جرعات زائدة من المواد المثبطة للجهاز العصبي المركزي، مما يؤدي إلى إبطاء خطير في جميع وظائف الجسم الحيوية.</p><div class="text-highlight"><p>تحدث هذه الحالة عادة بسبب:</p><ul><li>تناول جرعات زائدة من الأدوية المنومة أو المهدئة</li><li>خلط عدة أنواع من المثبطات العصبية</li><li>تناول المهدئات مع الكحول</li><li>سوء استخدام الأدوية النفسية المثبطة</li></ul></div><h3>المواد الشائعة المسببة للتسمم</h3><ul><li><strong>البنزوديازيبينات:</strong> مثل الفاليوم، الزاناكس، الأتيفان</li><li><strong>الباربيتيورات:</strong> مواد منومة قوية التأثير</li><li><strong>أدوية الأفيون:</strong> مثل المورفين، الكوديين، الهيدروكودون</li><li><strong>المهدئات غير البنزوديازيبينية:</strong> مثل الزولبيديم</li><li><strong>بعض مضادات الاكتئاب:</strong> ذات التأثير المهدئ القوي</li></ul><h3>المضاعفات المحتملة</h3><p>في الحالات الشديدة، قد يؤدي التسمم إلى:</p><ul><li>فشل تنفسي حاد</li><li>توقف القلب</li><li>غيبوبة طويلة الأمد</li><li>تلف دماغي بسبب نقص الأكسجين</li></ul>`,
+                symptoms: `<h3>الأعراض الجسدية المبكرة</h3><ul><li>نعاس شديد ودوخة مستمرة</li><li>بطء واضح في التنفس (أقل من 8 أنفاس/دقيقة)</li><li>انخفاض حاد في ضغط الدم</li><li>ضعف النبض وبرودة الأطراف</li><li>شحوب الجلد وازرقاق الشفاه</li><li>ضعف العضلات وعدم القدرة على الحركة</li><li>توسع حدقة العين أو ضيقها الشديد</li></ul><h3>الأعراض النفسية والعصبية</h3><ul><li>ارتباك وتوهان زمني ومكاني</li><li>صعوبة في الكلام وثقل اللسان</li><li>ضعف التركيز وفقدان الذاكرة المؤقت</li><li>تقلبات مزاجية غير مبررة</li><li>فقدان تدريجي للوعي</li><li>عدم الاستجابة للمؤثرات الخارجية</li></ul><div class="alert-message"><i class="fas fa-exclamation-triangle"></i><p>انخفاض معدل التنفس إلى أقل من 10 أنفاس في الدقيقة يعتبر حالة طوارئ طبية فورية</p></div>`,
+                emergency: `<h3>علامات الخطر المباشر</h3><ul><li>توقف التنفس الكامل</li><li>فقدان الوعي التام</li><li>نبض ضعيف جداً أو غير محسوس</li><li>ازرقاق الجلد والشفاه</li><li>توسع حدقة العين وعدم استجابتها للضوء</li><li>انخفاض درجة حرارة الجسم الشديد</li></ul><h3>خطوات التعامل مع الحالة</h3><div class="text-highlight"><ul><li><strong>اطلب المساعدة الطبية فوراً:</strong> الوقت عامل حاسم</li><li><strong>افحص التنفس:</strong> راقب حركة الصدر وعد الأنفاس</li><li><strong>حافظ على مجرى الهواء مفتوحاً:</strong> إمالة الرأس للخلف</li><li><strong>ضع المصاب في وضعية الإفاقة:</strong> على جانبه لمنع الاختناق</li><li><strong>ابقَ مع المصاب:</strong> راقبه باستمرار حتى وصول المساعدة</li></ul></div><h3>ماذا تفعل أثناء انتظار الإسعاف؟</h3><ul><li>حافظ على دفء المصاب باستخدام بطانيات</li><li>لا تحاول إيقاظ المصاب بعنف أو هزّه بقوة</li><li>لا تعطِ أي طعام أو شراب</li><li>لا تحاول إحداث القيء</li><li>اجمع أي أدوية أو علب فارغة للمساعدة في التشخيص</li><li>افحص النبض والتنفس كل دقيقة</li><li>كن مستعداً لعمل الإنعاش القلبي الرئوي إذا توقف التنفس</li></ul>`,
+                aid: `<h3>الإسعافات الأولية الأساسية</h3><div class="text-highlight"><ul><li><strong>الفحص الأولي:</strong> الاستجابة، التنفس، الدورة الدموية</li><li><strong>وضعية الإفاقة:</strong> لمنع استنشاق القيء</li><li><strong>مراقبة العلامات الحيوية:</strong> التنفس، النبض، الوعي</li><li><strong>الحفاظ على حرارة الجسم:</strong> التدفئة المناسبة</li></ul></div><h3>الرعاية المستمرة</h3><ul><li>تحدث إلى المصاب بصوت هادئ وواضح</li><li>حافظ على اتصال جسدي لطيف (مسك اليد)</li><li>سجل وقت تناول الجرزة إن أمكن</li><li>راقب أي تغييرات في حالة الوعي</li><li>كن مستعداً لشرح الحالة للفريق الطبي</li></ul><h3>ما يجب تجنبه تماماً</h3><ul><li>لا تحاول "إنعاش" المصاب بالقهوة أو المنبهات</li><li>لا تترك المصاب وحيداً ولو للحظة</li><li>لا تسمح للمصاب بالذهاب للنوم "ليستريح"</li><li>لا تخفِ المعلومات عن الفريق الطبي</li></ul><h3>بعد انتهاء الحالة الحادة</h3><ul><li>تأكد من المتابعة الطبية الشاملة</li><li>احصل على استشارة نفسية للمصاب</li><li>تخلص من الأدوية غير المستخدمة بأمان</li><li>تعلم دروس الإنعاش القلبي الرئوي للمستقبل</li></ul>`
+            },
+            cannabis: {
+                title: "التسمم بالحشيش",
+                sub: "المواد القنبية وتأثيرها العصبي",
+                desc: `<h3>ما هو التسمم بالحشيش؟</h3><p>حالة من الاضطراب النفسي والجسدي الناتجة عن تناول كميات كبيرة من الحشيش أو منتجات القنب، خاصة تلك ذات التركيز العالي من THC.</p><div class="text-highlight"><p>تحدث هذه الحالة عادة بسبب:</p><ul><li>تناول جرعات عالية من الحشيش لأول مرة</li><li>استخدام منتجات قنب مركزة (زيت، شمع، أطعمة)</li><li>خلط الحشيش مع مواد أخرى (كحول، أدوية)</li><li>الحساسية الفردية لمركبات القنب</li></ul></div><h3>المواد الشائعة المسببة للتسمم</h3><ul><li><strong>الحشيش التقليدي:</strong> المادة الصمغية من نبات القنب</li><li><strong>الماريجوانا:</strong> الأوراق والأزهار المجففة</li><li><strong>زيت الحشيش:</strong> مستخلص مركز عالي الفعالية</li><li><strong>الحشيش الصالوني (هايدرو):</strong> أنواع مهجنة عالية القوة</li><li><strong>الأطعمة المحتوية على القنب:</strong> الكعك، الحلويات، المشروبات</li></ul><h3>المضاعفات المحتملة</h3><p>في الحالات الشديدة، قد يؤدي التسمم إلى:</p><ul><li>نوبات هلع حادة قد تصل للذهون المؤقت</li><li>اضطراب ضربات القلب</li><li>جفاف شديد بسبب القيء المستمر</li><li>إصابات عرضية بسبب فقدان التوازن</li></ul>`,
+                symptoms: `<h3>الأعراض الجسدية</h3><ul><li>تسارع خفيف إلى متوسط في ضربات القلب</li><li>انخفاض أو ارتفاع طفيف في ضغط الدم</li><li>جفاف الفم والعطش الشديد</li><li>احمرار العينين وتوسع الحدقتين</li><li>زيادة الشهية بشكل غير طبيعي</li><li>دوار وعدم توازن</li><li>غثيان وتقيؤ في بعض الحالات</li><li>رعشة خفيفة في الأطراف</li></ul><h3>الأعراض النفسية والعصبية</h3><ul><li>قلق حاد ونوبات هلع</li><li>ارتباك وتشويش في التفكير</li><li>هلاوس بصرية أو سمعية خفيفة</li><li>شعور بانفصال عن الواقع (تبدد الشخصية)</li><li>ضعف في الذاكرة قصيرة المدى</li><li>صعوبة في التركيز واتخاذ القرارات</li><li>تقلبات مزاجية سريعة</li><li>شعور بالبارانويا أو الاضطهاد</li></ul><div class="alert-message"><i class="fas fa-exclamation-triangle"></i><p>نوبات الهلع الشديدة قد تكون مخيفة للمصاب ولكنها عادة ما تزول خلال ساعات قليلة</p></div>`,
+                emergency: `<h3>علامات الخطر المباشر</h3><ul><li>ألم حاد في الصدر أو خفقان قلب شديد</li><li>صعوبة شديدة في التنفس</li><li>فقدان الوعي أو التشنجات</li><li>قيء مستمر لا يتوقف</li><li>سلوك عنيف أو إيذاء للنفس</li><li>هلوسات مخيفة تسبب ذعراً شديداً</li></ul><h3>خطوات التعامل مع الحالة</h3><div class="text-highlight"><ul><li><strong>ابقَ هادئاً وطمئن المصاب:</strong> قل له أن الأعراض مؤقتة</li><li><strong>أبعد المصاب عن أي مخاطر:</strong> طرق، درج، أدوات حادة</li><li><strong>وفر بيئة مريحة:</strong> إضاءة خافتة، صوت منخفض</li><li><strong>شجعه على التنفس بعمق:</strong> شهيق وزفير بطيء</li><li><strong>راقب العلامات الحيوية:</strong> خاصة النبض والتنفس</li></ul></div><h3>ماذا تفعل أثناء انتظار المساعدة؟</h3><ul><li>قدم سوائل باردة للمصاب إذا كان واعياً</li><li>استخدم كمادات باردة على الجبين والرقبة</li><li>تحدث مع المصاب بهدوء عن مواضيع محايدة</li><li>شغّل موسيقى هادئة أو أصوات طبيعة</li><li>لا تترك المصاب وحيداً خاصة إذا كان مضطرباً</li><li>سجل وقت تناول المادة والكمية التقريبية</li><li>احتفظ بعينة من المادة إن أمكن للمساعدة في التشخيص</li></ul>`,
+                aid: `<h3>الإسعافات الأولية الأساسية</h3><div class="text-highlight"><ul><li><strong>الطمأنة والتواصل:</strong> أهم عنصر في التعامل</li><li><strong>الرعاية الجسدية:</strong> الترطيب، الراحة، الأمان</li><li><strong>المراقبة المستمرة:</strong> للتأكد من عدم تدهور الحالة</li><li><strong>البيئة المناسبة:</strong> هادئة، آمنة، مريحة</li></ul></div><h3>تقنيات التهدئة النفسية</h3><ul><li>تحدث بصوت هادئ وواثق</li><li>ذكّر المصاب بأن المشاعر ستزول</li><li>شجعه على التركيز على التنفس</li><li>اقترح عليه العد التنازلي من 100</li><li>اعرض عليه المشي البطيء في مكان آمن</li><li>استخدم تقنيات التشتيت (لعبة بسيطة، أحجية)</li></ul><h3>ما يجب تجنبه تماماً</h3><ul><li>لا توبخ المصاب أو تحاسبه</li><li>لا تخوّف المصاب أكثر</li><li>لا تعطه أي أدوية أو منبهات</li><li>لا تسمح له بقيادة أي مركبة</li><li>لا تتركه مع أشخاص غير داعمين</li></ul><h3>بعد انتهاء الحالة الحادة</h3><ul><li>تأكد من حصول المصاب على قسط كاف من النوم</li><li>شجعه على شرب الكثير من الماء</li><li>قدم له وجبة خفيفة صحية</li><li>ناقش معه الخيارات للحد من الاستخدام المستقبلي</li><li>اقترح طلب مساعدة متخصصة إذا تكررت الحالة</li><li>تأكد من المتابعة مع طبيب إذا استمرت الأعراض أكثر من 24 ساعة</li></ul>`
+            }
+        };
+
+        let currentCase = "stimulants";
+
+        function setCase(type, element) {
+            currentCase = type;
+            document.querySelectorAll('.case-card').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            loadData();
+        }
+
+        function loadData() {
+            document.getElementById("descBox").innerHTML = cases[currentCase].desc;
+            document.getElementById("symptomsBox").innerHTML = cases[currentCase].symptoms;
+            document.getElementById("emergencyBox").innerHTML = cases[currentCase].emergency;
+            document.getElementById("aidBox").innerHTML = cases[currentCase].aid;
+        }
+
+        function showTab(tabId, element) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function openEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'flex';
+        }
+
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        function makeEmergencyCall(event) {
+            event.preventDefault();
+            window.location.href = 'tel:911';
+            closeEmergencyModal();
+            const confirmation = document.getElementById('emergencyConfirmation');
+            confirmation.style.display = 'block';
+            setTimeout(() => {
+                confirmation.style.animation = 'fadeOut 0.5s ease-out';
+                setTimeout(() => {
+                    confirmation.style.display = 'none';
+                    confirmation.style.animation = 'fadeIn 0.3s ease-out';
+                }, 500);
+            }, 2000);
+        }
+
+        document.getElementById('emergencyModal')?.addEventListener('click', function(e) {
+            if (e.target === this) closeEmergencyModal();
+        });
+
+        window.setCase = setCase;
+        window.showTab = showTab;
+        window.openEmergencyModal = openEmergencyModal;
+        window.closeEmergencyModal = closeEmergencyModal;
+        window.makeEmergencyCall = makeEmergencyCall;
+
+        loadData();
+
+        // ===== منطق إغلاق كارت التوعية وإزالة التشويش عن المحتوى الرئيسي =====
+        const parentalOverlay = document.getElementById('parentalOverlay');
+        const mainContent = document.getElementById('mainContent');
+        const closeParentalBtn = document.getElementById('closeParentalBtn');
+
+        closeParentalBtn.addEventListener('click', () => {
+            // إخفاء طبقة الكارت بالكامل
+            parentalOverlay.style.opacity = '0';
+            setTimeout(() => {
+                parentalOverlay.style.display = 'none';
+                // إزالة تأثير التشويش (Blur) وإعادة تفعيل النقر على المحتوى الرئيسي
+                mainContent.style.filter = 'blur(0px)';
+                mainContent.style.pointerEvents = 'auto';
+                mainContent.style.userSelect = 'auto';
+            }, 300);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,2791 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل التسمم الدوائي الشامل | وزارة الصحة العراقية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* جميع الأنماط السابقة محفوظة كما هي */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.5;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d12b39;
+            --primary-light: #fbebec;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(230, 57, 70, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 999px;
+        }
+
+        /* الهيدر الأحمر */
+        .header {
+            background: var(--primary);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* أنماط زر الطوارئ والنافذة المنبثقة - مأخوذة من الكود الثاني */
+        /* زر الطوارئ العائم - بشكل دائري */
+       /* تعديل أنماط زر الطوارئ - أصغر حجماً وأكثر تناسقاً */
+.emergency-float-btn {
+    position: fixed;
+    bottom: 25px;
+    left: 25px;
+    background: linear-gradient(145deg, #dc2626, #b91c1c);
+    color: white;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 99;
+    animation: softPulse 2s infinite;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+}
+
+.emergency-float-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 20px 30px -10px #dc2626, 0 0 0 3px rgba(255, 255, 255, 0.8);
+}
+
+.emergency-float-btn i {
+    font-size: 1.8rem;
+    margin-bottom: 3px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+.emergency-float-btn span {
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 6px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    line-height: 1.2;
+}
+
+@keyframes softPulse {
+    0% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+    50% { box-shadow: 0 20px 30px -5px #dc2626, 0 0 0 4px rgba(255, 255, 255, 0.8); }
+    100% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+}
+
+/* تعديل حجم الزر في الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .emergency-float-btn {
+        bottom: 20px;
+        left: 20px;
+        width: 55px;
+        height: 55px;
+    }
+    
+    .emergency-float-btn i {
+        font-size: 1.5rem;
+        margin-bottom: 2px;
+    }
+    
+    .emergency-float-btn span {
+        font-size: 0.8rem;
+        padding: 1px 5px;
+    }
+}
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 20px 30px -8px rgba(220, 38, 38, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 25px 40px -5px #dc2626, 0 0 0 5px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 20px 30px -8px rgba(220, 38, 38, 0.5), 0 0 0 3px rgba(255, 255, 255, 0.5); }
+        }
+
+        /* نافذة الطوارئ - تصميم محسن */
+        .emergency-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .emergency-modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 40px 40px 40px 20px;
+            padding: 35px;
+            box-shadow: 0 30px 60px -15px rgba(220, 38, 38, 0.4), 0 0 0 3px #dc2626;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .emergency-modal-header {
+            text-align: center;
+            color: #dc2626;
+            margin-bottom: 25px;
+        }
+
+        .emergency-modal-header i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(220, 38, 38, 0.3));
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-3px); }
+            to { transform: translateX(3px); }
+        }
+
+        .emergency-modal-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .emergency-call-btn, .emergency-cancel-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            margin: 12px 0;
+            border: 2px solid transparent;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .emergency-call-btn {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 10px 20px -5px #dc2626;
+        }
+
+        .emergency-call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px #b91c1c;
+            border-color: white;
+        }
+
+        .emergency-cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        .emergency-cancel-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* باقي الأنماط الأصلية */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .age-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .age-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .age-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .age-card.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .age-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .age-card.active .age-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .age-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .age-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .age-card.active .age-info h3,
+        .age-card.active .age-info p {
+            color: white;
+        }
+
+        .search-wrapper {
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .search-container {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-xl);
+            padding: 4px 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s;
+        }
+
+        .search-container:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px var(--primary-light);
+        }
+
+        .search-icon {
+            color: var(--gray-400);
+            font-size: 1.1rem;
+        }
+
+        .search-container input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 16px 0;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            color: var(--gray-800);
+        }
+
+        .search-container input::placeholder {
+            color: var(--gray-400);
+        }
+
+        .dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-200);
+            display: none;
+            max-height: 360px;
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .dropdown.show {
+            display: block;
+            animation: slideDown 0.2s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-header {
+            padding: 16px 20px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-600);
+            font-weight: 600;
+            font-size: 0.9rem;
+            position: sticky;
+            top: 0;
+            background: white;
+        }
+
+        .dropdown-item {
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.15s;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-light);
+        }
+
+        .item-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1rem;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 2px;
+        }
+
+        .item-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .tabs-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .tabs-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            background: white;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab i {
+            font-size: 1rem;
+            color: var(--gray-400);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab:hover i {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .tab.active i {
+            color: white;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            min-height: 400px;
+        }
+
+        .placeholder-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            padding: 48px 24px;
+            color: var(--gray-400);
+            text-align: center;
+        }
+
+        .placeholder-state i {
+            font-size: 64px;
+            color: var(--gray-300);
+        }
+
+        .placeholder-state h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gray-300);
+        }
+
+        .placeholder-state p {
+            color: var(--gray-400);
+            font-size: 0.95rem;
+        }
+
+        .info-content {
+            display: none;
+        }
+
+        .info-content.active {
+            display: block;
+        }
+
+        /* أنماط المحتوى الطبي الموسع */
+        .medical-section {
+            margin-bottom: 28px;
+        }
+        
+        .medical-section h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            border-right: 5px solid var(--primary);
+            padding-right: 15px;
+        }
+        
+        .medical-section h3 i {
+            color: var(--primary);
+        }
+        
+        .medical-section h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin: 15px 0 10px;
+            color: var(--gray-700);
+        }
+        
+        .medical-section p {
+            color: var(--gray-600);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .medical-section ul, .medical-section ol {
+            padding-right: 25px;
+            margin-bottom: 15px;
+        }
+        
+        .medical-section li {
+            margin-bottom: 8px;
+            color: var(--gray-600);
+        }
+
+        .alert-box {
+            background: #fef2f2;
+            border-right: 5px solid #b91c1c;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+        }
+        
+        .alert-box h4 {
+            color: #b91c1c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0;
+        }
+        
+        .warning-box {
+            background: #fffbeb;
+            border-right: 5px solid #b45309;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+        }
+        
+        .warning-box h4 {
+            color: #b45309;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0;
+        }
+        
+        .info-box {
+            background: #f0f9ff;
+            border-right: 5px solid #0284c7;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            margin: 20px 0;
+        }
+        
+        .info-box h4 {
+            color: #0284c7;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 0;
+        }
+
+        .footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 24px 40px;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: white;
+            margin-top: auto;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--gray-800);
+            color: white;
+            padding: 14px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .age-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .emergency-float-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 70px;
+                height: 70px;
+            }
+            
+            .emergency-float-btn i {
+                font-size: 2rem;
+            }
+            
+            .emergency-float-btn span {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر الأحمر -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-right">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>دليل التسمم الدوائي</h1>
+                        <p>وزارة الصحة العراقية - مديرية الصحة العامة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <!-- سهم الرجوع في الجهة الثانية (يسار) -->
+                <div class="back-button" onclick="goBack()">
+                    <i class="fas fa-arrow-left"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- زر الطوارئ العائم - بشكل دائري -->
+    <div class="emergency-float-btn" onclick="openEmergencyModal()">
+        <i class="fas fa-phone-alt"></i>
+        <span>911</span>
+    </div>
+
+    <!-- نافذة الطوارئ - من الكود الثاني -->
+    <div id="emergencyModal" class="emergency-modal">
+        <div class="emergency-modal-content">
+            <div class="emergency-modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>طوارئ طبية</h2>
+            </div>
+            <div style="margin-bottom: 20px; text-align: center;">
+                <p style="color: #334155; margin-bottom: 15px;">هل تريد الاتصال بالإسعاف الفوري؟</p>
+                <p style="color: #dc2626; font-size: 0.9rem;"><i class="fas fa-clock"></i> متوفر 24 ساعة</p>
+            </div>
+            <a href="tel:911" class="emergency-call-btn" onclick="closeEmergencyModal()">
+                <i class="fas fa-phone-alt"></i> اتصل بـ 911
+            </a>
+            <button class="emergency-cancel-btn" onclick="closeEmergencyModal()">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- الفئات العمرية -->
+        <div class="age-grid" id="ageGrid">
+            <div class="age-card active" onclick="setAge('children', this)">
+                <div class="age-icon">
+                    <i class="fas fa-child"></i>
+                </div>
+                <div class="age-info">
+                    <h3>أطفال</h3>
+                    
+                </div>
+            </div>
+            <div class="age-card" onclick="setAge('adults', this)">
+                <div class="age-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="age-info">
+                    <h3>بالغون</h3>
+                    
+                </div>
+            </div>
+            <div class="age-card" onclick="setAge('elderly', this)">
+                <div class="age-icon">
+                    <i class="fas fa-user-friends"></i>
+                </div>
+                <div class="age-info">
+                    <h3>كبار السن</h3>
+                    
+                </div>
+            </div>
+        </div>
+
+        <!-- البحث -->
+        <div class="search-wrapper">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="ابحث عن دواء..." autocomplete="off">
+            </div>
+
+            <!-- القائمة المنسدلة -->
+            <div class="dropdown" id="dropdown">
+                <div class="dropdown-header">
+                    <i class="fas fa-pills"></i>
+                    <span>نتائج البحث</span>
+                </div>
+                <div id="dropdownList"></div>
+            </div>
+        </div>
+
+        <!-- تبويبات -->
+        <div class="tabs-wrapper">
+            <div class="tabs-grid" id="tabsGrid">
+                <div class="tab active" onclick="switchTab('definition', this)">
+                    <i class="fas fa-info-circle"></i>
+                    <span>تعريف</span>
+                </div>
+                <div class="tab" onclick="switchTab('symptoms', this)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>الأعراض</span>
+                </div>
+                <div class="tab" onclick="switchTab('firstAid', this)">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>إسعافات أولية</span>
+                </div>
+                <div class="tab" onclick="switchTab('emergency', this)">
+                    <i class="fas fa-ambulance"></i>
+                    <span>طوارئ</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة المعلومات -->
+        <div class="info-card" id="infoCard">
+            <div class="placeholder-state" id="placeholder">
+                <i class="fas fa-capsules"></i>
+                <h3>اختر دواء</h3>
+                <p>سيتم عرض المعلومات الطبية الدقيقة هنا بعد اختيار الدواء</p>
+            </div>
+            <div class="info-content" id="infoContent"></div>
+        </div>
+    </main>
+
+    <!-- تذييل -->
+    <footer class="footer">
+        <p>© 2024 جميع الحقوق محفوظة - وزارة الصحة العراقية. المعلومات مستندة إلى معايير منظمة الصحة العالمية والمصادر الطبية الموثقة.</p>
+    </footer>
+
+    <!-- رسالة منبثقة -->
+    <div class="toast" id="toast">الرجاء اختيار دواء أولاً</div>
+
+    <script>
+        // دوال فتح وإغلاق نافذة الطوارئ - من الكود الثاني
+        function openEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'flex';
+        }
+
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('emergencyModal')) {
+                closeEmergencyModal();
+            }
+        };
+
+        // ==================== بيانات الأدوية الكاملة (جميع الأدوية القديمة + الجديدة) ====================
+        const medicineData = {
+            children: [
+                // الأدوية القديمة للأطفال (محفوظة)
+                { 
+                    id: 'para', 
+                    name: 'باراسيتامول', 
+                    description: 'مسكن وخافض حرارة', 
+                    icon: 'fa-temperature-high',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالباراسيتامول</h3>
+                                <p>الباراسيتامول (Paracetamol) ويعرف أيضاً باسم الأسيتامينوفين (Acetaminophen)، هو دواء يستخدم على نطاق واسع كمسكن للآلام وخافض للحرارة. يعتبر آمناً عند استخدامه بالجرعات الموصى بها (10-15 مغ/كغم لكل جرعة)، لكن الجرعة الزائدة تعتبر حالة طبية طارئة لأنها تسبب تلفاً حاداً في الكبد.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> الجرعات الحرجة</h4>
+                                    <ul>
+                                        <li><strong>الجرعة السامة المحتملة:</strong> 150 مغ/كغم من وزن الجسم خلال 24 ساعة</li>
+                                        <li><strong>الجرعة التي تتطلب تدخلاً طبياً فورياً:</strong> أكثر من 200 مغ/كغم أو 10 غرامات أيهما أقل</li>
+                                    </ul>
+                                </div>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>عند الجرعات الطبيعية، يتم استقلاب الباراسيتامول في الكبد وإخراجه بأمان. أما عند الجرعات الزائدة، فيمتلئ المسار الطبيعي للاستقلاب، ويتحول الدواء إلى مادة سامة تسمى NAPQI التي تدمر خلايا الكبد. تلف الكبد قد لا تظهر أعراضه إلا بعد 24-48 ساعة، وقد يكون مميتاً إذا لم يعالج خلال 8-10 ساعات من تناول الجرعة الزائدة.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالباراسيتامول</h3>
+                                <p>تتطور أعراض التسمم بالباراسيتامول على أربع مراحل سريرية مميزة:</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الأولى (0-24 ساعة)</h4>
+                                    <ul>
+                                        <li><strong>غثيان وتقيؤ:</strong> قد يكون خفيفاً إلى متوسط</li>
+                                        <li><strong>ألم في البطن:</strong> خاصة في المنطقة الشرسوفية (أعلى البطن)</li>
+                                        <li><strong>فقدان الشهية:</strong> عدم الرغبة في تناول الطعام</li>
+                                        <li><strong>شحوب وتعرق:</strong> بشرة باردة ورطبة</li>
+                                        <li><strong>خمول وإعياء عام:</strong> شعور بالتعب والإرهاق</li>
+                                    </ul>
+                                    <p><strong>مهم:</strong> هذه الأعراض قد تكون خفيفة وقد تختفي، لكن هذا لا يعني زوال الخطر!</p>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الثانية (24-72 ساعة)</h4>
+                                    <ul>
+                                        <li><strong>تحسن مؤقت:</strong> تختفي الأعراض الأولية ويشعر المريض بتحسن (فترة الهدوء الكاذب)</li>
+                                        <li><strong>ألم في الربع العلوي الأيمن من البطن:</strong> نتيجة تضخم الكبد والتهابه</li>
+                                        <li><strong>ارتفاع إنزيمات الكبد:</strong> تظهر في تحاليل الدم (ALT, AST)</li>
+                                        <li><strong>قلة البول:</strong> انخفاض كمية البول (علامة خطر)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الثالثة (72-96 ساعة)</h4>
+                                    <ul>
+                                        <li><strong>اصفرار الجلد والعينين (اليرقان):</strong> نتيجة فشل الكبد</li>
+                                        <li><strong>نزيف غير طبيعي:</strong> كدمات، نزيف من اللثة</li>
+                                        <li><strong>ارتفاع حاد في إنزيمات الكبد:</strong> قد تصل إلى عشرات الآلاف</li>
+                                        <li><strong>اعتلال دماغي كبدي:</strong> ارتباك، نعاس، غيبوبة</li>
+                                        <li><strong>فشل كلوي:</strong> قلة البول</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الرابعة (أسبوع وما بعد)</h4>
+                                    <ul>
+                                        <li><strong>مرحلة الشفاء:</strong> إذا نجا المريض، يبدأ الكبد بالتعافي تدريجياً</li>
+                                        <li>قد تستغرق عدة أسابيع لعودة وظائف الكبد إلى طبيعتها</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية لتسمم الباراسيتامول</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها فوراً</h4>
+                                    <ol>
+                                        <li><strong>لا تنتظر ظهور الأعراض - تحرك فوراً:</strong> الوقت عامل حاسم في علاج تسمم الباراسيتامول. الترياق (N-acetylcysteine) يكون أكثر فعالية إذا أعطي خلال 8 ساعات من التسمم.</li>
+                                        <li><strong>اتصل بالإسعاف أو اذهب لأقرب مستشفى فوراً:</strong> حتى لو كانت الجرعة تبدو بسيطة.</li>
+                                        <li><strong>إذا كان المصاب واعياً وقادراً على البلع:</strong> أعطه سوائل (ماء، حليب) لتخفيف تركيز الدواء في المعدة.</li>
+                                        <li><strong>لا تحاول إحداث التقيؤ أبداً:</strong> إلا إذا طلب منك الطبيب ذلك صراحة.</li>
+                                        <li><strong>لا تعطِ الفحم المنشط:</strong> إلا تحت إشراف طبي مباشر.</li>
+                                        <li><strong>احتفظ بعلبة الدواء أو العبوة:</strong> لمعرفة الاسم التجاري والتركيز والجرعة التي تم تناولها.</li>
+                                        <li><strong>حاول تقدير الجرعة التي تم تناولها ووقت تناولها:</strong> هذه معلومات حيوية للفريق الطبي.</li>
+                                        <li><strong>إذا كان المصاب فاقداً للوعي:</strong> افحص التنفس، ضعه على جنبه (وضعية الإفاقة)، وانتظر المساعدة.</li>
+                                    </ol>
+                                </div>
+                                
+                                <h4>طرق الوقاية</h4>
+                                <ul>
+                                    <li><strong>احفظ الأدوية في خزانة مغلقة:</strong> بعيدة عن متناول الأطفال.</li>
+                                    <li><strong>استخدم الجرعة حسب وزن الطفل:</strong> وليس عمره فقط.</li>
+                                    <li><strong>لا تعطِ دواء مخصصاً للكبار للأطفال:</strong> تركيز الأدوية يختلف.</li>
+                                    <li><strong>اقرأ النشرة الداخلية قبل الاستخدام:</strong> تأكد من التركيز والجرعة المناسبة.</li>
+                                    <li><strong>لا تجمع أدوية متعددة تحتوي على الباراسيتامول:</strong> كثير من أدوية البرد والإنفلونزا تحتوي على باراسيتامول.</li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> متى يجب التوجه للطوارئ فوراً؟</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> حالات الطوارئ المطلقة</h4>
+                                    <ul>
+                                        <li><strong>تناول جرعة تتجاوز 150 ملغ/كغم</strong> (أو أكثر من 7.5 غرام للبالغين).</li>
+                                        <li><strong>ظهور أي من أعراض التسمم المذكورة</strong> حتى مع جرعات أقل.</li>
+                                        <li><strong>ألم شديد في البطن</strong> خاصة في الجهة اليمنى العلوية.</li>
+                                        <li><strong>اصفرار العينين أو الجلد</strong> (يرقان).</li>
+                                        <li><strong>تقيؤ مستمر</strong> يمنع تناول السوائل.</li>
+                                        <li><strong>نعاس غير طبيعي أو صعوبة في الاستيقاظ.</strong></li>
+                                        <li><strong>قلة البول</strong> (أقل من 4 مرات تبول خلال 24 ساعة).</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> عوامل تزيد الخطورة</h4>
+                                    <ul>
+                                        <li>أمراض كبدية موجودة مسبقاً</li>
+                                        <li>سوء التغذية أو الصيام الطويل</li>
+                                        <li>تناول أدوية أخرى تؤثر على الكبد</li>
+                                        <li>إدمان الكحول</li>
+                                    </ul>
+                                </div>
+                                
+                                <p><i class="fas fa-file-prescription"></i> <strong>مهم جداً:</strong> خذ علبة الدواء معك إلى المستشفى. إذا أمكن، حدد وقت تناول الجرعة والكمية التي تم تناولها.</p>
+                                
+                                <p><i class="fas fa-hospital"></i> <strong>في المستشفى:</strong> سيتم إجراء تحليل لمستوى الباراسيتامول في الدم، وإعطاء مضاد التسمم (N-acetylcysteine) عن طريق الوريد، وهو فعال أكثر إذا أعطي خلال 8 ساعات.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'iron', 
+                    name: 'الحديد', 
+                    description: 'أقراص الحديد - مكمل غذائي', 
+                    icon: 'fa-tablets',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالحديد</h3>
+                                <p>الحديد (Iron) معدن أساسي لتصنيع الهيموغلوبين في الدم. يستخدم كمكمل غذائي لعلاج فقر الدم الناتج عن نقص الحديد. يعتبر الحديد من أكثر المواد سمية للأطفال، خاصة الأقراص الملونة التي تجذب الأطفال وتشبه الحلوى.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-skull-crosswind"></i> تحذير: الحديد شديد السمية للأطفال</h4>
+                                    <p>جرعة قليلة من الحديد قد تكون قاتلة للطفل. الأقراص الملونة واللامعة تجذب الأطفال بشكل خاص. أي ابتلاع لأقراص الحديد من قبل طفل يعتبر حالة طارئة.</p>
+                                </div>
+                                
+                                <h4>الجرعات الحرجة (محسوبة على أساس الحديد الأولي):</h4>
+                                <ul>
+                                    <li><strong>جرعة سامة:</strong> 20-60 ملغ/كغم من الحديد الأولي</li>
+                                    <li><strong>جرعة قاتلة:</strong> أكثر من 60 ملغ/كغم من الحديد الأولي</li>
+                                    <li><strong>ملاحظة مهمة:</strong> قرص واحد من حديد البالغين (كبريتات الحديدوز) قد يحتوي على 60-100 ملغ حديد أولي</li>
+                                </ul>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الحديد الزائد يسبب تآكل في بطانة المعدة والأمعاء، ثم يمتص إلى الدم ويترسب في الكبد والقلب، مسبباً تلفاً في الخلايا واضطراباً في عملية الأيض الخلوي، مما يؤدي إلى فشل أعضاء متعدد.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض تسمم الحديد</h3>
+                                <p>يمر تسمم الحديد بخمس مراحل سريرية مميزة:</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الأولى (0-6 ساعات) - المرحلة المعدية الحادة</h4>
+                                    <ul>
+                                        <li><strong>تقيؤ شديد:</strong> قد يكون دموي (قيء أسود أو بني)</li>
+                                        <li><strong>إسهال مائي أو دموي:</strong> براز أسود أو دموي</li>
+                                        <li><strong>ألم حاد في البطن:</strong> مغص وتقلصات شديدة</li>
+                                        <li><strong>نعاس وخمول:</strong> قد يتطور إلى غيبوبة</li>
+                                        <li><strong>شحوب وتعرق:</strong> بشرة باردة ورطبة</li>
+                                        <li><strong>هبوط ضغط الدم:</strong> وتسارع نبضات القلب</li>
+                                        <li><strong>جفاف شديد:</strong> نتيجة فقدان السوائل</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الثانية (6-24 ساعة) - مرحلة الهدوء الكاذب</h4>
+                                    <ul>
+                                        <li><strong>تحسن مؤقت:</strong> تختفي الأعراض الحادة ويشعر المريض بتحسن</li>
+                                        <li><strong>هذا التحسن لا يعني زوال الخطر!</strong> بل هو فترة هدوء قبل الانهيار</li>
+                                        <li><strong>خلال هذه المرحلة:</strong> الحديد يترسب في الأعضاء الحيوية (الكبد، القلب)</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الثالثة (12-48 ساعة) - مرحلة الصدمة والفشل العضوي</h4>
+                                    <ul>
+                                        <li><strong>فشل كبدي حاد:</strong> اصفرار الجلد والعينين</li>
+                                        <li><strong>صدمة وهبوط حاد في الضغط:</strong> لا يستجيب للسوائل</li>
+                                        <li><strong>اضطراب تخثر الدم:</strong> نزيف داخلي وخارجي</li>
+                                        <li><strong>فشل كلوي:</strong> قلة البول أو انقطاعه</li>
+                                        <li><strong>غيبوبة:</strong> قد تدخل المريض في غيبوبة</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-clock"></i> المرحلة الرابعة (2-4 أسابيع) - مرحلة المتأخرات</h4>
+                                    <ul>
+                                        <li><strong>انسداد معوي:</strong> نتيجة تليف وتندب في الأمعاء</li>
+                                        <li><strong>تضيق البواب:</strong> صعوبة في إفراغ المعدة</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية لتسمم الحديد</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> تحذيرات مهمة - ممنوع منعاً باتاً</h4>
+                                    <ul>
+                                        <li><strong>لا تحاول إحداث التقيؤ أبداً:</strong> إلا إذا طلب منك الطبيب صراحة.</li>
+                                        <li><strong>لا تعطِ الحليب أو مضادات الحموضة:</strong> فهي لا تمنع امتصاص الحديد وقد تزيد الوضع سوءاً.</li>
+                                        <li><strong>لا تعطِ الفحم المنشط:</strong> لأنه لا يرتبط بالحديد جيداً.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الصحيحة</h4>
+                                    <ol>
+                                        <li><strong>اتصل بالإسعاف فوراً:</strong> أو انقل المصاب إلى أقرب مستشفى. كل دقيقة مهمة.</li>
+                                        <li><strong>إذا كان المصاب واعياً وقادراً على البلع:</strong> أعطه سوائل (ماء فقط) لتخفيف التركيز.</li>
+                                        <li><strong>خذ علبة الدواء معك:</strong> لتحديد الجرعة ونوع ملح الحديد (كبريتات، فومارات، غلوكونات).</li>
+                                        <li><strong>حاول تقدير عدد الأقراص التي تم تناولها ووقت تناولها:</strong> هذه معلومات حيوية.</li>
+                                        <li><strong>إذا كان المصاب فاقداً للوعي:</strong> افحص التنفس، ضعه على جنبه (وضعية الإفاقة)، وانتظر المساعدة.</li>
+                                    </ol>
+                                </div>
+                                
+                                <h4>الوقاية من تسمم الحديد</h4>
+                                <ul>
+                                    <li><strong>احفظ أقراص الحديد في عبوات مقاومة للأطفال:</strong> العبوات الآمنة التي يصعب فتحها.</li>
+                                    <li><strong>لا تترك أقراص الحديد في أماكن مرئية:</strong> على الطاولات، في الحقائب، على المنضدة.</li>
+                                    <li><strong>أخبر الأطفال أن هذه أدوية وليست حلوى:</strong> علمهم أن الأدوية للعلاج فقط.</li>
+                                    <li><strong>استخدم القطرات السائلة بدلاً من الأقراص للأطفال:</strong> أسهل في الجرعات وأقل جاذبية.</li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> متى تكون حالة طارئة؟</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> طوارئ مطلقة - اتصل بالإسعاف فوراً</h4>
+                                    <ul>
+                                        <li><strong>أي ابتلاع لأقراص الحديد من قبل طفل:</strong> حتى لو كانت كمية صغيرة.</li>
+                                        <li><strong>ظهور أعراض التسمم:</strong> مثل التقيؤ، الإسهال، ألم البطن.</li>
+                                        <li><strong>وجود دم في القيء أو البراز:</strong> قيء أسود، براز أسود.</li>
+                                        <li><strong>ألم شديد في البطن:</strong> لا يهدأ.</li>
+                                        <li><strong>فقدان الوعي أو النعاس الشديد.</strong></li>
+                                        <li><strong>شحوب شديد وبرودة الأطراف.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-calculator"></i> تقدير الخطورة</h4>
+                                    <ul>
+                                        <li><strong>أقل من 20 ملغ/كغم:</strong> غالباً لا تسبب أعراضاً خطيرة.</li>
+                                        <li><strong>20-60 ملغ/كغم:</strong> أعراض معتدلة إلى شديدة، تحتاج تدخلاً طبياً.</li>
+                                        <li><strong>أكثر من 60 ملغ/كغم:</strong> خطيرة جداً، قد تكون قاتلة.</li>
+                                    </ul>
+                                </div>
+                                
+                                <p><i class="fas fa-file-prescription"></i> <strong>مهم جداً:</strong> خذ علبة الدواء معك إلى المستشفى. أحضر جميع الأدوية التي يعتقد أنه تم تناولها.</p>
+                                
+                                <p><i class="fas fa-x-ray"></i> <strong>في المستشفى:</strong> سيتم إجراء أشعة سينية للبطن (أقراص الحديد تظهر في الأشعة)، وتحليل مستوى الحديد في الدم، وإعطاء مضاد التسمم (ديفيروكسامين) عن طريق الوريد.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'amox', 
+                    name: 'أموكسيسيلين', 
+                    description: 'مضاد حيوي', 
+                    icon: 'fa-capsules',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالأموكسيسيلين</h3>
+                                <p>الأموكسيسيلين (Amoxicillin) هو مضاد حيوي واسع المجال من عائلة البنسلين. يستخدم لعلاج العديد من الالتهابات البكتيرية. يعتبر آمناً نسبياً بشكل عام، والجرعة الزائدة نادراً ما تسبب تسمماً خطيراً، لكنها قد تسبب أعراضاً مزعجة. الخطر الأكبر يكمن في حدوث تفاعل تحسسي شديد.</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> الجرعات</h4>
+                                    <ul>
+                                        <li><strong>الجرعة العلاجية للأطفال:</strong> 20-50 مغ/كغم/يوم مقسمة على جرعات.</li>
+                                        <li><strong>الجرعة العلاجية للبالغين:</strong> 250-500 مغ كل 8 ساعات.</li>
+                                        <li><strong>الجرعة الزائدة:</strong> عادة ما تكون أكثر من 2-3 أضعاف الجرعة العلاجية قد تسبب أعراضاً.</li>
+                                    </ul>
+                                </div>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الأموكسيسيلين آمن بشكل عام، والجرعة الزائدة قد تسبب تهيجاً في الجهاز الهضمي. الخطر الرئيسي هو تحسس الجسم للدواء، والذي قد يحدث حتى مع الجرعات الطبيعية.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالأموكسيسيلين</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-stomach"></i> أعراض هضمية (الأكثر شيوعاً)</h4>
+                                    <ul>
+                                        <li><strong>غثيان وتقيؤ:</strong> قد يحدث بعد الجرعات الكبيرة.</li>
+                                        <li><strong>إسهال:</strong> قد يكون مائياً، نتيجة اضطراب فلورا الأمعاء.</li>
+                                        <li><strong>ألم وتقلصات في البطن.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-allergies"></i> أعراض الحساسية (قد تكون خطيرة)</h4>
+                                    <ul>
+                                        <li><strong>طفح جلدي:</strong> ظهور بقع حمراء مثيرة للحكة.</li>
+                                        <li><strong>تورم الوجه، الشفتين، اللسان، أو الحلق.</strong></li>
+                                        <li><strong>صعوبة في التنفس.</strong></li>
+                                        <li><strong>صفير أثناء التنفس.</strong></li>
+                                        <li><strong>حكة شديدة في الجسم.</strong></li>
+                                        <li><strong>الدوخة أو الإغماء (هبوط ضغط).</strong></li>
+                                    </ul>
+                                    <p><strong>صدمة الحساسية (Anaphylaxis)</strong> هي حالة طارئة تهدد الحياة وتتطلب تدخلاً فورياً.</p>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية (نادرة)</h4>
+                                    <ul>
+                                        <li><strong>صداع.</strong></li>
+                                        <li><strong>دوخة.</strong></li>
+                                        <li><strong>تشنجات:</strong> في حالات الجرعات العالية جداً أو عند مرضى القصور الكلوي.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> للحالات غير التحسسية</h4>
+                                    <ol>
+                                        <li><strong>أعط سوائل:</strong> ماء أو حليب لتخفيف تهيج المعدة.</li>
+                                        <li><strong>لا تسبب التقيؤ:</strong> عادة لا داعي لذلك.</li>
+                                        <li><strong>راقب الأعراض:</strong> إذا استمر الإسهال أو التقيؤ، قد تحتاج لتعويض السوائل.</li>
+                                        <li><strong>تواصل مع الطبيب:</strong> خاصة إذا كان المصاب طفلاً أو لديه أمراض مزمنة.</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> للحالات التحسسية</h4>
+                                    <ol>
+                                        <li><strong>إذا ظهرت علامات حساسية شديدة (تورم، صعوبة تنفس):</strong> اتصل بالإسعاف فوراً.</li>
+                                        <li><strong>إذا كان هناك حاقن أدرينالين ذاتي (EpiPen):</strong> استخدمه فوراً حسب التعليمات.</li>
+                                        <li><strong>ضع المصاب في وضعية مريحة:</strong> إذا كان يعاني من صعوبة تنفس، اجعله يجلس. إذا كان في حالة صدمة، ارفع قدميه.</li>
+                                    </ol>
+                                </div>
+                                
+                                <h4>الوقاية</h4>
+                                <ul>
+                                    <li><strong>أخبر طبيبك إذا كان لديك حساسية من البنسلين قبل وصف الدواء.</strong></li>
+                                    <li><strong>لا تتناول مضادات حيوية بدون وصفة طبية.</strong></li>
+                                    <li><strong>أكمل الجرعة الموصوفة كاملة، ولا توقف الدواء مبكراً.</strong></li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> متى تكون حالة طارئة؟</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> طوارئ مطلقة - اتصل بالإسعاف فوراً</h4>
+                                    <ul>
+                                        <li><strong>ظهور علامات حساسية شديدة:</strong>
+                                            <ul>
+                                                <li>تورم الوجه، الشفتين، اللسان، أو الحلق.</li>
+                                                <li>صعوبة في التنفس أو بلع الريق.</li>
+                                                <li>صفير شديد أثناء التنفس.</li>
+                                                <li>فقدان الوعي أو الدوخة الشديدة.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>تقيؤ شديد ومستمر:</strong> يمنع تناول السوائل ويسبب جفافاً.</li>
+                                        <li><strong>إسهال شديد:</strong> خاصة إذا كان مصحوباً بدم.</li>
+                                        <li><strong>تشنجات.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>ملاحظة مهمة:</strong> أي شخص لديه تاريخ معروف لحساسية البنسلين ويتناول الدواء عن طريق الخطأ يجب مراقبته عن كثب، والتوجه للطوارئ فور ظهور أي أعراض تحسسية.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'cough', 
+                    name: 'شراب كحة', 
+                    description: 'مضاد سعال', 
+                    icon: 'fa-lungs',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بأدوية الكحة</h3>
+                                <p>أدوية الكحة غالباً ما تكون مستحضرات مركبة تحتوي على عدة مواد فعالة، منها مضادات الهيستامين، مضادات الاحتقان، مثبطات السعال (مثل الديكستروميثورفان)، وطاردات البلغم. التسمم بها يختلف حسب المكونات. بعضها قد يسبب تأثيرات خطيرة خاصة للأطفال.</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> المكونات الخطرة الشائعة</h4>
+                                    <ul>
+                                        <li><strong>مضادات الهيستامين (مثل كلورفينيرامين، دايفينهايدرامين):</strong> تسبب النعاس، جفاف الفم، وتسارع القلب.</li>
+                                        <li><strong>الديكستروميثورفان:</strong> مثبط للسعال، بجرعات عالية يسبب هلوسة، هياج، وترنح.</li>
+                                        <li><strong>السودوإيفيدرين:</strong> مضاد احتقان، يسبب تسارع القلب، ارتفاع الضغط، والهياج.</li>
+                                        <li><strong>الغايفينيسين:</strong> طارد للبلغم، آمن نسبياً، لكن بجرعات كبيرة يسبب غثيان وتقيؤ.</li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>الجرعات السامة:</strong> تختلف حسب المادة الفعالة ووزن الطفل. الجرعة الزائدة تعتبر تناول أكثر من 2-3 أضعاف الجرعة الموصى بها لعمر ووزن الطفل.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بأدوية الكحة</h3>
+                                <p>تختلف الأعراض حسب المكون الرئيسي في الشراب:</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-bed"></i> إذا كان المكون الرئيسي مضاد هيستامين</h4>
+                                    <ul>
+                                        <li><strong>نعاس شديد:</strong> قد يصل إلى غيبوبة.</li>
+                                        <li><strong>جفاف الفم والجلد.</strong></li>
+                                        <li><strong>اتساع حدقة العين.</strong></li>
+                                        <li><strong>احمرار الوجه.</strong></li>
+                                        <li><strong>ارتفاع حرارة الجسم.</strong></li>
+                                        <li><strong>تسارع نبضات القلب.</strong></li>
+                                        <li><strong>هياج وهلوسة:</strong> خاصة عند الأطفال (تأثير متناقض).</li>
+                                        <li><strong>تشنجات:</strong> في الحالات الشديدة.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> إذا كان المكون الرئيسي ديكستروميثورفان</h4>
+                                    <ul>
+                                        <li><strong>دوخة وترنح:</strong> صعوبة في المشي.</li>
+                                        <li><strong>كلام غير مفهوم.</strong></li>
+                                        <li><strong>حركات لا إرادية للعين (رأرأة).</strong></li>
+                                        <li><strong>غثيان وتقيؤ.</strong></li>
+                                        <li><strong>هياج وهلوسة:</strong> خاصة بجرعات عالية.</li>
+                                        <li><strong>تسارع نبضات القلب وارتفاع الضغط.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heartbeat"></i> إذا كان المكون الرئيسي مضاد احتقان</h4>
+                                    <ul>
+                                        <li><strong>تسارع شديد في نبضات القلب.</strong></li>
+                                        <li><strong>ارتفاع ضغط الدم.</strong></li>
+                                        <li><strong>هياج وعصبية.</strong></li>
+                                        <li><strong>أرق.</strong></li>
+                                        <li><strong>رعشة.</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>لا تسبب التقيؤ:</strong> خاصة إذا كان المصاب نعساناً، فقد يسبب ذلك استنشاق القيء.</li>
+                                        <li><strong>إذا كان المصاب واعياً:</strong> أعطه سوائل (ماء) لتخفيف الدواء.</li>
+                                        <li><strong>حاول إبقاء المصاب مستيقظاً:</strong> إذا كان يشعر بنعاس شديد.</li>
+                                        <li><strong>راقب التنفس:</strong> تأكد من أن التنفس طبيعي وبمعدل مناسب.</li>
+                                        <li><strong>خذ علبة الدواء معك:</strong> لمعرفة المكونات الفعالة والتركيز.</li>
+                                        <li><strong>اتصل بالطوارئ أو اذهب للمستشفى:</strong> إذا ظهرت أعراض خطيرة أو إذا كان المصاب طفلاً صغيراً.</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> حالات خاصة</h4>
+                                    <ul>
+                                        <li><strong>إذا كان المصاب فاقداً للوعي:</strong> ضعه على جنبه (وضعية الإفاقة)، افحص التنفس، واطلب المساعدة فوراً.</li>
+                                        <li><strong>إذا كان المصاب يعاني من هياج شديد:</strong> حاول تهدئته، وتأكد من أنه في مكان آمن لا يؤذي نفسه فيه.</li>
+                                        <li><strong>إذا توقف التنفس:</strong> ابدأ الإنعاش القلبي الرئوي فوراً إذا كنت مدرباً.</li>
+                                    </ul>
+                                </div>
+                                
+                                <h4>الوقاية</h4>
+                                <ul>
+                                    <li><strong>لا تعطِ أدوية الكحة للأطفال أقل من 6 سنوات:</strong> إلا بوصفة طبية.</li>
+                                    <li><strong>استخدم أدوات القياس المرفقة مع الدواء:</strong> وليس ملعقة الطعام.</li>
+                                    <li><strong>لا تجمع بين عدة أدوية تحتوي على نفس المكونات.</strong></li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> متى تكون حالة طارئة؟</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> طوارئ مطلقة - اتصل بالإسعاف فوراً</h4>
+                                    <ul>
+                                        <li><strong>صعوبة في التنفس أو بطء شديد في التنفس.</strong></li>
+                                        <li><strong>فقدان الوعي أو صعوبة في الاستيقاظ.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                        <li><strong>هلوسة أو هياج شديد.</strong></li>
+                                        <li><strong>تسارع شديد في نبضات القلب.</strong></li>
+                                        <li><strong>تقيؤ مستمر.</strong></li>
+                                        <li><strong>شك في تناول جرعة كبيرة من قبل طفل صغير.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>مهم:</strong> بعض أدوية الكحة قد تسبب تثبيط تنفسي خطير، خاصة عند خلطها مع أدوية أخرى أو عند إعطائها للأطفال أقل من سنتين. لا تتردد في طلب المساعدة.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'vitd', 
+                    name: 'فيتامين د', 
+                    description: 'مكمل فيتامين د', 
+                    icon: 'fa-sun',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بفيتامين د</h3>
+                                <p>فيتامين د (Vitamin D) هو فيتامين ذائب في الدهون، يلعب دوراً أساسياً في امتصاص الكالسيوم والحفاظ على صحة العظام. على عكس الفيتامينات الذائبة في الماء، يتراكم فيتامين د في الجسم ولا يخرج بسرعة في البول، مما يعني أن الجرعات العالية المستمرة قد تسبب تراكماً ساماً.</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-calculator"></i> الجرعات الحرجة</h4>
+                                    <ul>
+                                        <li><strong>الجرعة اليومية الموصى بها للأطفال:</strong> 400-600 وحدة دولية.</li>
+                                        <li><strong>الجرعة القصوى الآمنة يومياً:</strong> 1000-1500 وحدة دولية للأطفال.</li>
+                                        <li><strong>الجرعة السامة الحادة:</strong> أكثر من 300,000 وحدة دولية في فترة قصيرة.</li>
+                                        <li><strong>التسمم المزمن:</strong> تناول جرعات عالية (أكثر من 10,000 وحدة دولية يومياً) لعدة أشهر.</li>
+                                    </ul>
+                                </div>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>فيتامين د الزائد يسبب زيادة امتصاص الكالسيوم من الأمعاء وإطلاقه من العظام، مما يؤدي إلى ارتفاع مستوى الكالسيوم في الدم (فرط كالسيوم الدم). هذا الارتفاع يؤثر على وظائف الكلى والقلب والأعصاب.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بفيتامين د</h3>
+                                <p>الأعراض تنتج بشكل رئيسي عن ارتفاع الكالسيوم في الدم:</p>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-stomach"></i> أعراض هضمية</h4>
+                                    <ul>
+                                        <li><strong>غثيان وتقيؤ:</strong> من الأعراض المبكرة.</li>
+                                        <li><strong>إمساك:</strong> شائع جداً.</li>
+                                        <li><strong>فقدان الشهية:</strong> عدم الرغبة في تناول الطعام.</li>
+                                        <li><strong>ألم في البطن.</strong></li>
+                                        <li><strong>عطش شديد:</strong> وجفاف الفم.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>ضعف عام وإرهاق.</strong></li>
+                                        <li><strong>دوخة وصداع.</strong></li>
+                                        <li><strong>ارتباك وتشوش ذهني.</strong></li>
+                                        <li><strong>نعاس.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية وكلوية</h4>
+                                    <ul>
+                                        <li><strong>كثرة التبول:</strong> خاصة في الليل.</li>
+                                        <li><strong>الجفاف.</strong></li>
+                                        <li><strong>اضطراب في نظم القلب:</strong> قد يسبب خفقان.</li>
+                                        <li><strong>ارتفاع ضغط الدم.</strong></li>
+                                        <li><strong>تكون حصوات كلوية:</strong> على المدى الطويل.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> في الحالات الشديدة</h4>
+                                    <ul>
+                                        <li><strong>فشل كلوي:</strong> نتيجة ترسب الكالسيوم في الكلى.</li>
+                                        <li><strong>غيبوبة.</strong></li>
+                                        <li><strong>اضطراب شديد في نظم القلب.</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>أوقف تناول فيتامين د فوراً:</strong> هذه أول وأهم خطوة.</li>
+                                        <li><strong>أعط سوائل:</strong> شجع المصاب على شرب كميات كبيرة من الماء للمساعدة في خفض الكالسيوم.</li>
+                                        <li><strong>تجنب الأطعمة الغنية بالكالسيوم:</strong> مثل الحليب ومشتقاته مؤقتاً.</li>
+                                        <li><strong>اتصل بالطبيب:</strong> خاصة إذا كان المصاب طفلاً أو ظهرت عليه أعراض.</li>
+                                        <li><strong>خذ علبة الدواء معك:</strong> لتحديد الجرعة التي تم تناولها ومدة الاستخدام.</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> ملاحظات مهمة</h4>
+                                    <ul>
+                                        <li>تسمم فيتامين د عادة ما يكون مزمناً نتيجة الاستخدام الطويل للجرعات العالية، وليس حالة طارئة حادة في أغلب الأحيان، لكنه يحتاج تدخلاً طبياً.</li>
+                                        <li>الأعراض قد لا تظهر إلا بعد أسابيع أو أشهر من بدء تناول الجرعات العالية.</li>
+                                    </ul>
+                                </div>
+                                
+                                <h4>الوقاية</h4>
+                                <ul>
+                                    <li><strong>لا تتجاوز الجرعة الموصى بها من فيتامين د:</strong> استشر الطبيب لتحديد الجرعة المناسبة.</li>
+                                    <li><strong>احفظ المكملات الغذائية بعيداً عن متناول الأطفال.</strong></li>
+                                    <li><strong>راقب علامات فرط الكالسيوم:</strong> إذا كنت تتناول جرعات عالية.</li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> متى تكون حالة طارئة؟</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالطوارئ أو اذهب للمستشفى فوراً إذا ظهرت</h4>
+                                    <ul>
+                                        <li><strong>تغير في مستوى الوعي:</strong> ارتباك شديد، نعاس غير طبيعي.</li>
+                                        <li><strong>اضطراب في نظم القلب:</strong> خفقان شديد، شعور بأن القلب يتوقف.</li>
+                                        <li><strong>تقيؤ مستمر:</strong> يمنع تناول السوائل.</li>
+                                        <li><strong>علامات جفاف شديد:</strong> جفاف الفم الشديد، عيون غائرة، قلة شديدة في التبول.</li>
+                                        <li><strong>ضعف شديد في العضلات.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم قياس مستوى الكالسيوم وفيتامين د في الدم. العلاج يشمل إعطاء سوائل وريدية، وأدوية لخفض الكالسيوم، وفي الحالات الشديدة قد يحتاج المريض لغسيل الكلى.</p>
+                                
+                            </div>
+                        `
+                    }
+                }
+            ],
+            adults: [
+                // الأدوية القديمة للبالغين (محفوظة)
+                { 
+                    id: 'diaz', 
+                    name: 'ديازيبام', 
+                    description: 'مهدئ - منوم', 
+                    icon: 'fa-bed',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالديازيبام</h3>
+                                <p>الديازيبام (Diazepam) هو دواء من عائلة البنزوديازيبينات، يستخدم كمهدئ ومنوم ومرخي للعضلات ولعلاج التشنجات. يعمل على تثبيط الجهاز العصبي المركزي. التسمم به يحدث عند تناول جرعات عالية، أو عند خلطه مع مواد أخرى مثل الكحول أو المسكنات الأفيونية.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> تحذير شديد</h4>
+                                    <p>خلط الديازيبام مع الكحول أو المواد الأفيونية أو أي مثبطات أخرى للجهاز العصبي يزيد من خطر توقف التنفس والوفاة بشكل كبير جداً.</p>
+                                </div>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الديازيبام يزيد من تأثير الناقل العصبي GABA المثبط، مما يؤدي إلى تثبيط شديد في وظائف الجهاز العصبي المركزي، ويسبب هبوطاً في التنفس وضغط الدم، وقد يؤدي إلى الغيبوبة والوفاة.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالديازيبام</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>نعاس شديد:</strong> صعوبة في الاستيقاظ، قد ينام المصاب بعمق.</li>
+                                        <li><strong>دوخة ودوار:</strong> عدم اتزان.</li>
+                                        <li><strong>اضطراب في الكلام:</strong> كلام متداخل غير مفهوم.</li>
+                                        <li><strong>زغللة في الرؤية:</strong> رؤية مزدوجة أو ضبابية.</li>
+                                        <li><strong>ارتباك وتشوش ذهني.</strong></li>
+                                        <li><strong>ضعف عضلي:</strong> صعوبة في الوقوف أو المشي.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-lungs"></i> أعراض تنفسية</h4>
+                                    <ul>
+                                        <li><strong>بطء التنفس:</strong> أقل من 12 نفساً في الدقيقة.</li>
+                                        <li><strong>تنفس سطحي:</strong> شهيق وزفير ضعيف.</li>
+                                        <li><strong>توقف التنفس:</strong> في الجرعات العالية جداً أو عند خلطها مع مواد أخرى.</li>
+                                        <li><strong>زرقة:</strong> تغير لون الشفاه والأطراف إلى الأزرق.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية ودورية</h4>
+                                    <ul>
+                                        <li><strong>هبوط ضغط الدم:</strong> دوخة شديدة عند الوقوف.</li>
+                                        <li><strong>بطء نبضات القلب:</strong> أقل من 60 نبضة في الدقيقة.</li>
+                                    </ul>
+                                </div>
+                                
+                                <h4>في الحالات الشديدة:</h4>
+                                <ul>
+                                    <li>غيبوبة</li>
+                                    <li>انخفاض حرارة الجسم</li>
+                                    <li>فشل تنفسي</li>
+                                </ul>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>تأكد من سلامة مجرى التنفس:</strong> إذا كان المصاب فاقداً للوعي، افتح فمه وتأكد من عدم وجود عائق.</li>
+                                        <li><strong>إذا كان المصاب واعياً:</strong> حاول إبقاءه مستيقظاً بالتحدث معه وتحريكه بلطف.</li>
+                                        <li><strong>راقب التنفس باستمرار:</strong> احسب عدد الأنفاس في الدقيقة.</li>
+                                        <li><strong>لا تعطِ أي شيء عن طريق الفم:</strong> إذا كان المصاب فاقداً للوعي أو يعاني من صعوبة في البلع.</li>
+                                        <li><strong>إذا توقف التنفس:</strong> ابدأ الإنعاش القلبي الرئوي فوراً إذا كنت مدرباً.</li>
+                                        <li><strong>ضع المصاب على جنبه (وضعية الإفاقة):</strong> إذا كان فاقداً للوعي ولكنه يتنفس.</li>
+                                        <li><strong>لا تحاول إحداث التقيؤ.</strong></li>
+                                        <li><strong>لا تعطِ القهوة أو المنبهات:</strong> لإبقاء المصاب مستيقظاً.</li>
+                                    </ol>
+                                </div>
+                                
+                                <h4>الوقاية</h4>
+                                <ul>
+                                    <li><strong>استخدم الجرعة المحددة من قبل الطبيب فقط.</strong></li>
+                                    <li><strong>لا تشرب الكحول أبداً مع المهدئات.</strong></li>
+                                    <li><strong>لا تقم بقيادة السيارة بعد تناول المهدئات.</strong></li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> حالات الطوارئ المطلقة</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا ظهرت</h4>
+                                    <ul>
+                                        <li><strong>صعوبة في التنفس أو توقف التنفس.</strong></li>
+                                        <li><strong>فقدان الوعي أو عدم القدرة على الاستيقاظ.</strong></li>
+                                        <li><strong>تناول جرعة كبيرة (أكثر من 10 أضعاف الجرعة العلاجية).</strong></li>
+                                        <li><strong>خلط الدواء مع كحول أو أي أدوية أخرى.</strong></li>
+                                        <li><strong>زرقة في الشفاه أو الأطراف.</strong></li>
+                                        <li><strong>انخفاض شديد في ضغط الدم (إغماء).</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء الفحم المنشط إذا كانت الجرعة خلال ساعتين. يوجد مضاد نوعي (Flumazenil) لكن استخدامه محدود. العلاج الرئيسي هو دعم التنفس.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'amit', 
+                    name: 'أميتريبتيلين', 
+                    description: 'مضاد اكتئاب', 
+                    icon: 'fa-brain',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالأميتريبتيلين</h3>
+                                <p>الأميتريبتيلين (Amitriptyline) هو دواء من عائلة مضادات الاكتئاب ثلاثية الحلقات (TCA). يستخدم لعلاج الاكتئاب وبعض أنواع الألم المزمن. التسمم به خطير جداً ويهدد الحياة حتى بجرعات زائدة صغيرة نسبياً، لأنه يؤثر على القلب والجهاز العصبي.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> تحذير شديد</h4>
+                                    <p>الأميتريبتيلين من أخطر الأدوية في الجرعة الزائدة. جرعة زائدة صغيرة (أكثر من 5-10 أضعاف الجرعة العلاجية) قد تسبب اضطرابات قلبية قاتلة وتشنجات.</p>
+                                </div>
+                                
+                                <h4>الجرعات الحرجة:</h4>
+                                <ul>
+                                    <li><strong>الجرعة العلاجية:</strong> 75-150 مغ يومياً.</li>
+                                    <li><strong>جرعة سامة:</strong> أكثر من 500 مغ.</li>
+                                    <li><strong>جرعة قاتلة محتملة:</strong> أكثر من 1000 مغ (1 غرام).</li>
+                                </ul>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الأميتريبتيلين يسبب تسمماً من خلال عدة آليات: تثبيط قنوات الصوديوم في القلب (يسبب اضطرابات نظم)، تأثير مضاد للكولين، وتثبيط الجهاز العصبي المركزي.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالأميتريبتيلين</h3>
+                                <p>تظهر الأعراض عادة خلال 1-4 ساعات من تناول الجرعة وتتطور بسرعة:</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية (أخطرها)</h4>
+                                    <ul>
+                                        <li><strong>تسارع نبضات القلب.</strong></li>
+                                        <li><strong>اضطراب في نظم القلب:</strong> قد يصل إلى رجفان بطيني.</li>
+                                        <li><strong>انخفاض ضغط الدم.</strong></li>
+                                        <li><strong>اتساع في مركب QRS على تخطيط القلب.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>تشنجات:</strong> شائعة في التسمم الشديد.</li>
+                                        <li><strong>نعاس قد يتطور لغيبوبة.</strong></li>
+                                        <li><strong>ارتباك وهلاوس.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-eye"></i> أعراض مضادة للكولين</h4>
+                                    <ul>
+                                        <li><strong>اتساع حدقة العين.</strong></li>
+                                        <li><strong>جفاف الفم والجلد.</strong></li>
+                                        <li><strong>احتباس البول.</strong></li>
+                                        <li><strong>ارتفاع حرارة الجسم.</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> تحذيرات مهمة</h4>
+                                    <ul>
+                                        <li><strong>لا تسبب التقيؤ أبداً:</strong> لأن التقيؤ قد يسبب تشنجات أو اضطراب نظم مفاجئ.</li>
+                                        <li><strong>هذه حالة طارئة تهدد الحياة:</strong> لا تنتظر ظهور الأعراض.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>اتصل بالإسعاف فوراً.</strong></li>
+                                        <li><strong>إذا كان المصاب واعياً:</strong> ابق معه وحاول تهدئته.</li>
+                                        <li><strong>راقب التنفس والنبض باستمرار.</strong></li>
+                                        <li><strong>إذا توقف التنفس:</strong> ابدأ الإنعاش القلبي الرئوي.</li>
+                                        <li><strong>إذا حدثت تشنجات:</strong> ابعد الأشياء الخطرة، لا تضع شيئاً في فمه.</li>
+                                        <li><strong>خذ علبة الدواء معك إلى المستشفى.</strong></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ مطلقة</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً في الحالات التالية</h4>
+                                    <ul>
+                                        <li><strong>أي شك في تناول جرعة زائدة من الأميتريبتيلين.</strong></li>
+                                        <li><strong>فقدان الوعي.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                        <li><strong>اضطراب في نبضات القلب.</strong></li>
+                                        <li><strong>تسارع شديد في التنفس أو صعوبة في التنفس.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء بيكربونات الصوديوم عن طريق الوريد لعلاج اضطرابات القلب، وأدوية مضادة للتشنجات. قد يحتاج المريض إلى تنفس صناعي.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'ibu', 
+                    name: 'ايبوبروفين', 
+                    description: 'مسكن ومضاد التهاب', 
+                    icon: 'fa-tablets',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالايبوبروفين</h3>
+                                <p>الايبوبروفين (Ibuprofen) هو دواء من عائلة مضادات الالتهاب غير الستيرويدية (NSAIDs). يستخدم بشكل واسع كمسكن للآلام، خافض للحرارة، ومضاد للالتهاب. يعتبر آمناً نسبياً في الجرعات العلاجية، لكن الجرعة الزائدة قد تسبب أعراضاً مزعجة، ونادراً ما تكون قاتلة.</p>
+                                
+                                <h4>الجرعات الحرجة:</h4>
+                                <ul>
+                                    <li><strong>الجرعة العلاجية للبالغين:</strong> 200-400 مغ كل 4-6 ساعات.</li>
+                                    <li><strong>الحد الأقصى اليومي:</strong> 1200-3200 مغ حسب الحالة.</li>
+                                    <li><strong>جرعة سامة:</strong> أكثر من 100 مغ/كغم.</li>
+                                    <li><strong>جرعة شديدة السمية:</strong> أكثر من 400 مغ/كغم.</li>
+                                </ul>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الايبوبروفين يثبط إنزيمات COX المسؤولة عن إنتاج البروستاغلاندينات التي تحمي بطانة المعدة وتنظم تدفق الدم للكلى. الجرعة الزائدة تسبب تهيجاً في المعدة وقد تؤثر على وظائف الكلى.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالايبوبروفين</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-stomach"></i> أعراض هضمية (الأكثر شيوعاً)</h4>
+                                    <ul>
+                                        <li><strong>غثيان وتقيؤ:</strong> قد يحدث خلال ساعات من تناول الجرعة.</li>
+                                        <li><strong>ألم في المعدة.</strong></li>
+                                        <li><strong>حرقة.</strong></li>
+                                        <li><strong>إسهال.</strong></li>
+                                        <li><strong>في الحالات الشديدة:</strong> تقيؤ دموي أو براز أسود (نزيف معوي).</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-kidney"></i> أعراض كلوية</h4>
+                                    <ul>
+                                        <li><strong>قلة التبول.</strong></li>
+                                        <li><strong>انتفاخ في الأطراف (وذمة).</strong></li>
+                                        <li><strong>ارتفاع ضغط الدم.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>دوخة وصداع.</strong></li>
+                                        <li><strong>نعاس.</strong></li>
+                                        <li><strong>طنين في الأذن.</strong></li>
+                                        <li><strong>تشوش الرؤية.</strong></li>
+                                        <li><strong>في الجرعات العالية جداً:</strong> تشنجات، غيبوبة.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>إذا كان المصاب واعياً:</strong> أعطه سوائل (ماء أو حليب) لتخفيف الدواء وتقليل تهيج المعدة.</li>
+                                        <li><strong>يمكن إعطاء مضاد حموضة:</strong> مثل مالوكس أو هيدروكسيد الألومنيوم، للمساعدة في حماية المعدة.</li>
+                                        <li><strong>لا تسبب التقيؤ:</strong> عادة لا داعي لذلك.</li>
+                                        <li><strong>راقب الأعراض:</strong> إذا استمر التقيؤ أو ظهر ألم شديد في البطن، توجه للمستشفى.</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> حالات تستدعي التدخل الطبي</h4>
+                                    <ul>
+                                        <li>جرعة كبيرة (أكثر من 100 مغ/كغم).</li>
+                                        <li>تقيؤ مستمر يمنع تناول السوائل.</li>
+                                        <li>ظهور دم في القيء أو البراز.</li>
+                                        <li>قلة التبول.</li>
+                                        <li>ألم شديد في البطن.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> متى تكون حالة طارئة؟</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالطوارئ أو اذهب للمستشفى فوراً إذا</h4>
+                                    <ul>
+                                        <li><strong>ظهر دم في القيء (قيء أحمر أو بني).</strong></li>
+                                        <li><strong>ظهر براز أسود قطراني.</strong></li>
+                                        <li><strong>توقف المصاب عن التبول أو قلت كمية البول بشكل كبير.</strong></li>
+                                        <li><strong>حدث تشنجات.</strong></li>
+                                        <li><strong>فقدان الوعي.</strong></li>
+                                        <li><strong>ألم شديد في البطن لا يهدأ.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء سوائل وريدية، وفحص وظائف الكلى. في حالات النزيف، قد يحتاج المريض لتنظير وعلاج النزيف.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'meto', 
+                    name: 'ميتوبرولول', 
+                    description: 'حاصر بيتا - لعلاج الضغط', 
+                    icon: 'fa-heart',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالميتوبرولول</h3>
+                                <p>الميتوبرولول (Metoprolol) هو دواء من عائلة حاصرات بيتا (Beta-blockers)، يستخدم لعلاج ارتفاع ضغط الدم، أمراض الشرايين التاجية، وفشل القلب. يعمل على إبطاء نبضات القلب وتقليل قوة انقباضه. الجرعة الزائدة تسبب تباطؤاً شديداً في القلب وهبوطاً حاداً في الضغط.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> تحذير</h4>
+                                    <p>الجرعة الزائدة من الميتوبرولول تهدد الحياة وتتطلب تدخلاً طبياً فورياً، خاصة عند مرضى القلب أو كبار السن.</p>
+                                </div>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>حاصرات بيتا تمنع تأثير الأدرينالين على القلب، مما يؤدي إلى بطء شديد في ضربات القلب، انخفاض قدرة القلب على الضخ، وهبوط حاد في ضغط الدم. قد يؤدي ذلك إلى صدمة قلبية وفشل في الدورة الدموية.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالميتوبرولول</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية ودورية</h4>
+                                    <ul>
+                                        <li><strong>بطء شديد في نبضات القلب:</strong> أقل من 50 نبضة في الدقيقة، قد يصل إلى 30 أو أقل.</li>
+                                        <li><strong>انخفاض حاد في ضغط الدم:</strong> دوخة شديدة، إغماء.</li>
+                                        <li><strong>ضعف عام وإرهاق شديد.</strong></li>
+                                        <li><strong>برودة الأطراف.</strong></li>
+                                        <li><strong>فشل القلب:</strong> ضيق تنفس، انتفاخ القدمين.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>دوخة شديدة.</strong></li>
+                                        <li><strong>ارتباك.</strong></li>
+                                        <li><strong>فقدان الوعي (إغماء).</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-lungs"></i> أعراض تنفسية</h4>
+                                    <ul>
+                                        <li><strong>ضيق تنفس.</strong></li>
+                                        <li><strong>صفير أثناء التنفس:</strong> خاصة عند مرضى الربو.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-flask"></i> أعراض أخرى</h4>
+                                    <ul>
+                                        <li><strong>انخفاض سكر الدم:</strong> خاصة عند مرضى السكري.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> تحذير</h4>
+                                    <p>التسمم بحاصرات بيتا حالة طارئة تهدد الحياة. لا تنتظر ظهور الأعراض، بل تحرك فوراً.</p>
+                                </div>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>اتصل بالإسعاف فوراً.</strong></li>
+                                        <li><strong>إذا كان المصاب يشعر بدوخة شديدة:</strong> ضعه مستلقياً على ظهره مع رفع القدمين للأعلى (وضعية ترندلينبورغ) لتحسين تدفق الدم للدماغ.</li>
+                                        <li><strong>راقب النبض والتنفس باستمرار.</strong></li>
+                                        <li><strong>إذا توقف التنفس:</strong> ابدأ الإنعاش القلبي الرئوي.</li>
+                                        <li><strong>لا تعطِ أي شيء عن طريق الفم:</strong> خاصة إذا كان المصاب يعاني من هبوط في الضغط أو تغير في مستوى الوعي.</li>
+                                        <li><strong>خذ علبة الدواء معك إلى المستشفى.</strong></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ مطلقة</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً في الحالات التالية</h4>
+                                    <ul>
+                                        <li><strong>أي شك في تناول جرعة زائدة من الميتوبرولول.</strong></li>
+                                        <li><strong>بطء شديد في نبضات القلب (أقل من 50 نبضة).</strong></li>
+                                        <li><strong>دوخة شديدة أو إغماء.</strong></li>
+                                        <li><strong>صعوبة في التنفس.</strong></li>
+                                        <li><strong>فقدان الوعي.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء أدوية لرفع النبض والضغط مثل الأتروبين والجلوكاجون، وقد يحتاج المريض إلى منظم ضربات القلب المؤقت في الحالات الشديدة.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'olan', 
+                    name: 'أولانزابين', 
+                    description: 'مضاد ذهان', 
+                    icon: 'fa-syringe',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالأولانزابين</h3>
+                                <p>الأولانزابين (Olanzapine) هو دواء من عائلة مضادات الذهان غير النمطية (Atypical Antipsychotics)، يستخدم لعلاج الفصام والاضطراب ثنائي القطب. يؤثر على عدة مستقبلات في الدماغ. الجرعة الزائدة تسبب تأثيرات متعددة تشمل الجهاز العصبي والقلب.</p>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الأولانزابين يؤثر على مستقبلات الدوبامين، السيروتونين، الهيستامين، والمستقبلات الكولينية. هذا التعدد في التأثير يسبب مجموعة واسعة من الأعراض في الجرعة الزائدة.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالأولانزابين</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>نعاس شديد:</strong> قد يصل إلى غيبوبة.</li>
+                                        <li><strong>ارتباك وتشوش ذهني.</strong></li>
+                                        <li><strong>كلام غير مفهوم.</strong></li>
+                                        <li><strong>هياج أو عدوانية.</strong></li>
+                                        <li><strong>تشنجات:</strong> نادرة ولكنها تحدث في الجرعات العالية جداً.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية ودورية</h4>
+                                    <ul>
+                                        <li><strong>تسارع نبضات القلب.</strong></li>
+                                        <li><strong>انخفاض ضغط الدم:</strong> دوخة عند الوقوف.</li>
+                                        <li><strong>اضطراب في نظم القلب:</strong> قد يحدث تطويل في فترة QT.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-eye"></i> أعراض مضادة للكولين</h4>
+                                    <ul>
+                                        <li><strong>جفاف الفم.</strong></li>
+                                        <li><strong>اتساع حدقة العين.</strong></li>
+                                        <li><strong>إمساك.</strong></li>
+                                        <li><strong>احتباس البول.</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>اتصل بالطوارئ أو اذهب للمستشفى.</strong></li>
+                                        <li><strong>راقب التنفس والنبض باستمرار.</strong></li>
+                                        <li><strong>حاول إبقاء المصاب مستيقظاً إذا كان يشعر بنعاس شديد.</strong></li>
+                                        <li><strong>إذا كان المصاب فاقداً للوعي:</strong> ضعه على جنبه (وضعية الإفاقة).</li>
+                                        <li><strong>لا تعطِ أي شيء عن طريق الفم.</strong></li>
+                                        <li><strong>لا تسبب التقيؤ.</strong></li>
+                                        <li><strong>خذ علبة الدواء معك.</strong></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا</h4>
+                                    <ul>
+                                        <li><strong>فقدان الوعي أو صعوبة في الاستيقاظ.</strong></li>
+                                        <li><strong>تغير في مستوى الوعي.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                        <li><strong>اضطراب في نظم القلب.</strong></li>
+                                        <li><strong>هبوط شديد في ضغط الدم (إغماء).</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء الفحم المنشط إذا كانت الجرعة خلال ساعتين. العلاج داعم بشكل أساسي: سوائل وريدية، مراقبة القلب، وأدوية لرفع الضغط إذا لزم الأمر.</p>
+                                
+                            </div>
+                        `
+                    }
+                }
+            ],
+            elderly: [
+                // الأدوية القديمة لكبار السن (محفوظة)
+                { 
+                    id: 'warf', 
+                    name: 'وارفارين', 
+                    description: 'مميع دم', 
+                    icon: 'fa-tint',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالوارفارين</h3>
+                                <p>الوارفارين (Warfarin) هو دواء مضاد للتخثر (مميع دم) يستخدم لمنع تكون الجلطات الدموية في مرضى الرجفان الأذيني، الجلطات الوريدية، ومن لديهم صمامات قلب صناعية. يعمل عن طريق تثبيط فيتامين ك الضروري لتكوين عوامل التجلط في الكبد.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> تحذير</h4>
+                                    <p>الوارفارين يتفاعل مع العديد من الأدوية والأطعمة. الجرعة الزائدة تسبب سيولة مفرطة في الدم ونزيفاً داخلياً قد يكون مميتاً.</p>
+                                </div>
+                                
+                                <h4>مستوى السيولة (INR):</h4>
+                                <ul>
+                                    <li><strong>النسبة الطبيعية:</strong> 1</li>
+                                    <li><strong>المستوى العلاجي:</strong> 2-3 (أو 2.5-3.5 في بعض الحالات)</li>
+                                    <li><strong>خطير:</strong> أكثر من 4</li>
+                                    <li><strong>شديد الخطورة:</strong> أكثر من 5-6</li>
+                                </ul>
+                                
+                                <h4>التفاعلات الدوائية والغذائية:</h4>
+                                <p><strong>تزيد من تأثير الوارفارين:</strong> المضادات الحيوية، مضادات الفطريات، مضادات الالتهاب، بعض الأعشاب (الجنكة، الثوم).</p>
+                                <p><strong>تقلل من تأثير الوارفارين:</strong> فيتامين ك (الموجود في الخضروات الورقية مثل السبانخ، البروكلي، الخس، الكرنب).</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض الجرعة الزائدة (النزيف)</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-tint"></i> علامات النزيف المبكرة</h4>
+                                    <ul>
+                                        <li><strong>نزيف غير مبرر من اللثة:</strong> عند تفريش الأسنان.</li>
+                                        <li><strong>نزيف من الأنف:</strong> متكرر أو يستمر لفترة طويلة.</li>
+                                        <li><strong>كدمات واسعة:</strong> تظهر بدون سبب أو بعد إصابات بسيطة.</li>
+                                        <li><strong>نزيف طويل من جروح صغيرة.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-tint"></i> علامات النزيف الداخلي الخطير</h4>
+                                    <ul>
+                                        <li><strong>دم في البول:</strong> بول أحمر أو وردي.</li>
+                                        <li><strong>دم في البراز:</strong> براز أسود قطراني أو أحمر فاتح.</li>
+                                        <li><strong>قيء دموي:</strong> قيء أحمر أو بني (يشبه القهوة).</li>
+                                        <li><strong>صداع شديد ومفاجئ:</strong> قد يكون علامة نزيف دماغي.</li>
+                                        <li><strong>ضعف في جانب واحد من الجسم.</strong></li>
+                                        <li><strong>صعوبة في الكلام أو فهم الكلام.</strong></li>
+                                        <li><strong>ألم شديد في البطن أو الظهر.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض فقر الدم الناتج عن النزيف المزمن</h4>
+                                    <ul>
+                                        <li>شحوب</li>
+                                        <li>ضعف عام وإرهاق</li>
+                                        <li>دوخة</li>
+                                        <li>تسارع نبضات القلب</li>
+                                        <li>ضيق تنفس عند المجهود</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>للنزيف الخارجي:</strong> اضغط على مكان النزيف بقطعة قماش نظيفة أو شاش معقم لمدة 10-15 دقيقة دون رفع الضغط.</li>
+                                        <li><strong>في حالة نزيف الأنف:</strong> اجلس ورأسك مائل للأمام (وليس للخلف)، اضغط على جانبي الأنف لمدة 10-15 دقيقة.</li>
+                                        <li><strong>إذا كنت تتناول الوارفارين وأخذت جرعة زائدة:</strong> اتصل بطبيبك فوراً حتى بدون أعراض.</li>
+                                        <li><strong>لا تتوقف عن تناول الدواء:</strong> دون استشارة الطبيب، حتى لو كنت تعتقد أنك أخذت جرعة زائدة.</li>
+                                        <li><strong>لا تعطِ أي دواء آخر:</strong> خاصة الأسبرين أو مضادات الالتهاب.</li>
+                                    </ol>
+                                </div>
+                                
+                                <h4>الوقاية</h4>
+                                <ul>
+                                    <li><strong>افحص INR بانتظام:</strong> كما أوصى الطبيب.</li>
+                                    <li><strong>حافظ على نظام غذائي ثابت:</strong> في محتوى فيتامين ك.</li>
+                                    <li><strong>أخبر جميع الأطباء:</strong> أنك تتناول مميعات الدم قبل أي إجراء.</li>
+                                    <li><strong>استخدم فرشاة أسنان ناعمة:</strong> لتجنب نزيف اللثة.</li>
+                                </ul>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> حالات الطوارئ المطلقة</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا ظهرت</h4>
+                                    <ul>
+                                        <li><strong>صداع مفاجئ وشديد.</strong></li>
+                                        <li><strong>ضعف أو تنميل في جانب واحد من الجسم.</strong></li>
+                                        <li><strong>صعوبة في الكلام أو فهم الكلام.</strong></li>
+                                        <li><strong>قيء دموي.</strong></li>
+                                        <li><strong>براز أسود قطراني أو أحمر فاتح.</strong></li>
+                                        <li><strong>ألم شديد في البطن أو الظهر.</strong></li>
+                                        <li><strong>نزيف لا يتوقف بالضغط المباشر.</strong></li>
+                                        <li><strong>سقوط أو ضربة على الرأس أثناء تناول مميعات الدم.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء فيتامين ك عن طريق الفم أو الوريد، وفي الحالات الشديدة بلازما طازجة مجمدة أو مركزات عوامل التجلط.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'insu', 
+                    name: 'إنسولين', 
+                    description: 'علاج السكري', 
+                    icon: 'fa-syringe',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالإنسولين</h3>
+                                <p>الإنسولين (Insulin) هو هرمون ضروري لنقل السكر من الدم إلى الخلايا. يستخدم لعلاج مرض السكري. التسمم به يحدث عند أخذ جرعة أكبر من المطلوبة، مما يسبب انخفاضاً حاداً في مستوى سكر الدم (Hypoglycemia)، وهي حالة طارئة تهدد الحياة.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> تحذير</h4>
+                                    <p>انخفاض السكر الحاد قد يسبب تلفاً في الدماغ إذا لم يعالج بسرعة. كل دقيقة مهمة.</p>
+                                </div>
+                                
+                                <h4>مستويات السكر في الدم:</h4>
+                                <ul>
+                                    <li><strong>طبيعي:</strong> 70-140 مغ/دسل.</li>
+                                    <li><strong>انخفاض خفيف:</strong> 55-69 مغ/دسل.</li>
+                                    <li><strong>انخفاض شديد:</strong> أقل من 55 مغ/دسل.</li>
+                                </ul>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض انخفاض السكر الحاد</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-bolt"></i> أعراض مبكرة (إنذارية)</h4>
+                                    <ul>
+                                        <li><strong>تعرق شديد:</strong> بشرة باردة ورطبة.</li>
+                                        <li><strong>رعشة في الأطراف.</strong></li>
+                                        <li><strong>جوع شديد.</strong></li>
+                                        <li><strong>خفقان وتسارع نبضات القلب.</strong></li>
+                                        <li><strong>قلق وتوتر.</strong></li>
+                                        <li><strong>صداع.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض متأخرة (تأثير على الدماغ)</h4>
+                                    <ul>
+                                        <li><strong>ارتباك وتشوش ذهني.</strong></li>
+                                        <li><strong>صعوبة في الكلام.</strong></li>
+                                        <li><strong>زغللة في الرؤية.</strong></li>
+                                        <li><strong>نعاس شديد.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                        <li><strong>فقدان الوعي (غيبوبة).</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها فوراً</h4>
+                                    <ol>
+                                        <li><strong>إذا كان المصاب واعياً وقادراً على البلع:</strong> أعطه سكريات سريعة الامتصاص فوراً:
+                                            <ul>
+                                                <li>عصير فواكه (كأس صغير).</li>
+                                                <li>مشروب غازي محلى (غير دايت).</li>
+                                                <li>3 ملاعق سكر أو عسل مذابة في ماء.</li>
+                                                <li>حلوى أو أقراص جلوكوز.</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>بعد 10-15 دقيقة:</strong> إذا تحسنت الأعراض، أعط وجبة خفيفة تحتوي على كربوهيدرات معقدة (خبز، بسكويت) للحفاظ على السكر.</li>
+                                        <li><strong>إذا لم تتحسن الأعراض بعد 15 دقيقة:</strong> كرر إعطاء السكريات السريعة واتصل بالإسعاف.</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> إذا كان المصاب فاقداً للوعي أو غير قادر على البلع</h4>
+                                    <ul>
+                                        <li><strong>لا تعطِ أي شيء عن طريق الفم.</strong></li>
+                                        <li><strong>ضع المصاب على جنبه (وضعية الإفاقة).</strong></li>
+                                        <li><strong>اتصل بالإسعاف فوراً.</strong></li>
+                                        <li><strong>إذا كان هناك حاقن جلوكاجون متوفر:</strong> أعطه حسب التعليمات (إذا كنت مدرباً).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ مطلقة</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا</h4>
+                                    <ul>
+                                        <li><strong>فقدان الوعي أو عدم القدرة على الاستيقاظ.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                        <li><strong>ارتباك شديد أو تشوش ذهني.</strong></li>
+                                        <li><strong>عدم تحسن الأعراض بعد إعطاء السكر.</strong></li>
+                                        <li><strong>عدم القدرة على البلع.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء جلوكوز عن طريق الوريد لرفع السكر بسرعة. يحتاج المريض للمراقبة لعدة ساعات.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'dig', 
+                    name: 'ديجوكسين', 
+                    description: 'مقوي عضلة القلب', 
+                    icon: 'fa-heartbeat',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالديجوكسين</h3>
+                                <p>الديجوكسين (Digoxin) هو دواء يستخدم لعلاج فشل القلب واضطرابات نظم القلب. يعمل على زيادة قوة انقباض القلب وتنظيم ضرباته. يتميز بمجال علاجي ضيق، أي أن الفرق بين الجرعة العلاجية والجرعة السامة صغير جداً.</p>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-circle"></i> تحذير شديد</h4>
+                                    <p>الديجوكسين من الأدوية عالية الخطورة. التسمم به شائع نسبياً بسبب مجاله العلاجي الضيق. أي جرعة زائدة قد تسبب اضطرابات نظم قلبية قاتلة.</p>
+                                </div>
+                                
+                                <h4>مستوى الديجوكسين في الدم:</h4>
+                                <ul>
+                                    <li><strong>علاجي:</strong> 0.5-2.0 نانوغرام/مل.</li>
+                                    <li><strong>سام:</strong> أكثر من 2.0 نانوغرام/مل.</li>
+                                    <li><strong>شديد السمية:</strong> أكثر من 3.0 نانوغرام/مل.</li>
+                                </ul>
+                                
+                                <h4>عوامل تزيد الحساسية للسمية:</h4>
+                                <ul>
+                                    <li>انخفاض البوتاسيوم في الدم (نقص بوتاسيوم الدم).</li>
+                                    <li>ارتفاع الكالسيوم.</li>
+                                    <li>انخفاض المغنيسيوم.</li>
+                                    <li>ضعف وظائف الكلى.</li>
+                                    <li>كبار السن.</li>
+                                </ul>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالديجوكسين</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية (أخطرها)</h4>
+                                    <ul>
+                                        <li><strong>اضطراب في نظم القلب:</strong> قد يشمل:
+                                            <ul>
+                                                <li>بطء شديد في نبضات القلب.</li>
+                                                <li>خفقان (تسارع بطيني).</li>
+                                                <li>انقباضات بطينية مبكرة.</li>
+                                                <li>رجفان بطيني (قد يؤدي للوفاة).</li>
+                                            </ul>
+                                        </li>
+                                        <li><strong>تغيرات في تخطيط القلب:</strong> مثل انخفاض مقطع ST.</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-stomach"></i> أعراض هضمية</h4>
+                                    <ul>
+                                        <li><strong>غثيان وتقيؤ.</strong></li>
+                                        <li><strong>فقدان الشهية.</strong></li>
+                                        <li><strong>ألم في البطن.</strong></li>
+                                        <li><strong>إسهال.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-eye"></i> أعراض بصرية</h4>
+                                    <ul>
+                                        <li><strong>رؤية ضبابية.</strong></li>
+                                        <li><strong>تغير في رؤية الألوان:</strong> رؤية هالات صفراء أو خضراء حول الأضواء.</li>
+                                        <li><strong>حساسية للضوء.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض عصبية</h4>
+                                    <ul>
+                                        <li><strong>دوخة.</strong></li>
+                                        <li><strong>صداع.</strong></li>
+                                        <li><strong>ارتباك.</strong></li>
+                                        <li><strong>نعاس.</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> تحذير</h4>
+                                    <p>التسمم بالديجوكسين حالة طارئة تهدد الحياة. لا تنتظر ظهور الأعراض. تحرك فوراً.</p>
+                                </div>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>اتصل بالإسعاف فوراً.</strong></li>
+                                        <li><strong>إذا كان المصاب يشعر بدوخة شديدة أو يعاني من اضطراب في النبض:</strong> ضعه مستلقياً على ظهره مع رفع القدمين.</li>
+                                        <li><strong>راقب النبض والتنفس باستمرار.</strong></li>
+                                        <li><strong>إذا توقف التنفس أو القلب:</strong> ابدأ الإنعاش القلبي الرئوي فوراً.</li>
+                                        <li><strong>لا تعطِ أي شيء عن طريق الفم.</strong></li>
+                                        <li><strong>لا تسبب التقيؤ.</strong></li>
+                                        <li><strong>خذ علبة الدواء معك إلى المستشفى.</strong></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ مطلقة</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا</h4>
+                                    <ul>
+                                        <li><strong>أي شك في تناول جرعة زائدة من الديجوكسين.</strong></li>
+                                        <li><strong>اضطراب في نبضات القلب:</strong> بطء شديد، خفقان غير منتظم.</li>
+                                        <li><strong>تغيرات بصرية مفاجئة:</strong> رؤية هالات صفراء.</li>
+                                        <li><strong>غثيان وتقيؤ مستمر.</strong></li>
+                                        <li><strong>فقدان الوعي.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم قياس مستوى الديجوكسين في الدم، وإعطاء الأجسام المضادة للديجوكسين (Digibind) في الحالات الشديدة، وهي الترياق النوعي. يتم أيضاً علاج اضطرابات النظم والأملاح.</p>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'levo', 
+                    name: 'ليفودوبا', 
+                    description: 'علاج باركنسون', 
+                    icon: 'fa-brain',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالليفودوبا</h3>
+                                <p>الليفودوبا (Levodopa) هو الدواء الرئيسي لعلاج مرض باركنسون (الشلل الرعاش). يتحول في الدماغ إلى دوبامين. الجرعة الزائدة تسبب زيادة في تأثير الدوبامين، مما يؤدي إلى حركات لا إرادية وهلاوس.</p>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الليفودوبا يزيد من مستوى الدوبامين في الدماغ. الجرعة الزائدة تؤدي إلى فرط تحفيز مستقبلات الدوبامين، مسببة حركات لا إرادية وأعراض ذهانية.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالليفودوبا</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-running"></i> أعراض حركية</h4>
+                                    <ul>
+                                        <li><strong>حركات لا إرادية:</strong> رعشة، تشنجات عضلية، حركات التواء.</li>
+                                        <li><strong>زيادة النشاط الحركي.</strong></li>
+                                        <li><strong>صعوبة في المشي.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض نفسية</h4>
+                                    <ul>
+                                        <li><strong>هلاوس بصرية أو سمعية.</strong></li>
+                                        <li><strong>ارتباك وتشوش ذهني.</strong></li>
+                                        <li><strong>هياج.</strong></li>
+                                        <li><strong>كوابيس.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض قلبية</h4>
+                                    <ul>
+                                        <li><strong>تسارع نبضات القلب.</strong></li>
+                                        <li><strong>هبوط ضغط الدم عند الوقوف.</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>لا توقف الدواء فجأة:</strong> التوقف المفاجئ قد يسبب متلازمة خطيرة.</li>
+                                        <li><strong>اتصل بالطبيب:</strong> خاصة إذا ظهرت أعراض شديدة.</li>
+                                        <li><strong>إذا كان المصاب يعاني من هلاوس أو هياج:</strong> حاول تهدئته وتأكد من أنه في مكان آمن.</li>
+                                        <li><strong>خذ علبة الدواء معك إلى المستشفى.</strong></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا</h4>
+                                    <ul>
+                                        <li><strong>تيبس عضلي شديد مع ارتفاع حرارة:</strong> قد تكون علامة متلازمة خبيثة.</li>
+                                        <li><strong>هلاوس شديدة.</strong></li>
+                                        <li><strong>فقدان الوعي.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                            </div>
+                        `
+                    }
+                },
+                { 
+                    id: 'furo', 
+                    name: 'فوروسيميد', 
+                    description: 'مدر بول', 
+                    icon: 'fa-tint',
+                    content: {
+                        definition: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-info-circle"></i> تعريف التسمم بالفوروسيميد</h3>
+                                <p>الفوروسيميد (Furosemide) هو مدر بول قوي (مدر عروي) يستخدم لعلاج ارتفاع ضغط الدم والوذمة (احتباس السوائل) الناتجة عن فشل القلب أو الكلى أو الكبد. يعمل على زيادة إفراز الماء والأملاح (الصوديوم والبوتاسيوم) عن طريق الكلى.</p>
+                                
+                                <h4>آلية التسمم:</h4>
+                                <p>الجرعة الزائدة تسبب فقداناً مفرطاً للسوائل والأملاح، مما يؤدي إلى الجفاف، انخفاض البوتاسيوم (نقص بوتاسيوم الدم)، وانخفاض ضغط الدم.</p>
+                            </div>
+                        `,
+                        symptoms: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-exclamation-triangle"></i> أعراض التسمم بالفوروسيميد</h3>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-tint"></i> أعراض الجفاف</h4>
+                                    <ul>
+                                        <li><strong>عطش شديد.</strong></li>
+                                        <li><strong>جفاف الفم والجلد.</strong></li>
+                                        <li><strong>قلة التبول.</strong></li>
+                                        <li><strong>ضعف عام وإرهاق.</strong></li>
+                                        <li><strong>دوخة، خاصة عند الوقوف.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="warning-box">
+                                    <h4><i class="fas fa-heart"></i> أعراض نقص البوتاسيوم</h4>
+                                    <ul>
+                                        <li><strong>ضعف عضلي.</strong></li>
+                                        <li><strong>تشنجات عضلية.</strong></li>
+                                        <li><strong>اضطراب في نظم القلب.</strong></li>
+                                        <li><strong>خفقان.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-brain"></i> أعراض أخرى</h4>
+                                    <ul>
+                                        <li><strong>ارتباك وتشوش ذهني.</strong></li>
+                                        <li><strong>طنين في الأذن.</strong></li>
+                                        <li><strong>فقدان السمع:</strong> نادر، ويحدث مع الجرعات الوريدية العالية.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        firstAid: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-hand-holding-heart"></i> الإسعافات الأولية</h3>
+                                
+                                <div class="info-box">
+                                    <h4><i class="fas fa-check-circle"></i> الخطوات الواجب اتباعها</h4>
+                                    <ol>
+                                        <li><strong>عوض السوائل:</strong> أعط المصاب سوائل (ماء، عصير) لتعويض ما فقده.</li>
+                                        <li><strong>أعط أطعمة غنية بالبوتاسيوم:</strong> مثل الموز، عصير البرتقال، التمر.</li>
+                                        <li><strong>إذا كان المصاب يتناول أدوية للضغط أو القلب:</strong> راقب ضغط الدم والنبض.</li>
+                                        <li><strong>اتصل بالطبيب:</strong> خاصة إذا كان المصاب طفلاً أو كبيراً في السن.</li>
+                                    </ol>
+                                </div>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-exclamation-triangle"></i> متى تذهب للمستشفى</h4>
+                                    <ul>
+                                        <li>إذا كان المصاب غير قادر على شرب السوائل بسبب التقيؤ.</li>
+                                        <li>إذا ظهرت علامات جفاف شديد.</li>
+                                        <li>إذا حدث اضطراب في نظم القلب.</li>
+                                        <li>إذا كان المصاب يعاني من دوخة شديدة أو إغماء.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        `,
+                        emergency: `
+                            <div class="medical-section">
+                                <h3><i class="fas fa-ambulance"></i> طوارئ</h3>
+                                
+                                <div class="alert-box">
+                                    <h4><i class="fas fa-bell"></i> اتصل بالإسعاف فوراً إذا</h4>
+                                    <ul>
+                                        <li><strong>تغير في مستوى الوعي:</strong> ارتباك شديد، نعاس غير طبيعي.</li>
+                                        <li><strong>اضطراب في نظم القلب:</strong> خفقان شديد، شعور بأن القلب يتوقف.</li>
+                                        <li><strong>إغماء.</strong></li>
+                                        <li><strong>تشنجات.</strong></li>
+                                        <li><strong>توقف عن التبول تماماً.</strong></li>
+                                    </ul>
+                                </div>
+                                
+                                <p><strong>في المستشفى:</strong> يتم إعطاء سوائل وريدية لتعويض الجفاف، وتعويض الأملاح (البوتاسيوم، الصوديوم) حسب تحاليل الدم.</p>
+                                
+                            </div>
+                        `
+                    }
+                }
+            ]
+        };
+
+        // تحويل البيانات إلى الصيغة المطلوبة للتطبيق
+        const medicineDB = {
+            children: medicineData.children.map(m => ({ id: m.id, name: m.name, icon: m.icon, desc: m.description })),
+            adults: medicineData.adults.map(m => ({ id: m.id, name: m.name, icon: m.icon, desc: m.description })),
+            elderly: medicineData.elderly.map(m => ({ id: m.id, name: m.name, icon: m.icon, desc: m.description }))
+        };
+
+        const details = {};
+        
+        // تجميع كل المحتويات من جميع الفئات
+        [...medicineData.children, ...medicineData.adults, ...medicineData.elderly].forEach(med => {
+            details[med.id] = {
+                definition: med.content.definition,
+                symptoms: med.content.symptoms,
+                firstAid: med.content.firstAid,
+                emergency: med.content.emergency
+            };
+        });
+
+        // ==================== منطق التطبيق ====================
+        let currentAge = 'children';
+        let currentDrug = null;
+        let currentTab = 'definition';
+        let activeDrugs = medicineDB.children;
+
+        const searchInput = document.getElementById('searchInput');
+        const dropdown = document.getElementById('dropdown');
+        const dropdownList = document.getElementById('dropdownList');
+        const placeholder = document.getElementById('placeholder');
+        const infoContent = document.getElementById('infoContent');
+        const toast = document.getElementById('toast');
+
+       window.goBack = function() {
+       window.location.href = 'menu.html'; // أو الرابط الذي تريده
+   
+};
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        window.setAge = function(age, element) {
+            currentAge = age;
+            activeDrugs = medicineDB[age] || [];
+            
+            document.querySelectorAll('.age-card').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            
+            searchInput.value = '';
+            dropdown.classList.remove('show');
+            resetInfo();
+        };
+
+        function resetInfo() {
+            currentDrug = null;
+            placeholder.style.display = 'flex';
+            infoContent.classList.remove('active');
+        }
+
+        function showAllDrugs() {
+            if (!activeDrugs || activeDrugs.length === 0) return;
+            
+            dropdownList.innerHTML = activeDrugs.map(drug => `
+                <div class="dropdown-item" onclick="selectDrug('${drug.id}')">
+                    <div class="item-icon">
+                        <i class="fas ${drug.icon}"></i>
+                    </div>
+                    <div class="item-info">
+                        <h4>${drug.name}</h4>
+                        <p>${drug.desc}</p>
+                    </div>
+                </div>
+            `).join('');
+            
+            dropdown.classList.add('show');
+        }
+
+        window.filterDrugs = function(query) {
+            if (!query) {
+                showAllDrugs();
+                return;
+            }
+            
+            const filtered = activeDrugs.filter(d => 
+                d.name.includes(query) || d.desc.includes(query)
+            );
+            
+            if (filtered.length === 0) {
+                dropdownList.innerHTML = `
+                    <div style="padding: 32px; text-align: center; color: var(--gray-400);">
+                        <i class="fas fa-search" style="font-size: 24px; margin-bottom: 8px;"></i>
+                        <p>لا توجد نتائج</p>
+                    </div>
+                `;
+            } else {
+                dropdownList.innerHTML = filtered.map(d => `
+                    <div class="dropdown-item" onclick="selectDrug('${d.id}')">
+                        <div class="item-icon">
+                            <i class="fas ${d.icon}"></i>
+                        </div>
+                        <div class="item-info">
+                            <h4>${d.name}</h4>
+                            <p>${d.desc}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            dropdown.classList.add('show');
+        };
+
+        window.selectDrug = function(drugId) {
+            currentDrug = drugId;
+            dropdown.classList.remove('show');
+            searchInput.value = '';
+            
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelector('.tab').classList.add('active');
+            currentTab = 'definition';
+            
+            updateInfo();
+        };
+
+        function updateInfo() {
+            if (!currentDrug) return;
+            
+            const data = details[currentDrug] || {
+                definition: '<p>معلومات غير متوفرة</p>',
+                symptoms: '<p>غير متوفرة</p>',
+                firstAid: '<p>غير متوفرة</p>',
+                emergency: '<p>غير متوفرة</p>'
+            };
+            
+            placeholder.style.display = 'none';
+            infoContent.classList.add('active');
+            
+            let content = '';
+            
+            if (currentTab === 'definition') {
+                content = data.definition;
+            } else if (currentTab === 'symptoms') {
+                content = data.symptoms;
+            } else if (currentTab === 'firstAid') {
+                content = data.firstAid;
+            } else if (currentTab === 'emergency') {
+                content = data.emergency;
+            }
+            
+            infoContent.innerHTML = content;
+        }
+
+        window.switchTab = function(tab, element) {
+            if (!currentDrug) {
+                showToast('الرجاء اختيار دواء أولاً');
+                return;
+            }
+            
+            currentTab = tab;
+            
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            
+            updateInfo();
+        };
+
+        // Event Listeners
+        searchInput.addEventListener('focus', showAllDrugs);
+        
+        searchInput.addEventListener('input', (e) => {
+            filterDrugs(e.target.value.trim());
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.classList.remove('show');
+            }
+        });
+
+        // تصدير الدوال
+        window.setAge = setAge;
+        window.selectDrug = selectDrug;
+        window.switchTab = switchTab;
+        window.filterDrugs = filterDrugs;
+    </script>
+</body>
+</html>

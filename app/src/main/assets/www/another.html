@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الإسعافات الأولية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d12b39;
+            --primary-light: #fbebec;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(230, 57, 70, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 999px;
+        }
+
+        /* الهيدر الأحمر */
+        .header {
+            background: var(--primary);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* زر الطوارئ العائم */
+        .emergency-float-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 99;
+            animation: softPulse 2s infinite;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .emergency-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 30px -10px #dc2626, 0 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .emergency-float-btn i {
+            font-size: 1.8rem;
+            margin-bottom: 3px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .emergency-float-btn span {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            line-height: 1.2;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 20px 30px -5px #dc2626, 0 0 0 4px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+        }
+
+        /* نافذة الطوارئ */
+        .emergency-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .emergency-modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 40px 40px 40px 20px;
+            padding: 35px;
+            box-shadow: 0 30px 60px -15px rgba(220, 38, 38, 0.4), 0 0 0 3px #dc2626;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .emergency-modal-header {
+            text-align: center;
+            color: #dc2626;
+            margin-bottom: 25px;
+        }
+
+        .emergency-modal-header i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(220, 38, 38, 0.3));
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-3px); }
+            to { transform: translateX(3px); }
+        }
+
+        .emergency-modal-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-note {
+            color: #334155;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .modal-time {
+            color: #dc2626;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-time i {
+            font-size: 1rem;
+        }
+
+        .emergency-call-btn, .emergency-cancel-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            margin: 12px 0;
+            border: 2px solid transparent;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+        }
+
+        .emergency-call-btn {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            box-shadow: 0 10px 20px -5px #dc2626;
+        }
+
+        .emergency-call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px #b91c1c;
+            border-color: white;
+        }
+
+        .emergency-cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        .emergency-cancel-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* شبكة الفئات */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .case-card.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .case-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .case-card.active .case-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .case-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .case-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .case-card.active .case-info h3,
+        .case-card.active .case-info p {
+            color: white;
+        }
+
+        /* تبويبات */
+        .tabs-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .tabs-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            background: white;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab i {
+            font-size: 1rem;
+            color: var(--gray-400);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab:hover i {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .tab.active i {
+            color: white;
+        }
+
+        /* بطاقة المعلومات */
+        .info-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            min-height: 400px;
+        }
+
+        .info-content {
+            width: 100%;
+            height: 100%;
+        }
+
+        .big-box {
+            width: 100%;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .big-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .big-box::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+
+        .big-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .big-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .big-box h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin: 20px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ffebee;
+            font-weight: 700;
+        }
+
+        .big-box ul {
+            padding-right: 20px;
+            margin: 12px 0;
+        }
+
+        .big-box li {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding-right: 8px;
+            color: #444;
+        }
+
+        .big-box li strong {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .text-highlight {
+            background: #fff5f5;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-right: 4px solid var(--primary);
+        }
+
+        .alert-message {
+            background: #e8f4ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-right: 4px solid #1976d2;
+        }
+
+        .alert-message i {
+            color: #1976d2;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .alert-message p {
+            margin: 0;
+            font-size: 15px;
+            color: #1565c0;
+            font-weight: 500;
+        }
+
+        /* الفئات الفرعية */
+        .sub-category-container {
+            display: none;
+            gap: 8px;
+            margin: 16px 0;
+            padding: 12px;
+            background: var(--primary-light);
+            border-radius: var(--radius-lg);
+            flex-wrap: wrap;
+        }
+
+        .sub-tab-btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            border: 2px solid transparent;
+            background: white;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sub-tab-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .sub-tab-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* حاوية الوسائط */
+        .media-container { 
+            margin: 25px 0; 
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .emr-image {
+            width: 100%; 
+            max-height: 400px; 
+            object-fit: cover;
+            border-radius: var(--radius-md); 
+            margin-bottom: 15px;
+            border: 2px solid white;
+            box-shadow: var(--shadow-md);
+        }
+
+        /* زر اليوتيوب */
+        .youtube-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: white;
+            color: var(--gray-700);
+            border: 2px solid var(--gray-200);
+            padding: 14px 20px;
+            border-radius: var(--radius-full);
+            text-decoration: none;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+
+        .youtube-btn i {
+            color: #ff0000;
+            font-size: 1.5rem;
+        }
+
+        .youtube-btn:hover {
+            background: #ffebee;
+            border-color: #ff0000;
+            transform: translateY(-2px);
+            color: #ff0000;
+        }
+
+        /* تذييل */
+        .footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 24px 40px;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: white;
+        }
+
+        /* استجابة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .emergency-float-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 55px;
+                height: 55px;
+            }
+            
+            .emergency-float-btn i {
+                font-size: 1.5rem;
+                margin-bottom: 2px;
+            }
+            
+            .emergency-float-btn span {
+                font-size: 0.8rem;
+                padding: 1px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر الأحمر -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-right">
+                <a href="menu.html" class="back-button">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>دليل الإسعافات الأولية</h1>
+                        <p>معلومات مهمة للحالات الطارئة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- زر الطوارئ العائم -->
+    <div class="emergency-float-btn" onclick="openEmergencyModal()">
+        <i class="fas fa-phone-alt"></i>
+        <span>911</span>
+    </div>
+
+    <!-- نافذة الطوارئ -->
+    <div class="emergency-modal" id="emergencyModal">
+        <div class="emergency-modal-content">
+            <div class="emergency-modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>طوارئ 911</h2>
+            </div>
+            
+            <div class="modal-note">
+                هل أنت متأكد من الاتصال بالطوارئ؟
+            </div>
+            
+            <div class="modal-time">
+                <i class="fas fa-clock"></i>
+                الخدمة متوفرة 24 ساعة
+            </div>
+            
+            <a href="tel:911" class="emergency-call-btn" onclick="closeEmergencyModal()">
+                <i class="fas fa-phone-alt"></i> اتصل الآن
+            </a>
+            
+            <button class="emergency-cancel-btn" onclick="closeEmergencyModal()">
+                <i class="fas fa-times"></i> إلغاء
+            </button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- شبكة الفئات -->
+        <div class="case-grid">
+            <div class="case-card active" onclick="setCategory('choking', this)">
+                <div class="case-icon">
+                    <i class="fa-solid fa-lungs"></i>
+                </div>
+                <div class="case-info">
+                    <h3>الاختناق</h3>
+                    <p>انسداد مجرى التنفس</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('bites', this)">
+                <div class="case-icon">
+                    <i class="fa-solid fa-staff-snake"></i>
+                </div>
+                <div class="case-info">
+                    <h3>قرصات ولدغات</h3>
+                    <p>لدغات الحشرات والثعابين</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('fainting', this)">
+                <div class="case-icon">
+                    <i class="fa-solid fa-user-injured"></i>
+                </div>
+                <div class="case-info">
+                    <h3>الإغماء</h3>
+                    <p>فقدان الوعي المؤقت</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('bleeding', this)">
+                <div class="case-icon">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="case-info">
+                    <h3>النزيف</h3>
+                    <p>فقدان الدم</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('burns', this)">
+                <div class="case-icon">
+                    <i class="fa-solid fa-fire"></i>
+                </div>
+                <div class="case-info">
+                    <h3>الحروق</h3>
+                    <p>إصابات الجلد والأنسجة</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويبات -->
+        <div class="tabs-wrapper">
+            <div class="tabs-grid">
+                <button class="tab active" onclick="setTab('definition', this)">
+                    <i class="fas fa-info-circle"></i>
+                    ما هو
+                </button>
+                <button class="tab" onclick="setTab('symptoms', this)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    الأعراض
+                </button>
+                <button class="tab" onclick="setTab('emergency', this)">
+                    <i class="fas fa-ambulance"></i>
+                    الطوارئ
+                </button>
+                <button class="tab" onclick="setTab('firstAid', this)">
+                    <i class="fas fa-hands-helping"></i>
+                    الإسعافات
+                </button>
+            </div>
+        </div>
+
+        <!-- الفئات الفرعية (تظهر فقط للدغات) -->
+        <div class="sub-category-container" id="sub-category-buttons">
+            <button class="sub-tab-btn active" onclick="showSubCategory('snakeBite', this)">
+                <i class="fas fa-staff-snake"></i> لدغة أفعى
+            </button>
+            <button class="sub-tab-btn" onclick="showSubCategory('otherBites', this)">
+                <i class="fas fa-bug"></i> قرصات أخرى
+            </button>
+        </div>
+
+        <!-- بطاقة المعلومات -->
+        <div class="info-card">
+            <div class="info-content">
+                <div class="big-box" id="content-text">
+                    <!-- المحتوى الديناميكي -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تذييل -->
+    <footer class="footer">
+        <p>© 2024 دليل الإسعافات الأولية | للأغراض التعليمية فقط</p>
+    </footer>
+
+    <script>
+        // بيانات المحتوى الطبي
+        const medicalData = {
+            choking: {
+                title: "الاختناق",
+                subtitle: "انسداد مجرى التنفس وصعوبة وصول الأكسجين",
+                labelDef: "ما هو الاختناق",
+                content: {
+                    definition: `
+                        <p>الاختناق حالة طارئة خطيرة تحدث عندما يعلق جسم غريب في الحلق أو القصبة الهوائية، مما يمنع مرور الهواء إلى الرئتين.</p>
+                        <div class="text-highlight">
+                            <i class="fas fa-exclamation-circle" style="color: var(--primary);"></i>
+                            <p style="display: inline; margin-right: 10px; font-weight: 600;">الاختناق يهدد الحياة ويحتاج إلى تدخل فوري!</p>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3>أعراض الاختناق:</h3>
+                        <ul>
+                            <li>عدم القدرة على التنفس أو الكلام</li>
+                            <li>السعال الضعيف أو الصامت</li>
+                            <li>الصفير أو الأصوات الغريبة أثناء التنفس</li>
+                            <li>تحول لون الوجه إلى الأزرق أو الداكن</li>
+                            <li>الإمساك بالحلق (إشارة عالمية للاختناق)</li>
+                            <li>فقدان الوعي في الحالات المتقدمة</li>
+                        </ul>
+                    `,
+                    emergency:  `
+                        <h3>متى تتصل بالطوارئ (911):</h3>
+                        <ul>
+                            <li>إذا كان المصاب فاقداً للوعي</li>
+                            <li>إذا لم يخرج الجسم الغريب بعد محاولات الإسعاف</li>
+                            <li>إذا كان المصاب طفلاً رضيعاً أقل من سنة</li>
+                            <li>إذا كان المصاب يعاني من أمراض قلبية أو تنفسية</li>
+                        </ul>
+                    `,
+                    firstAid: `
+                        <h3>خطوات الإسعافات الأولية للاختناق:</h3>
+                        <ol>
+                            <li>شجع المصاب على السعال بقوة</li>
+                            <li>قف خلف المصاب وضع إحدى قدميك بين قدميه للتوازن</li>
+                            <li>أحكم قبضتك وضعه أعلى السرة وأسفل القفص الصدري</li>
+                            <li>اسحب بسرعة إلى الداخل والأعلى (مناورة هيمليك)</li>
+                            <li>كرر حتى خروج الجسم الغريب أو فقدان الوعي</li>
+                        </ol>
+                        <div class="media-container">
+                            <img src="r4.jpg" alt="إسعاف الاختناق" class="emr-image">
+                            <a href="https://youtu.be/dZ9-i_UpjlA?t=30" target="_blank" class="youtube-btn">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>مناورة هيمليك للبالغين</span>
+                            </a>
+                            <a href="https://youtu.be/dZ9-i_UpjlA?t=89" target="_blank" class="youtube-btn">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>إسعاف الاختناق للأطفال الرضع</span>
+                            </a>
+                        </div>
+                    `
+                }
+            },
+            bites: {
+                title: "قرصات ولدغات",
+                subtitle: "الإصابات الناتجة عن الكائنات السامة",
+                labelDef: "ما هو التسمم",
+                content: {
+                    definition: `
+                        <p>اللدغات والقرصات السامة تحدث عندما تقوم بعض الحيوانات أو الحشرات بحقن سموم في جسم الإنسان.</p>
+                        <div class="text-highlight">
+                            <i class="fas fa-exclamation-circle" style="color: var(--primary);"></i>
+                            <span style="margin-right: 10px; font-weight: 600;">بعض اللدغات قد تهدد الحياة وتحتاج عناية طبية فورية!</span>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3>أعراض اللدغات السامة:</h3>
+                        <ul>
+                            <li>ألم شديد وحارق مكان اللدغة</li>
+                            <li>تورم سريع واحمرار</li>
+                            <li>غثيان، قيء، دوخة</li>
+                            <li>صعوبة في التنفس</li>
+                            <li>تعرق وضعف عام</li>
+                            <li>تغير في معدل ضربات القلب</li>
+                        </ul>
+                    `,
+                    emergency: `
+                        <h3>متى تتصل بالطوارئ فوراً:</h3>
+                        <ul>
+                            <li>إذا ظهرت أعراض الحساسية الشديدة (صعوبة تنفس، تورم وجه)</li>
+                            <li>إذا كانت اللدغة من أفعى سامة معروفة</li>
+                            <li>إذا كان المصاب طفلاً أو مسناً</li>
+                            <li>إذا تفاقمت الأعراض بسرعة</li>
+                        </ul>
+                    `,
+                    firstAid: '',
+                    subcategories: {
+                        snakeBite: `
+                            <h3><i class="fas fa-staff-snake"></i> إسعافات لدغة الأفعى:</h3>
+                            <ol>
+                                <li>ابتعد عن الأفعى فوراً لتفادي لدغات أخرى</li>
+                                <li>أبقي المصاب هادئاً وثابتاً قدر الإمكان</li>
+                                <li>ضع مكان اللدغة في مستوى منخفض عن القلب</li>
+                                <li>انزع أي مجوهرات أو ملابس ضيقة قبل التورم</li>
+                                <li>اغسل مكان اللدغة بالماء والصابون بلطف</li>
+                                <li>غطي الجرح بضمادة نظيفة وجافة</li>
+                                <li>اتصل بالطوارئ فوراً ولا تنتظر ظهور الأعراض</li>
+                            </ol>
+                            <div class="alert-message">
+                                <i class="fas fa-ban"></i>
+                                <p>لا تحاول مص السم أو استخدام رباط ضاغط أو وضع ثلج مباشرة!</p>
+                            </div>
+                            <div class="media-container">
+                                <img src="r2.jpg" alt="إسعاف لدغة الأفعى" class="emr-image">
+                                <a href="https://youtu.be/tPv5q7n_04M?t=36" target="_blank" class="youtube-btn">
+                                    <i class="fa-brands fa-youtube"></i>
+                                    <span>الإسعافات الأولية للدغات الأفاعي</span>
+                                </a>
+                            </div>
+                        `,
+                        otherBites: `
+                            <h3><i class="fas fa-bug"></i> إسعافات قرصات الحشرات:</h3>
+                            <ol>
+                                <li>اغسل مكان القرصة بالماء والصابون</li>
+                                <li>ضع كمادات باردة لمدة 10-15 دقيقة لتخفيف التورم</li>
+                                <li>ارفع العضو المصاب لتقليل التورم</li>
+                                <li>يمكن استخدام كريمات مضادة للحكة بعد استشارة الصيدلي</li>
+                                <li>راقب المصاب لمدة ساعة للكشف عن أي رد فعل تحسسي</li>
+                            </ol>
+                            <div class="alert-message">
+                                <i class="fas fa-allergies"></i>
+                                <p>احترس من أعراض الحساسية الشديدة: صعوبة تنفس، تورم شفاه أو وجه!</p>
+                            </div>
+                        `
+                    }
+                }
+            },
+            fainting: {
+                title: "الإغماء",
+                subtitle: "فقدان الوعي المؤقت ونقص التروية الدموية للدماغ",
+                labelDef: "ما هو الإغماء",
+                content: {
+                    definition: `
+                        <p>الإغماء هو فقدان مؤقت للوعي بسبب نقص تدفق الدم إلى الدماغ، وعادة ما يستمر من بضع ثوان إلى دقائق.</p>
+                    `,
+                    symptoms: `
+                        <h3>علامات ما قبل الإغماء:</h3>
+                        <ul>
+                            <li>شعور بالدوار أو الدوخة</li>
+                            <li>شحوب في الوجه وتعرق بارد</li>
+                            <li>ضعف عام وهبوط</li>
+                            <li>رؤية مشوشة أو بقع سوداء</li>
+                            <li>غثيان أو اضطراب في المعدة</li>
+                        </ul>
+                    `,
+                    emergency: `
+                        <h3>متى تتصل بالطوارئ:</h3>
+                        <ul>
+                            <li>إذا استمر الإغماء أكثر من دقيقة</li>
+                            <li>إذا كان المصاب لا يتنفس</li>
+                            <li>إذا تعرض لإصابة عند السقوط</li>
+                            <li>إذا كان يعاني من ألم في الصدر أو عدم انتظام في ضربات القلب</li>
+                            <li>إذا كان مصاباً بالسكري</li>
+                        </ul>
+                    `,
+                    firstAid: `
+                        <h3><i class="fas fa-hands-helping"></i> خطوات الإسعافات الأولية للإغماء:</h3>
+                        <ol>
+                            <li>ضع المصاب مستلقياً على ظهره في مكان آمن</li>
+                            <li>ارفع ساقيه حوالي 30 سم فوق مستوى القلب</li>
+                            <li>فك أي ملابس ضيقة حول الرقبة أو الصدر</li>
+                            <li>حاول إبقاء المصاب دافئاً</li>
+                            <li>عند استيقاظه، دعيه يجلس ببطء لعدة دقائق قبل الوقوف</li>
+                        </ol>
+                        <div class="text-highlight">
+                            <i class="fas fa-procedures"></i>
+                            <span style="margin-right: 10px;">إذا كان المصاب لا يتنفس، ابدأ الإنعاش القلبي الرئوي فوراً واتصل بالطوارئ!</span>
+                        </div>
+                        <div class="media-container">
+                            <img src="r1.jpg" alt="وضعية الإفاقة" class="emr-image">
+                            <a href="https://www.youtube.com/watch?v=3CJt648ex8M" target="_blank" class="youtube-btn">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>الإسعافات الأولية لحالات الإغماء</span>
+                            </a>
+                        </div>
+                    `
+                }
+            },
+            bleeding: {
+                title: "النزيف",
+                subtitle: "فقدان الدم نتيجة جروح أو إصابات في الأوعية الدموية",
+                labelDef: "ما هو النزيف",
+                content: {
+                    definition: `
+                        <p>النزيف هو فقدان الدم من الأوعية الدموية، وينقسم إلى نزيف خارجي مرئي ونزيف داخلي غير مرئي.</p>
+                        <div class="text-highlight">
+                            <i class="fas fa-tint"></i>
+                            <span style="margin-right: 10px;">النزيف الشرياني (دم نابض أحمر فاتح) هو الأكثر خطورة!</span>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3>أنواع النزيف وأعراضه:</h3>
+                        <ul>
+                            <li><strong>النزيف الشعيري:</strong> دم بطيء، سطح الجرح فقط</li>
+                            <li><strong>النزيف الوريدي:</strong> دم غامق مستمر، متوسط الخطورة</li>
+                            <li><strong>النزيف الشرياني:</strong> دم أحمر فاتح ينبض، خطير جداً</li>
+                            <li><strong>علامات الصدمة:</strong> شحوب، برودة، عطش، ضعف نبض</li>
+                        </ul>
+                    `,
+                    emergency: `
+                        <h3>متى تتصل بالطوارئ فوراً:</h3>
+                        <ul>
+                            <li>إذا كان النزيف لا يتوقف بالضغط المباشر</li>
+                            <li>إذا كان الجرح عميقاً أو كبيراً</li>
+                            <li>إذا كان هناك جسم غريب مغروس في الجرح</li>
+                            <li>إذا ظهرت علامات الصدمة (شحوب، عطش، برودة)</li>
+                            <li>إذا كان النزيف من الرأس أو الصدر أو البطن</li>
+                        </ul>
+                    `,
+                    firstAid: `
+                        <h3><i class="fas fa-hands-helping"></i> خطوات إيقاف النزيف:</h3>
+                        <ol>
+                            <li>ارتدِ قفازات واقية إن وجدت</li>
+                            <li>طبق ضغطاً مباشراً على الجرح بضمادة نظيفة</li>
+                            <li>ارفع العضو المصاب فوق مستوى القلب</li>
+                            <li>استمر في الضغط لمدة 10-15 دقيقة على الأقل</li>
+                            <li>إذا تشبعت الضمادة، لا تزلها بل أضف أخرى فوقها</li>
+                        </ol>
+                        <div class="alert-message">
+                            <i class="fas fa-band-aid"></i>
+                            <p>لا تحاول إزالة الأجسام الغريبة المطعونة في الجرح!</p>
+                        </div>
+                        <div class="media-container">
+                            <img src="r3.jpg" alt="إيقاف النزيف" class="emr-image">
+                            <a href="https://youtube.com/shorts/S6dohlrlWVY" target="_blank" class="youtube-btn">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>كيفية إيقاف النزيف بالضغط المباشر</span>
+                            </a>
+                        </div>
+                    `
+                }
+            },
+            burns: {
+                title: "الحروق",
+                subtitle: "إصابات الجلد والأنسجة نتيجة التعرض للحرارة أو المواد الكيميائية",
+                labelDef: "ما هي الحروق",
+                content: {
+                    definition: `
+                        <p>الحروق هي إصابات تصيب الجلد والأنسجة نتيجة التعرض للحرارة العالية، المواد الكيميائية، الكهرباء، أو الإشعاع. تختلف شدتها حسب عمق ومساحة الحرق.</p>
+                        <div class="text-highlight">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span style="margin-right: 10px;">الحروق من الدرجة الثالثة والرابعة تهدد الحياة وتحتاج عناية طبية فورية!</span>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3>أنواع الحروق ودرجاتها:</h3>
+                        <ul>
+                            <li><strong>الدرجة الأولى (سطحية):</strong> احمرار، ألم خفيف، تورم بسيط</li>
+                            <li><strong>الدرجة الثانية (جزئية):</strong> فقاعات مائية، ألم شديد، احمرار وتورم</li>
+                            <li><strong>الدرجة الثالثة (كاملة):</strong> بياض أو اسوداد الجلد، خدران (قد لا يشعر المصاب بألم)</li>
+                            <li><strong>الدرجة الرابعة:</strong> وصول الحرق للعضلات والعظام، كربنة الأنسجة</li>
+                        </ul>
+                    `,
+                    emergency: `
+                        <h3>متى تتصل بالطوارئ فوراً:</h3>
+                        <ul>
+                            <li>إذا كان الحرق من الدرجة الثالثة أو الرابعة</li>
+                            <li>إذا كان الحرق في الوجه، اليدين، القدمين</li>
+                            <li>إذا كان الحرق ناتجاً عن مواد كيميائية أو كهرباء</li>
+                            <li>إذا كان المصاب طفلاً أو مسناً</li>
+                            <li>إذا صاحب الحرق صعوبة في التنفس</li>
+                            <li>إذا كان الحرق دائرياً حول الأطراف أو الصدر</li>
+                        </ul>
+                    `,
+                    firstAid: `
+                        <h3><i class="fas fa-hands-helping"></i> خطوات الإسعافات الأولية للحروق:</h3>
+                        <ol>
+                            <li>أبعد المصاب عن مصدر الحرق فوراً</li>
+                            <li>برد المنطقة المصابة بماء جارٍ (ليس بارداً جداً) لمدة 10-20 دقيقة</li>
+                            <li>انزع الملابس والمجوهرات بحذر من مكان الحرق قبل التورم</li>
+                            <li>غطِ الحرق بقطعة قماش نظيفة ورطبة أو ضمادة خاصة للحروق</li>
+                            <li>لا تستخدم الثلج مباشرة على الحرق</li>
+                            <li>لا تفتح الفقاعات المائية أو تلمسها</li>
+                            <li>أعط المصاب سوائل إذا كان واعياً ولم يعاني من غثيان</li>
+                        </ol>
+                        <div class="alert-message">
+                            <i class="fas fa-ban"></i>
+                            <p>لا تستخدم الزبدة، الزيوت، معجون الأسنان، أو الثلج مباشرة على الحرق!</p>
+                        </div>
+                        <div class="media-container">
+                            <img src="ttt.png" alt="إسعافات الحروق" class="emr-image">
+                            <a href="https://youtu.be/o_aPMLEqeI8?t=6" target="_blank" class="youtube-btn">
+                                <i class="fa-brands fa-youtube"></i>
+                                <span>الإسعافات الأولية للحروق</span>
+                            </a>
+                        </div>
+                    `
+                }
+            }
+        };
+
+        // المتغيرات العامة
+        let currentCategory = 'choking';
+        let currentTab = 'definition';
+        let currentSubCategory = 'snakeBite';
+
+        // تهيئة الصفحة
+        window.onload = function() {
+            renderContent();
+        };
+
+        // فتح نافذة الطوارئ
+        function openEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'flex';
+        }
+
+        // إغلاق نافذة الطوارئ
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        // تغيير الفئة
+        function setCategory(catKey, element) {
+            currentCategory = catKey;
+            currentSubCategory = 'snakeBite';
+            
+            // تحديث الحالة النشطة للفئات
+            document.querySelectorAll('.case-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // إعادة تعيين التبويب النشط إلى "ما هو"
+            currentTab = 'definition';
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            
+            // تحديث المحتوى
+            renderContent();
+        }
+
+        // تغيير التبويب
+        function setTab(tabKey, element) {
+            currentTab = tabKey;
+            
+            // تحديث الحالة النشطة للتبويبات
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // تحديث المحتوى
+            renderContent();
+        }
+
+        // تغيير الفئة الفرعية
+        function showSubCategory(subCatKey, element) {
+            currentSubCategory = subCatKey;
+            
+            // تحديث الحالة النشطة للفئات الفرعية
+            document.querySelectorAll('.sub-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            // تحديث المحتوى
+            renderContent();
+        }
+
+        // عرض المحتوى
+        function renderContent() {
+            const data = medicalData[currentCategory];
+            const contentDiv = document.getElementById('content-text');
+            const subCatContainer = document.getElementById('sub-category-buttons');
+
+            if (!data || !contentDiv) return;
+
+            // إظهار/إخفاء الفئات الفرعية
+            if (currentCategory === 'bites' && currentTab === 'firstAid') {
+                subCatContainer.style.display = 'flex';
+                
+                if (!currentSubCategory) {
+                    currentSubCategory = 'snakeBite';
+                }
+                
+                if (data.content.subcategories && data.content.subcategories[currentSubCategory]) {
+                    contentDiv.innerHTML = data.content.subcategories[currentSubCategory];
+                } else {
+                    contentDiv.innerHTML = '<p>المحتوى غير متاح حالياً</p>';
+                }
+            } else {
+                subCatContainer.style.display = 'none';
+                
+                if (data.content && data.content[currentTab]) {
+                    contentDiv.innerHTML = data.content[currentTab];
+                } else {
+                    contentDiv.innerHTML = '<p>المحتوى غير متاح حالياً</p>';
+                }
+            }
+            
+            // تمرير للأعلى
+            contentDiv.scrollTop = 0;
+        }
+
+        // إغلاق النافذة عند النقر خارجها
+        window.onclick = function(event) {
+            const modal = document.getElementById('emergencyModal');
+            if (event.target == modal) {
+                closeEmergencyModal();
+            }
+        }
+    </script>
+</body>
+</html>

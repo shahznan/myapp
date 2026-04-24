@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل التسمم الغذائي | وزارة الصحة العراقية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d12b39;
+            --primary-light: #fbebec;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(230, 57, 70, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 999px;
+        }
+
+        /* الهيدر الأحمر */
+        .header {
+            background: var(--primary);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* زر الطوارئ العائم - من الكود المقدم */
+        .emergency-float-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 99;
+            animation: softPulse 2s infinite;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .emergency-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 30px -10px #dc2626, 0 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .emergency-float-btn i {
+            font-size: 1.8rem;
+            margin-bottom: 3px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .emergency-float-btn span {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            line-height: 1.2;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 20px 30px -5px #dc2626, 0 0 0 4px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+        }
+
+        /* تعديل حجم الزر في الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .emergency-float-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 55px;
+                height: 55px;
+            }
+            
+            .emergency-float-btn i {
+                font-size: 1.5rem;
+                margin-bottom: 2px;
+            }
+            
+            .emergency-float-btn span {
+                font-size: 0.8rem;
+                padding: 1px 5px;
+            }
+        }
+
+        /* نافذة الطوارئ - من الكود المقدم */
+        .emergency-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .emergency-modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            width: 90%;
+            max-width: 400px;
+            border-radius: 40px 40px 40px 20px;
+            padding: 35px;
+            box-shadow: 0 30px 60px -15px rgba(220, 38, 38, 0.4), 0 0 0 3px #dc2626;
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .emergency-modal-header {
+            text-align: center;
+            color: #dc2626;
+            margin-bottom: 25px;
+        }
+
+        .emergency-modal-header i {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(220, 38, 38, 0.3));
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-3px); }
+            to { transform: translateX(3px); }
+        }
+
+        .emergency-modal-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-note {
+            color: #334155;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .modal-time {
+            color: #dc2626;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .modal-time i {
+            font-size: 1rem;
+        }
+
+        .emergency-call-btn, .emergency-cancel-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1.2rem;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            margin: 12px 0;
+            border: 2px solid transparent;
+            font-family: 'Cairo', sans-serif;
+            text-decoration: none;
+        }
+
+        .emergency-call-btn {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            box-shadow: 0 10px 20px -5px #dc2626;
+        }
+
+        .emergency-call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px #b91c1c;
+            border-color: white;
+        }
+
+        .emergency-cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 2px solid #e2e8f0;
+        }
+
+        .emergency-cancel-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-2px);
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* شبكة الفئات */
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .case-card.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .case-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .case-card.active .case-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .case-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .case-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .case-card.active .case-info h3,
+        .case-card.active .case-info p {
+            color: white;
+        }
+
+        /* تبويبات */
+        .tabs-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .tabs-grid {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 10px 24px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            background: white;
+            border: 1px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tab i {
+            font-size: 1rem;
+            color: var(--gray-400);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .tab:hover i {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .tab.active i {
+            color: white;
+        }
+
+        /* بطاقة المعلومات */
+        .info-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            min-height: 400px;
+        }
+
+        .info-content {
+            width: 100%;
+            height: 100%;
+        }
+
+        .big-box {
+            width: 100%;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .big-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .big-box::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+
+        .big-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .big-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .big-box h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin: 20px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ffebee;
+            font-weight: 700;
+        }
+
+        .big-box ul {
+            padding-right: 20px;
+            margin: 12px 0;
+        }
+
+        .big-box li {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding-right: 8px;
+            color: #444;
+        }
+
+        .big-box li strong {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .text-highlight {
+            background: #fff5f5;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-right: 4px solid var(--primary);
+        }
+
+        .alert-message {
+            background: #e8f4ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-right: 4px solid #1976d2;
+        }
+
+        .alert-message i {
+            color: #1976d2;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .alert-message p {
+            margin: 0;
+            font-size: 15px;
+            color: #1565c0;
+            font-weight: 500;
+        }
+
+        /* تذييل */
+        .footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 24px 40px;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: white;
+        }
+
+        /* استجابة */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الهيدر الأحمر -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-right">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>دليل التسمم الغذائي</h1>
+                        <p>وزارة الصحة العراقية - مديرية الصحة العامة</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <a href="menu.html" class="back-button" title="العودة للصفحة الرئيسية">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- زر الطوارئ العائم - من الكود المقدم -->
+    <div class="emergency-float-btn" onclick="openEmergencyModal()">
+        <i class="fas fa-phone-alt"></i>
+        <span>911</span>
+    </div>
+
+    <!-- نافذة الطوارئ المنبثقة - من الكود المقدم -->
+    <div id="emergencyModal" class="emergency-modal">
+        <div class="emergency-modal-content">
+            <div class="emergency-modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>طوارئ طبية</h2>
+            </div>
+            <div style="margin-bottom: 20px; text-align: center;">
+                <p class="modal-note">هل تريد الاتصال بالإسعاف الفوري؟</p>
+                <p class="modal-time"><i class="fas fa-clock"></i> متوفر 24 ساعة</p>
+            </div>
+            <a href="tel:911" class="emergency-call-btn" onclick="closeEmergencyModal()">
+                <i class="fas fa-phone-alt"></i> اتصل بـ 911
+            </a>
+            <button class="emergency-cancel-btn" onclick="closeEmergencyModal()">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <!-- بطاقات الحالات -->
+        <div class="case-grid" id="caseGrid">
+            <div class="case-card active" onclick="setCase('meat', this)">
+                <div class="case-icon">
+                    <i class="fas fa-drumstick-bite"></i>
+                </div>
+                <div class="case-info">
+                    <h3>تسمم اللحوم</h3>
+                    <p>بكتيريا السالمونيلا والإيشيريشيا كولاي</p>
+                </div>
+            </div>
+            <div class="case-card" onclick="setCase('vegetables', this)">
+                <div class="case-icon">
+                    <i class="fas fa-carrot"></i>
+                </div>
+                <div class="case-info">
+                    <h3>تسمم الخضروات</h3>
+                    <p>المبيدات والمواد الكيميائية</p>
+                </div>
+            </div>
+            <div class="case-card" onclick="setCase('fish', this)">
+                <div class="case-icon">
+                    <i class="fas fa-fish"></i>
+                </div>
+                <div class="case-info">
+                    <h3>تسمم الأسماك</h3>
+                    <p>الهيستامين والسموم الطبيعية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويبات -->
+        <div class="tabs-wrapper">
+            <div class="tabs-grid" id="tabsGrid">
+                <div class="tab active" onclick="showTab('desc', this)">
+                    <i class="fas fa-info-circle"></i>
+                    <span>ما هو التسمم</span>
+                </div>
+                <div class="tab" onclick="showTab('symptoms', this)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <span>الأعراض</span>
+                </div>
+                <div class="tab" onclick="showTab('emergency', this)">
+                    <i class="fas fa-ambulance"></i>
+                    <span>الطوارئ</span>
+                </div>
+                <div class="tab" onclick="showTab('aid', this)">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <span>الإسعافات</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- بطاقة المعلومات -->
+        <div class="info-card">
+            <div class="info-content">
+                <div class="page active" id="desc"><div class="big-box" id="descBox"></div></div>
+                <div class="page" id="symptoms" style="display: none;"><div class="big-box" id="symptomsBox"></div></div>
+                <div class="page" id="emergency" style="display: none;"><div class="big-box" id="emergencyBox"></div></div>
+                <div class="page" id="aid" style="display: none;"><div class="big-box" id="aidBox"></div></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- تذييل -->
+    <footer class="footer">
+        <p>© 2024 جميع الحقوق محفوظة - وزارة الصحة العراقية</p>
+    </footer>
+
+    <script>
+        // بيانات الحالات
+        const cases = {
+            meat: {
+                title: "التسمم الغذائي باللحوم",
+                sub: "بكتيريا السالمونيلا والإيشيريشيا كولاي",
+                desc: `<h3>ما هو تسمم اللحوم؟</h3>
+<p>حالة مرضية خطيرة ناتجة عن تناول لحوم ملوثة بالبكتيريا أو السموم البكتيرية، وتعتبر من أكثر أنواع التسمم الغذائي شيوعاً وخطورة.</p>
+
+<div class="text-highlight">
+<p>يحدث تسمم اللحوم عادة بسبب:</p>
+<ul>
+<li>تناول لحوم غير مطهوة جيداً</li>
+<li>تخزين اللحوم في درجات حرارة غير مناسبة</li>
+<li>تلوث اللحوم أثناء التحضير أو التعبئة</li>
+<li>استخدام لحوم منتهية الصلاحية</li>
+<li>عدم الاهتمام بالنظافة أثناء التعامل مع اللحوم</li>
+</ul>
+</div>
+
+<h3>البكتيريا الشائعة المسببة للتسمم</h3>
+<ul>
+<li><strong>السالمونيلا:</strong> توجد في الدواجن واللحوم الحمراء</li>
+<li><strong>الإيشيريشيا كولاي:</strong> توجد خاصة في اللحم المفروم</li>
+<li><strong>الليستيريا:</strong> توجد في اللحوم الباردة والهوت دوج</li>
+<li><strong>العطيفة:</strong> تنتقل من الدواجن النيئة</li>
+<li><strong>المطثية الحاطمة:</strong> تنتج سموم في اللحوم المطبوخة المتروكة خارج الثلاجة</li>
+</ul>
+
+<h3>المضاعفات المحتملة</h3>
+<p>في الحالات الشديدة، قد يؤدي التسمم إلى:</p>
+<ul>
+<li>جفاف شديد بسبب الإسهال والقيء المستمر</li>
+<li>فشل كلوي حاد</li>
+<li>متلازمة انحلال الدم اليوريمية (خاصة مع الإيشيريشيا كولاي)</li>
+<li>تسمم الدم والتهابات جهازية</li>
+<li>مشاكل عصبية دائمة</li>
+</ul>`,
+                symptoms: `<h3>الأعراض الهضمية</h3>
+<ul>
+<li>غثيان شديد وتقيؤ متكرر</li>
+<li>إسهال مائي أو دموي في بعض الحالات</li>
+<li>ألم وتقلصات شديدة في البطن</li>
+<li>انتفاخ البطن وغازات كثيرة</li>
+<li>فقدان الشهية تماماً</li>
+<li>حرقة في المعدة والمريء</li>
+</ul>
+
+<h3>الأعراض العامة</h3>
+<ul>
+<li>ارتفاع درجة حرارة الجسم (حمى)</li>
+<li>قشعريرة ورعشة في الجسم</li>
+<li>ضعف عام وإرهاق شديد</li>
+<li>صداع حاد</li>
+<li>آلام في العضلات والمفاصل</li>
+<li>دوخة ودوار</li>
+</ul>
+
+<h3>الأعراض الخطيرة</h3>
+<ul>
+<li>جفاف شديد (عطش، جفاف الفم، قلة التبول)</li>
+<li>انخفاض ضغط الدم</li>
+<li>تسارع ضربات القلب</li>
+<li>صعوبة في التنفس</li>
+<li>تشوش ذهني وارتباك</li>
+</ul>
+
+<div class="alert-message">
+<i class="fas fa-exclamation-triangle"></i>
+<p>ظهور الدم في القيء أو البراز علامة خطيرة تستدعي التدخل الطبي الفوري</p>
+</div>`,
+                emergency: `<h3>علامات الخطر المباشر</h3>
+<ul>
+<li>قيء أو إسهال دموي</li>
+<li>علامات الجفاف الشديد (عدم التبول لأكثر من 8 ساعات)</li>
+<li>ارتفاع درجة الحرارة فوق 39°م</li>
+<li>ألم شديد ومستمر في البطن</li>
+<li>صعوبة في البلع أو التنفس</li>
+<li>تورم في الوجه أو الشفتين</li>
+<li>ضعف عام شديد أو فقدان الوعي</li>
+<li>تشوش ذهني أو نوبات تشنج</li>
+</ul>
+
+<h3>خطوات التعامل مع الحالة</h3>
+<div class="text-highlight">
+<ul>
+<li><strong>اطلب المساعدة الطبية فوراً:</strong> خاصة إذا ظهرت علامات الجفاف</li>
+<li><strong>امنع الجفاف:</strong> شجع المريض على شرب السوائل</li>
+<li><strong>لا تعطِ أدوية:</strong> لا تعطِ مضادات للإسهال دون استشارة طبية</li>
+<li><strong>احتفظ بعينة:</strong> احتفظ بعينة من الطعام المسبب إن أمكن</li>
+<li><strong>سجل الأعراض:</strong> سجل وقت ظهور الأعراض وطبيعتها</li>
+</ul>
+</div>
+
+<h3>ماذا تفعل أثناء انتظار المساعدة؟</h3>
+<ul>
+<li>اجعل المريض يرتاح في وضع مريح</li>
+<li>استخدم كمادات باردة لخفض الحرارة</li>
+<li>قدم سوائل صافية بكميات صغيرة ومتكررة</li>
+<li>لا تقدم أي طعام صلب</li>
+<li>راقب العلامات الحيوية (الحرارة، النبض)</li>
+<li>حافظ على نظافة المكان لمنع انتشار العدوى</li>
+<li>اغسل يديك جيداً بعد التعامل مع المريض</li>
+</ul>`,
+                aid: `<h3>الإسعافات الأولية الأساسية</h3>
+<div class="text-highlight">
+<ul>
+<li><strong>الترطيب:</strong> أهم خطوة في علاج التسمم الغذائي</li>
+<li><strong>الراحة:</strong> منح الجسم فرصة للتعافي</li>
+<li><strong>المراقبة:</strong> متابعة تطور الأعراض</li>
+<li><strong>العزل:</strong> منع انتشار العدوى للآخرين</li>
+</ul>
+</div>
+
+<h3>السوائل المناسبة</h3>
+<ul>
+<li>محلول معالجة الجفاف (أفضل خيار)</li>
+<li>ماء نظيف مع قليل من الملح والسكر</li>
+<li>شاي خفيف بدون سكر</li>
+<li>مرق الدجاج أو الخضار الصافي</li>
+<li>ماء جوز الهند (غني بالمعادن)</li>
+<li>تجنب المشروبات الغازية والحليب والعصائر</li>
+</ul>
+
+<h3>الرعاية الغذائية</h3>
+<ul>
+<li>ابدأ بالأطعمة الخفيفة بعد توقف القيء</li>
+<li>أطعمة مثل: الموز، الأرز المسلوق، التفاح المهروس، التوست</li>
+<li>تجنب: الأطعمة الدهنية، الحارة، الألياف العالية</li>
+<li>تناول وجبات صغيرة متكررة</li>
+</ul>
+
+<h3>ما يجب تجنبه تماماً</h3>
+<ul>
+<li>لا تعطِ مضادات الإسهال بدون وصفة طبية</li>
+<li>لا تقدم أطعمة دهنية أو حارة</li>
+<li>لا تهمل علامات الجفاف</li>
+<li>لا تشارك الأدوات الشخصية مع المريض</li>
+<li>لا تترك المريض دون مراقبة إذا كان حالته متدهورة</li>
+</ul>
+
+<h3>الوقاية من التسمم</h3>
+<ul>
+<li>اطه اللحوم جيداً (درجة حرارة لا تقل عن 75°م)</li>
+<li>افصل اللحوم النيئة عن الأطعمة المطبوخة</li>
+<li>اغسل اليدين والأسطح بالماء الساخن والصابون</li>
+<li>قم بتبريد اللحوم بسرعة بعد الشراء</li>
+<li>تخلص من اللحوم المشكوك في صلاحيتها</li>
+</ul>`
+            },
+            vegetables: {
+                title: "التسمم الغذائي بالخضروات",
+                sub: "المبيدات والمواد الكيميائية",
+                desc: `<h3>ما هو تسمم الخضروات؟</h3>
+<p>حالة مرضية ناتجة عن تناول خضروات ملوثة بالمواد الكيميائية أو المبيدات أو البكتيريا، وتزداد خطورته عندما تكون الخضروات تؤكل نيئة.</p>
+
+<div class="text-highlight">
+<p>يحدث تسمم الخضروات عادة بسبب:</p>
+<ul>
+<li>مبيدات حشرية متبقية على الخضروات</li>
+<li>تلوث الخضروات بمياه الصرف الصحي</li>
+<li>استخدام أسمدة كيميائية ضارة</li>
+<li>تخزين الخضروات بطريقة غير صحية</li>
+<li>تلوث الخضروات أثناء النقل أو البيع</li>
+</ul>
+</div>
+
+<h3>مصادر التلوث الشائعة</h3>
+<ul>
+<li><strong>المبيدات الحشرية:</strong> الكلوربيريفوس، الملاثيون، الدايازينون</li>
+<li><strong>المعادن الثقيلة:</strong> الرصاص، الزئبق، الكادميوم (من التربة الملوثة)</li>
+<li><strong>البكتيريا:</strong> الإيشيريشيا كولاي، السالمونيلا، الليستيريا</li>
+<li><strong>الطفيليات:</strong> الجيارديا، الكريبتوسبوريديوم</li>
+<li><strong>الفطريات:</strong> تنتج سموم أفلاتوكسين</li>
+</ul>
+
+<h3>الخضروات الأكثر عرضة للتلوث</h3>
+<ul>
+<li>الخس والسبانخ (أسطح ورقية كبيرة)</li>
+<li>الطماطم والخيار</li>
+<li>الفلفل والباذنجان</li>
+<li>الجزر والبطاطس (تلوث من التربة)</li>
+<li>الكراث والبصل الأخضر</li>
+</ul>
+
+<h3>المضاعفات المحتملة</h3>
+<p>في الحالات الشديدة، قد يؤدي التسمم إلى:</p>
+<ul>
+<li>تلف الكبد بسبب المبيدات الكيميائية</li>
+<li>تلف الجهاز العصبي</li>
+<li>فقر الدم وتلف الكلى</li>
+<li>مشاكل في النمو لدى الأطفال</li>
+<li>زيادة خطر الإصابة بالسرطان</li>
+</ul>`,
+                symptoms: `<h3>أعراض التسمم بالمبيدات</h3>
+<ul>
+<li>غثيان وتقيؤ مفاجئ</li>
+<li>تعرق زائد وسيلان اللعاب</li>
+<li>تضيق حدقة العين</li>
+<li>صعوبة في التنفس</li>
+<li>تشنجات عضلية</li>
+<li>صداع شديد ودوار</li>
+<li>ضعف عام وإرهاق</li>
+</ul>
+
+<h3>أعراض التسمم البكتيري</h3>
+<ul>
+<li>إسهال مائي أو دموي</li>
+<li>ألم وتقلصات في البطن</li>
+<li>حمى وقشعريرة</li>
+<li>غثيان وتقيؤ</li>
+<li>انتفاخ البطن</li>
+</ul>
+
+<h3>أعراض التسمم بالمعادن الثقيلة</h3>
+<ul>
+<li>آلام في البطن</li>
+<li>فقدان الشهية</li>
+<li>غثيان وتقيؤ</li>
+<li>ضعف عام</li>
+<li>تنميل في الأطراف</li>
+<li>مشاكل في الذاكرة والتركيز</li>
+</ul>
+
+<div class="alert-message">
+<i class="fas fa-exclamation-triangle"></i>
+<p>تضيق حدقة العين مع صعوبة التنفس علامة خطيرة لتسمم بالمبيدات تستدعي التدخل الفوري</p>
+</div>`,
+                emergency: `<h3>علامات الخطر المباشر</h3>
+<ul>
+<li>صعوبة شديدة في التنفس</li>
+<li>فقدان الوعي أو تشنجات</li>
+<li>تسارع شديد في ضربات القلب</li>
+<li>قيء دموي أو إسهال دموي</li>
+<li>ألم شديد في البطن لا يحتمل</li>
+<li>تغير في مستوى الوعي (ارتباك، هياج)</li>
+<li>ضعف مفاجئ في الأطراف</li>
+</ul>
+
+<h3>خطوات التعامل مع الحالة</h3>
+<div class="text-highlight">
+<ul>
+<li><strong>اتصل بالطوارئ فوراً:</strong> خاصة مع أعراض التسمم بالمبيدات</li>
+<li><strong>احتفظ بالعينة:</strong> احتفظ بعينة من الخضروات المسببة</li>
+<li><strong>امنع الشفط:</strong> إذا كان المريض فاقداً للوعي، ضعه على جانبه</li>
+<li><strong>لا تحرض القيء:</strong> خاصة مع التسمم الكيميائي</li>
+<li><strong>قدم معلومات:</strong> أخبر الطوارئ بنوع الخضروات وكميتها</li>
+</ul>
+</div>
+
+<h3>ماذا تفعل أثناء انتظار المساعدة؟</h3>
+<ul>
+<li>حافظ على مجرى الهواء مفتوحاً</li>
+<li>راقب التنفس والنبض</li>
+<li>قدم سوائل إذا كان المريض واعياً ويستطيع البلع</li>
+<li>لا تعطِ أي أدوية أو محاليل غير موصوفة</li>
+<li>حاول معرفة نوع المبيد إذا كان معروفاً</li>
+<li>احفظ العبوة الأصلية للمبيد إذا كانت متوفرة</li>
+</ul>`,
+                aid: `<h3>الإسعافات الأولية الأساسية</h3>
+<div class="text-highlight">
+<ul>
+<li><strong>الهدوء:</strong> حافظ على هدوئك لاتخاذ القرارات الصحيحة</li>
+<li><strong>التقييم:</strong> قيم شدة الأعراض ونوع التسمم</li>
+<li><strong>الاستشارة:</strong> اتصل بمركز مكافحة السموم إذا متوفر</li>
+<li><strong>الترطيب:</strong> لمنع الجفاف الناتج عن القيء والإسهال</li>
+</ul>
+</div>
+
+<h3>الإجراءات حسب نوع التسمم</h3>
+<ul>
+<li><strong>التسمم البكتيري:</strong> ترطيب، راحة، مراقبة</li>
+<li><strong>التسمم بالمبيدات:</strong> طوارئ فورية، لا تحرض القيء</li>
+<li><strong>التسمم بالمعادن:</strong> رعاية طبية متخصصة</li>
+</ul>
+
+<h3>العلاجات المنزلية المساعدة</h3>
+<ul>
+<li>شرب الماء بكميات صغيرة ومتكررة</li>
+<li>محلول معالجة الجفاف</li>
+<li>شاي البابونج (مهدئ للمعدة)</li>
+<li>الزنجبيل الطازج (يقلل الغثيان)</li>
+<li>اللبن الرائب (يحسن البكتيريا النافعة)</li>
+</ul>
+
+<h3>الوقاية من تسمم الخضروات</h3>
+<ul>
+<li>اغسل الخضروات جيداً تحت الماء الجاري</li>
+<li>انقع الخضروات في الماء والخل (ملعقة خل لكل لتر ماء)</li>
+<li>قشر الخضروات عندما يكون ذلك ممكناً</li>
+<li>اشترِ الخضروات من مصادر موثوقة</li>
+<li>تجنب الخضروات ذات المظهر التالف</li>
+<li>خزّن الخضروات في الثلاجة بشكل صحيح</li>
+<li>افصل الخضروات النيئة عن الأطعمة الجاهزة للأكل</li>
+</ul>
+
+<h3>ما يجب تجنبه</h3>
+<ul>
+<li>لا تستخدم الصابون لغسل الخضروات</li>
+<li>لا تأكل الخضروات غير المغسولة أبداً</li>
+<li>لا تشتري الخضروات المجروحة أو التالفة</li>
+<li>لا تهمل تاريخ الصلاحية للخضروات المعبأة</li>
+<li>لا تستخدم نفس السكين لأطعمة نيئة ومطبوخة</li>
+</ul>`
+            },
+            fish: {
+                title: "التسمم الغذائي بالأسماك",
+                sub: "الهيستامين والسموم الطبيعية",
+                desc: `<h3>ما هو تسمم الأسماك؟</h3>
+<p>حالة مرضية خطيرة تنتج عن تناول أسماك ملوثة أو سامة، وتعتبر من أخطر أنواع التسمم الغذائي بسبب سرعة ظهور الأعراض وخطورتها.</p>
+
+<div class="text-highlight">
+<p>يحدث تسمم الأسماك عادة بسبب:</p>
+<ul>
+<li>تناول أسماك فاسدة أو غير طازجة</li>
+<li>تناول أسماك تحتوي على سموم طبيعية</li>
+<li>تخزين الأسماك في درجات حرارة غير مناسبة</li>
+<li>تلوث الأسماك بالبكتيريا أثناء التداول</li>
+<li>تناول أنواع سامة من الأسماك بالخطأ</li>
+</ul>
+</div>
+
+<h3>أنواع تسمم الأسماك الشائعة</h3>
+<ul>
+<li><strong>التسمم بالهيستامين (Scombroid):</strong> يحدث بسبب تحلل الأسماك خاصة التونا والماكريل</li>
+<li><strong>التسمم بالسيجواتيرا (Ciguatera):</strong> يحدث بسبب تناول أسماك مغذية على طحالب سامة</li>
+<li><strong>التسمم البكتيري:</strong> يحدث بسبب بكتيريا مثل الضمة والفيبريو</li>
+<li><strong>التسمم بالأسماك السامة:</strong> مثل السمكة المنتفخة (Fugu)</li>
+</ul>
+
+<h3>الأسماك الأكثر تسبباً في التسمم</h3>
+<ul>
+<li>التونة والماكريل (التسمم بالهيستامين)</li>
+<li>الهامور والنفيخ (التسمم بالسيجواتيرا)</li>
+<li>الروبيان والمحار (التسمم البكتيري)</li>
+<li>الأسماك الكبيرة والعتيقة (تراكم الزئبق)</li>
+</ul>
+
+<h3>المضاعفات المحتملة</h3>
+<p>في الحالات الشديدة، قد يؤدي التسمم إلى:</p>
+<ul>
+<li>صدمة تأقية (حساسية شديدة)</li>
+<li>صعوبة شديدة في التنفس</li>
+<li>اضطرابات قلبية خطيرة</li>
+<li>تلف عصبي دائم</li>
+<li>فشل تنفسي أو قلبي</li>
+</ul>`,
+                symptoms: `<h3>أعراض التسمم بالهيستامين (تظهر خلال دقائق إلى ساعات)</h3>
+<ul>
+<li>احمرار الوجه والعنق والصدر</li>
+<li>طفح جلدي وحكة شديدة</li>
+<li>صداع ودوخة</li>
+<li>غثيان وتقيؤ وإسهال</li>
+<li>تورم الشفتين واللسان</li>
+<li>صعوبة في البلع</li>
+<li>تسارع ضربات القلب</li>
+<li>انخفاض ضغط الدم</li>
+</ul>
+
+<h3>أعراض التسمم بالسيجواتيرا (تظهر خلال 1-24 ساعة)</h3>
+<ul>
+<li>غثيان وتقيؤ وإسهال</li>
+<li>تنميل حول الفم واللسان</li>
+<li>تنميل في الأطراف</li>
+<li>حساسية عكسية للحرارة (الشعور بالبرودة للساخن والعكس)</li>
+<li>ألم في العضلات والمفاصل</li>
+<li>صداع وتعب عام</li>
+<li>اضطرابات في الرؤية</li>
+<li>هلاوس في الحالات الشديدة</li>
+</ul>
+
+<h3>أعراض التسمم البكتيري</h3>
+<ul>
+<li>حمى وقشعريرة</li>
+<li>إسهال مائي أو دموي</li>
+<li>ألم شديد في البطن</li>
+<li>تقيؤ مستمر</li>
+<li>جفاف وإرهاق</li>
+</ul>
+
+<div class="alert-message">
+<i class="fas fa-exclamation-triangle"></i>
+<p>ظهور أعراض الحساسية الشديدة (صعوبة التنفس، تورم الوجه) بعد تناول السمك يتطلب علاجاً فورياً</p>
+</div>`,
+                emergency: `<h3>علامات الخطر المباشر</h3>
+<ul>
+<li>صعوبة شديدة في التنفس أو صفير</li>
+<li>تورم الوجه أو اللسان أو الحلق</li>
+<li>صعوبة في الكلام أو البلع</li>
+<li>دوار شديد أو إغماء</li>
+<li>تسارع شديد في ضربات القلب</li>
+<li>ألم حاد في الصدر</li>
+<li>ضعف مفاجئ في الأطراف</li>
+<li>نوبات تشنج أو فقدان للوعي</li>
+</ul>
+
+<h3>خطوات التعامل مع الحالة</h3>
+<div class="text-highlight">
+<ul>
+<li><strong>اتصل بالطوارئ فوراً:</strong> لا تنتظر تدهور الحالة</li>
+<li><strong>استخدم قلم الإبينفرين:</strong> إذا كان المريض يعاني من حساسية ولديه القلم</li>
+<li><strong>اجعل المريض مستلقياً:</strong> مع رفع القدمين إذا كان ضغطه منخفضاً</li>
+<li><strong>لا تعطِ أي شيء عن طريق الفم:</strong> إذا كان المريض فاقداً للوعي</li>
+<li><strong>احتفظ بعينة:</strong> احتفظ ببقايا السمك للتحليل</li>
+</ul>
+</div>
+
+<h3>ماذا تفعل أثناء انتظار المساعدة؟</h3>
+<ul>
+<li>راقب التنفس والنبض باستمرار</li>
+<li>كن مستعداً لعمل الإنعاش القلبي الرئوي إذا توقف التنفس</li>
+<li>حاول تهدئة المريض إذا كان واعياً</li>
+<li>خفف الملابس الضيقة</li>
+<li>لا تحاول إحداث القيء</li>
+<li>لا تعطِ أي أدوية أو سوائل دون استشارة</li>
+<li>سجل وقت تناول السمك وكميته</li>
+</ul>`,
+                aid: `<h3>الإسعافات الأولية الأساسية</h3>
+<div class="text-highlight">
+<ul>
+<li><strong>السرعة:</strong> التسمم بالأسماك يتطلب تدخلاً سريعاً</li>
+<li><strong>التشخيص:</strong> حاول تحديد نوع التسمم من الأعراض</li>
+<li><strong>الاستقرار:</strong> حافظ على استقرار العلامات الحيوية</li>
+<li><strong>النقل:</strong> تأكد من نقل المريض للمستشفى في الوقت المناسب</li>
+</ul>
+</div>
+
+<h3>العلاجات حسب نوع التسمم</h3>
+<ul>
+<li><strong>التسمم بالهيستامين:</strong> مضادات الهيستامين، وقد يحتاج للإبينفرين</li>
+<li><strong>التسمم بالسيجواتيرا:</strong> علاج داعم، مانيتول في الحالات الشديدة</li>
+<li><strong>التسمم البكتيري:</strong> مضادات حيوية، معالجة الجفاف</li>
+</ul>
+
+<h3>الرعاية بعد انتهاء الحالة الحادة</h3>
+<ul>
+<li>الراحة التامة لعدة أيام</li>
+<li>تناول نظام غذائي خفيف</li>
+<li>شرب الكثير من السوائل</li>
+<li>تجنب الكحول والمشروبات الغازية</li>
+<li>تجنب المأكولات البحرية لمدة أسبوعين على الأقل</li>
+</ul>
+
+<h3>الوقاية من تسمم الأسماك</h3>
+<ul>
+<li>اشترِ الأسماك من مصادر موثوقة</li>
+<li>تأكد من نضارة السمك (عيون صافية، خياشيم حمراء، رائحة بحرية)</li>
+<li>احفظ السمك في الثلاجة عند 4°م أو أقل</li>
+<li>اطه السمك جيداً (درجة حرارة داخلية 63°م)</li>
+<li>تجنب تناول الأسماك الكبيرة والعتيقة</li>
+<li>تجنب تناول الأسماك في مواسم تكاثر الطحالب السامة</li>
+<li>لا تأكل الأسماك ذات الطعم الحارق أو المعدني</li>
+</ul>
+
+<h3>ما يجب تجنبه</h3>
+<ul>
+<li>لا تتناول السمك غير المطهو جيداً</li>
+<li>لا تخزن السمك المطبوخ لأكثر من يومين</li>
+<li>لا تأكل السمك ذا الرائحة الكريهة أو القوية</li>
+<li>لا تهمل أعراض الحساسية الخفيفة بعد تناول السمك</li>
+<li>لا تعطِ الأسماك للأطفال دون سن السنة</li>
+<li>لا تأكل كبد الأسماك الكبيرة (تراكم السموم)</li>
+</ul>`
+            }
+        };
+
+        let currentCase = "meat";
+
+        // وظيفة تغيير الحالة
+        function setCase(type, element) {
+            currentCase = type;
+            
+            document.querySelectorAll('.case-card').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+            
+            loadData();
+        }
+
+        // وظيفة تحميل البيانات
+        function loadData() {
+            document.getElementById("descBox").innerHTML = cases[currentCase].desc;
+            document.getElementById("symptomsBox").innerHTML = cases[currentCase].symptoms;
+            document.getElementById("emergencyBox").innerHTML = cases[currentCase].emergency;
+            document.getElementById("aidBox").innerHTML = cases[currentCase].aid;
+        }
+
+        // وظيفة تغيير التبويب
+        function showTab(tabId, element) {
+            document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+            
+            document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // تحميل البيانات الأولية
+        loadData();
+
+        // دوال الطوارئ من الكود المقدم
+        function openEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'flex';
+        }
+
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('emergencyModal')) {
+                closeEmergencyModal();
+            }
+        };
+
+        // تصدير الدوال
+        window.setCase = setCase;
+        window.showTab = showTab;
+        window.openEmergencyModal = openEmergencyModal;
+        window.closeEmergencyModal = closeEmergencyModal;
+    </script>
+</body>
+</html>

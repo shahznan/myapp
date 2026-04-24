@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جهات اتصال الطوارئ | نظام التنبيه الفوري</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* 1. تنسيقات عامة (Body) */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ff6f61; 
+            min-height: 100vh;
+        }
+
+        /* حاوية Grid لتقسيم الشاشة */
+        .page-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; 
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        .image-side {
+            background-color:#e63946; 
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px; 
+            box-sizing: border-box; 
+            order: 1; 
+        }
+
+        .image-side img {
+            max-width: 90%; 
+            max-height: 90%; 
+            width: auto; 
+            height: auto; 
+            object-fit: contain; 
+            opacity: 1; 
+        }
+        
+        .centered-card {
+            width: 100%;
+            max-width: none; 
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); 
+            border: none; 
+            border-radius: 0; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh; 
+            position: relative; 
+            overflow: hidden;
+            margin: 0; 
+            box-sizing: border-box; 
+            order: 2; 
+        }
+        
+        header {
+            display: flex;
+            align-items: center;
+            padding: 40px 30px 10px 30px; 
+            position: relative;
+        }
+
+        header i.fa-chevron-left { 
+            font-size: 24px;
+            color: #333; 
+            cursor: pointer;
+            margin-left: 15px;
+            margin-right: 0;
+            transform: scaleX(-1); 
+        }
+
+        header h1 {
+            font-size: 30px; 
+            font-weight: bold;
+            color: #1c1c1e;
+            flex-grow: 1;
+            text-align: right; 
+            margin: 0;
+        }
+        
+        /* زر البريد */
+        .mail-button {
+            background-color: #e74c3c;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            transition: all 0.2s;
+            position: relative;
+        }
+        
+        .mail-button:hover {
+            transform: scale(1.1);
+            background-color: #c0392b;
+        }
+        
+        .mail-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #f1c40f;
+            color: #2c3e50;
+            font-size: 12px;
+            font-weight: bold;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid white;
+        }
+        
+        /* تم إزالة شارة التنبيه الفوري من الهيدر نهائياً */
+        
+        .main-content {
+            padding: 20px 30px 30px 30px; 
+            flex-grow: 1;
+            overflow-y: auto; 
+            direction: rtl; 
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* زر إضافة جهة اتصال */
+        .add-new-section {
+            display: flex;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 25px;
+            cursor: pointer;
+            direction: rtl; 
+        }
+
+        .add-icon-button {
+            background-color: #e74c3c;
+            color: #fff;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 26px;
+            margin-right: 0;
+            margin-left: 15px; 
+            box-shadow: 0 4px 10px rgba(255, 59, 48, 0.4);
+        }
+
+        .add-new-section span {
+            font-size: 20px; 
+            font-weight: 600;
+            color: #e74c3c;
+        }
+        
+        .contact-card {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eeeeee;
+            position: relative; 
+            direction: rtl; 
+        }
+        
+        .contact-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-left: 15px; 
+            margin-right: 0;
+        }
+
+        .contact-info {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            text-align: right; 
+        }
+        
+        /* مؤشر التنبيه لكل جهة اتصال */
+        .alert-indicator {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #888;
+            font-size: 18px;
+            border: 2px solid transparent;
+        }
+        
+        .alert-indicator.active {
+            background-color: #ff3b30;
+            color: white;
+            box-shadow: 0 2px 8px rgba(255, 59, 48, 0.3);
+        }
+        
+        .alert-indicator:hover {
+            transform: scale(1.1);
+        }
+        
+        .options-button {
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: #8e8e93; 
+            cursor: pointer;
+            padding: 5px;
+            margin-left: 0; 
+            margin-right: 5px;
+        }
+
+        .options-menu {
+            display: none; 
+            position: absolute;
+            left: 45px; 
+            right: auto;
+            top: 25px; 
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 20;
+            min-width: 130px;
+            text-align: right; 
+            overflow: hidden;
+            direction: rtl; 
+            flex-direction: column; 
+        }
+        
+        .options-menu button {
+            width: 100%;
+            padding: 10px 15px;
+            background: none;
+            border: none; 
+            cursor: pointer;
+            font-size: 15px;
+            color: #1c1c1e;
+            text-align: right; 
+            transition: background-color 0.1s;
+        }
+
+        .options-menu button.delete {
+            color: #ff3b30; 
+        }
+        
+        /* منطقة التنبيه - جديدة */
+        .alert-action-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .alert-info-text {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .alert-info-text i {
+            color: #e74c3c;
+        }
+        
+        /* زر التنبيه المصغر */
+        .emergency-small-btn {
+            background: linear-gradient(135deg, #ff3b30, #c62828);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+            width: auto;
+            min-width: 200px;
+        }
+        
+        .emergency-small-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(255, 59, 48, 0.6);
+        }
+        
+        .emergency-small-btn i {
+            font-size: 18px;
+        }
+        
+        .emergency-small-btn .count-badge {
+            background: white;
+            color: #ff3b30;
+            padding: 3px 10px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-right: 8px;
+        }
+
+        /* ----------------------- شريط القوائم السفلي (Bottom Navigation) ----------------------- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: white;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            height: 60px;
+            padding: 10px 10px; 
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            left: 0; 
+            right: 0;
+        }
+
+        .nav-item {
+            text-align: center;
+            flex-grow: 1;
+            padding: 0;
+            color: #888;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin: 0 5px;
+            height: 60%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-item > i,
+        .nav-item > span,
+        .highlight-btn {
+            display: none !important;
+        }
+
+        .nav-item .nav-button-style {
+            display: flex; 
+            align-items: center;
+            justify-content: center;
+            flex-direction: row; 
+            background-color: transparent !important;
+            box-shadow: none !important;
+            color: #888; 
+            padding: 10px 10px;
+            font-size: 1.3rem;
+            font-weight: 800;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 150%;
+            min-width: 200px;
+            max-width: 250px;
+            height: 90%;
+            margin: auto;
+        }
+
+        .nav-item .nav-button-style:hover {
+            color: #555;
+            background-color: #f0f0f0;
+            transform: translateY(-1px);
+        }
+
+        .nav-item .nav-button-style i {
+            font-size: 1.5rem;
+            margin-left: 10px; 
+            margin-right: 0;
+            display: block;
+        }
+
+        .nav-item .nav-button-style span {
+            display: block !important;
+            font-size: 1.2rem;
+            font-weight: 900;
+            white-space: nowrap;
+            margin-top: 0; 
+        }
+
+        .nav-item.active .nav-button-style {
+            background-color: #e74c3c !important; 
+            color: white !important; 
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.4) !important;
+            padding: 10px 30px; 
+            min-width: 150px;
+            max-width: 150px;
+        }
+
+        .nav-item.active .nav-button-style:hover {
+            background-color: #d40000 !important; 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(230, 57, 70, 0.5) !important;
+        }
+
+        .nav-item.active .nav-button-style i {
+            font-size: 1.3rem; 
+            margin-left: 8px; 
+        }
+
+        .nav-item.active .nav-button-style span {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        /* تنسيقات النوافذ المنبثقة */
+        .modal-overlay {
+            display: none; 
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); 
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px; 
+            width: 90%; 
+            max-width: 450px; 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25); 
+            text-align: right;
+            direction: rtl;
+            position: relative; 
+            animation: fadeIn 0.3s ease-out; 
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-content h2 {
+            font-size: 28px; 
+            color: #1c1c1e;
+            margin-bottom: 25px; 
+            font-weight: 700; 
+            text-align: center;
+        }
+        
+        .confirm-modal-content, .success-modal-content {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            direction: rtl;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .confirm-modal-content h2, .success-modal-content h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .confirm-modal-content p, .success-modal-content p {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        .success-modal-content i.fa-check-circle {
+            font-size: 60px;
+            color: #34c759;
+            margin-bottom: 15px;
+        }
+        
+        .success-modal-content h2 {
+            color: #34c759;
+        }
+        
+        /* نافذة تأكيد التنبيه */
+        .emergency-alert-modal h2 {
+            color: #ff3b30;
+        }
+        
+        .selected-contacts-list {
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            max-height: 150px;
+            overflow-y: auto;
+            text-align: right;
+        }
+        
+        .selected-contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .selected-contact-item:last-child {
+            border-bottom: none;
+        }
+        
+        .selected-contact-item i {
+            color: #ff3b30;
+        }
+
+        .modal-content label {
+            display: block;
+            margin-bottom: 8px; 
+            font-weight: 600; 
+            color: #333;
+            font-size: 17px; 
+        }
+
+        .modal-content input, .modal-content select { 
+            width: 100%;
+            padding: 14px 18px; 
+            margin-bottom: 20px; 
+            border: 1px solid #cccccc; 
+            border-radius: 10px; 
+            box-sizing: border-box;
+            font-size: 17px; 
+            direction: rtl; 
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out; 
+        }
+
+        .modal-content input:focus {
+            border-color: #ff3b30; 
+            box-shadow: 0 0 0 3px rgba(255, 59, 48, 0.2); 
+            outline: none; 
+        }
+
+        .modal-buttons {
+            display: flex;
+            flex-direction: column; 
+            gap: 12px; 
+            margin-top: 20px;
+        }
+        
+        .confirm-buttons {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            margin-top: 15px;
+        }
+        
+        .modal-save-button, .modal-add-button, .modal-confirm-button { 
+            background-color: #34c759; 
+            color: white;
+            padding: 15px 20px; 
+            border: none;
+            border-radius: 12px; 
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 19px; 
+            box-shadow: 0 5px 15px rgba(52, 199, 89, 0.3); 
+            transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+            width: 100%;
+        }
+        
+        .modal-confirm-button {
+            background-color: #ff3b30;
+            box-shadow: 0 5px 15px rgba(255, 59, 48, 0.3);
+        }
+
+        .modal-save-button:hover, .modal-add-button:hover {
+            background-color: #28a745; 
+            transform: translateY(-2px); 
+        }
+        
+        .modal-confirm-button:hover {
+            background-color: #cc2d23;
+            transform: translateY(-2px);
+        }
+
+        .modal-cancel-button {
+            background: none;
+            color: #ff3b30; 
+            width: 100%;
+            padding: 15px 20px; 
+            border: 1px solid #ff3b30;
+            border-radius: 12px; 
+            cursor: pointer;
+            font-weight: 600; 
+            font-size: 19px; 
+            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out, transform 0.1s ease-in-out;
+        }
+        
+        .confirm-buttons .modal-cancel-button {
+            color: #333;
+            border: 1px solid #ddd;
+            font-weight: 600;
+        }
+        
+        .modal-cancel-button:hover {
+            background-color: #ff3b30; 
+            color: white; 
+            transform: translateY(-2px); 
+        }
+
+        /* تنسيقات البريد داخل النافذة */
+        .inbox-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .conversation-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-radius: 10px;
+            position: relative; /* لإضافة زر الحذف المطلق */
+        }
+        
+        .conversation-item:hover {
+            background-color: #fff5f5;
+        }
+        
+        .conversation-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-left: 15px;
+            flex-shrink: 0;
+        }
+        
+        .conversation-info {
+            flex-grow: 1;
+            min-width: 0; /* لمنع تجاوز النص */
+        }
+        
+        .conversation-name {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 16px;
+        }
+        
+        .conversation-preview {
+            color: #7f8c8d;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .conversation-time {
+            font-size: 13px;
+            color: #95a5a6;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        
+        .reply-badge {
+            background-color: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        
+        /* زر حذف المحادثة الجديد */
+        .delete-conversation-btn {
+            background: none;
+            border: none;
+            color: #ff3b30;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 8px;
+            margin-right: 5px;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+        
+        .delete-conversation-btn:hover {
+            background-color: #ffeeed;
+            color: #c0392b;
+            transform: scale(1.1);
+        }
+        
+        /* تنسيقات المحادثة */
+        .chat-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            margin: 15px 0;
+        }
+        
+        .message-bubble {
+            max-width: 80%;
+            padding: 12px 15px;
+            border-radius: 18px;
+            margin-bottom: 10px;
+            position: relative;
+            clear: both;
+        }
+        
+        .message-sent {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            float: left;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .message-received {
+            background: white;
+            color: #2c3e50;
+            float: right;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #eee;
+        }
+        
+        .message-time {
+            font-size: 11px;
+            margin-top: 5px;
+            opacity: 0.8;
+        }
+        
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        @media (max-width: 768px) {
+            .page-container {
+                grid-template-columns: 1fr; 
+            }
+            .image-side {
+                display: none; 
+            }
+            .centered-card {
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                border-radius: 15px;
+                margin: 30px auto;
+                max-width: 450px;
+                min-height: 85vh;
+            }
+        }
+    </style>
+</head>
+
+<body onload="loadContacts()"> 
+    <div class="page-container">
+
+        <div class="image-side">
+            <img src="familyy.svg" alt="جهات اتصال الطوارئ"> 
+        </div>
+        
+        <div class="centered-card">
+            
+            <header>
+                <i class="fas fa-chevron-left"></i> 
+                <h1>جهات اتصال الطوارئ</h1>
+                <!-- زر البريد الجديد -->
+                <div class="mail-button" onclick="openInboxModal()">
+                    <i class="fas fa-envelope"></i>
+                    <span class="mail-badge" id="mailBadge">0</span>
+                </div>
+                <!-- تم إزالة شارة التنبيه الفوري من هنا -->
+            </header>
+
+            <main class="main-content" id="contactList">
+                
+                <div class="add-new-section" onclick="openAddModal()">
+                    <div class="add-icon-button">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <span>إضافة جهة اتصال جديدة</span>
+                </div>
+
+                <!-- جهات الاتصال ستظهر هنا -->
+                <div id="contactsContainer"></div>
+                
+                <!-- منطقة زر التنبيه المصغر -->
+                <div class="alert-action-section">
+                    <div class="alert-info-text">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>اضغط لإرسال تنبيه للجهات المفعلة</span>
+                    </div>
+                    
+                    <div class="emergency-small-btn" onclick="openEmergencyAlertModal()">
+                        <i class="fas fa-bell"></i>
+                        <span>إرسال تنبيه</span>
+                        <span class="count-badge" id="alertBtnCount">0</span>
+                    </div>
+                </div>
+
+            </main>
+
+            <nav class="bottom-nav">
+                <a href="home.html" class="nav-item">
+                    <div class="nav-button-style">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </div>
+                </a>
+
+                <a href="page_phone.html" class="nav-item active">
+                    <div class="nav-button-style">
+                        <i class="fas fa-address-book"></i>
+                        <span>جهات الاتصال</span>
+                    </div>
+                </a>
+
+                <a href="menu.html" class="nav-item">
+                    <div class="nav-button-style">
+                        <i class="fas fa-th-large"></i>
+                        <span>القائمة</span>
+                    </div>
+                </a>
+
+                <a href="sestting.html" class="nav-item">
+                    <div class="nav-button-style">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>الإعدادات</span>
+                    </div>
+                </a>
+            </nav>
+
+        </div> 
+
+    </div> 
+    
+    <!-- نافذة إضافة جهة اتصال -->
+    <div id="addModal" class="modal-overlay">
+        <form class="modal-content" id="addContactForm"> 
+            <h2>إضافة جهة اتصال جديدة</h2>
+            
+            <label for="contactName">الاسم:</label>
+            <input type="text" id="contactName" placeholder="مثال: أخي/محمد" required>
+
+            <label for="contactNumber">رقم الهاتف:</label>
+            <input type="tel" id="contactNumber" placeholder="مثال: 0770XXXXXXX" required>
+            
+            <label for="contactImage">رابط الصورة (اختياري):</label>
+            <input type="url" id="contactImage" placeholder="https://example.com/image.png">
+
+            <div class="modal-buttons">
+                <button type="submit" class="modal-add-button">إضافة جهة الاتصال</button>
+                <button type="button" class="modal-cancel-button" onclick="closeAddModal()">إلغاء</button> 
+            </div>
+        </form>
+    </div>
+    
+    <!-- نافذة تعديل جهة اتصال -->
+    <div id="editModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>تعديل جهة الاتصال</h2>
+            
+            <label for="editName">الاسم:</label>
+            <input type="text" id="editName" placeholder="الاسم" required>
+            
+            <label for="editNumber">رقم الهاتف:</label>
+            <input type="tel" id="editNumber" placeholder="رقم الهاتف" required>
+            
+            <label for="editImage">رابط الصورة (اختياري):</label>
+            <input type="url" id="editImage" placeholder="رابط الصورة">
+            
+            <div class="modal-buttons">
+                <button class="modal-save-button" onclick="saveEdit()">حفظ التعديلات</button>
+                <button class="modal-cancel-button" onclick="closeEditModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة تأكيد الحذف -->
+    <div id="confirmModal" class="modal-overlay">
+        <div class="confirm-modal-content">
+            <h2>تأكيد الحذف</h2>
+            <p>هل أنت متأكد من حذف جهة الاتصال هذه؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="confirm-buttons">
+                <button id="confirmDeleteButton" class="modal-confirm-button">حذف</button> 
+                <button class="modal-cancel-button" onclick="closeConfirmModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة تأكيد إرسال التنبيه -->
+    <div id="emergencyAlertModal" class="modal-overlay">
+        <div class="modal-content emergency-alert-modal">
+            <h2><i class="fas fa-exclamation-triangle" style="color: #ff3b30; margin-left: 10px;"></i> تنبيه طوارئ</h2>
+            <p style="text-align: center; margin-bottom: 15px;">سيتم إرسال رسالة تنبيه عاجلة إلى:</p>
+            
+            <div id="selectedContactsList" class="selected-contacts-list">
+                <!-- سيتم ملؤها بالجهات المحددة -->
+            </div>
+            
+            <p style="text-align: center; color: #666; font-size: 14px;">محتوى الرسالة: "حالة تسمم طارئة! أنا بحاجة للمساعدة فوراً."</p>
+            
+            <div class="modal-buttons">
+                <button class="modal-confirm-button" onclick="sendEmergencyAlert()">تأكيد وإرسال التنبيه</button>
+                <button class="modal-cancel-button" onclick="closeEmergencyAlertModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة البريد (المحادثات) -->
+    <div id="inboxModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <h2><i class="fas fa-envelope" style="color: #e74c3c; margin-left: 10px;"></i> المحادثات</h2>
+            
+            <div id="conversationsList" class="inbox-container">
+                <!-- سيتم ملؤها بالمحادثات -->
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-cancel-button" onclick="closeInboxModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة المحادثة مع شخص -->
+    <div id="chatModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 450px;">
+            <h2 id="chatContactName">المحادثة</h2>
+            
+            <div id="chatMessages" class="chat-container">
+                <!-- سيتم ملؤها بالرسائل -->
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="modal-cancel-button" onclick="closeChatModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- نافذة نجاح العملية -->
+    <div id="successModal" class="modal-overlay">
+        <div class="success-modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h2 id="successTitle">تم بنجاح</h2>
+            <p id="successMessage">تم حفظ التعديلات بنجاح.</p>
+            <button class="modal-save-button" onclick="closeSuccessModal()">تم</button>
+        </div>
+    </div>
+    
+    <!-- نافذة نجاح إرسال التنبيهات -->
+    <div id="alertSuccessModal" class="modal-overlay">
+        <div class="success-modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h2 style="color: #34c759;">تم إرسال التنبيهات</h2>
+            <p id="alertSuccessMessage">تم إرسال تنبيهات الطوارئ بنجاح إلى جميع جهات الاتصال المحددة.</p>
+            <button class="modal-save-button" onclick="closeAlertSuccessModal()">تم</button>
+        </div>
+    </div>
+    
+    <!-- نافذة تأكيد حذف المحادثة (مودال صغير) -->
+    <div id="deleteConversationModal" class="modal-overlay">
+        <div class="confirm-modal-content" style="max-width: 320px;">
+            <h2 style="color: #ff3b30; font-size: 22px;"><i class="fas fa-trash-alt" style="margin-left: 8px;"></i> تأكيد الحذف</h2>
+            <p style="font-size: 16px; margin-bottom: 20px;">هل أنت متأكد من حذف هذه المحادثة؟</p>
+            <div class="confirm-buttons" style="gap: 8px;">
+                <button id="confirmDeleteConversationBtn" class="modal-confirm-button" style="padding: 12px; font-size: 16px;">نعم، احذف</button>
+                <button class="modal-cancel-button" onclick="closeDeleteConversationModal()" style="padding: 12px; font-size: 16px;">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentContactCard = null;
+        let contactIdToDelete = null;
+        let contacts = []; 
+        let alertEnabledContacts = new Set();
+        let conversations = []; // المحادثات مع الردود
+        
+        // متغيرات لحذف المحادثة
+        let conversationIdToDelete = null;
+        
+        const CONTACTS_STORAGE_KEY = 'my_contacts_app_data';
+        const ALERT_SETTINGS_KEY = 'alert_contacts_settings';
+        const CONVERSATIONS_KEY = 'conversations_data';
+
+        // ----------------------------------------------------
+        // دوال التحكم بالـ Modals
+        // ----------------------------------------------------
+        function openAddModal() {
+            document.getElementById('addModal').style.display = 'flex';
+            document.querySelectorAll('.options-menu').forEach(menu => menu.style.display = 'none');
+        }
+
+        function closeAddModal() {
+            document.getElementById('addModal').style.display = 'none';
+            document.getElementById('addContactForm').reset();
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').style.display = 'none';
+            currentContactCard = null;
+        }
+        
+        function openConfirmModal(contactCard) {
+            contactIdToDelete = parseInt(contactCard.getAttribute('data-id'));
+            document.getElementById('confirmModal').style.display = 'flex';
+        }
+        
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+            contactIdToDelete = null; 
+        }
+        
+        function openInboxModal() {
+            renderConversations();
+            document.getElementById('inboxModal').style.display = 'flex';
+        }
+        
+        function closeInboxModal() {
+            document.getElementById('inboxModal').style.display = 'none';
+        }
+        
+        function openChatModal(contactId) {
+            const contact = contacts.find(c => c.id === contactId);
+            if (!contact) return;
+            
+            document.getElementById('chatContactName').textContent = `المحادثة مع ${contact.name}`;
+            
+            // عرض رسائل المحادثة
+            const chatContainer = document.getElementById('chatMessages');
+            const contactConv = conversations.find(c => c.contactId === contactId) || { messages: [] };
+            
+            let messagesHtml = '';
+            contactConv.messages.forEach(msg => {
+                const messageClass = msg.sentByMe ? 'message-sent' : 'message-received';
+                const align = msg.sentByMe ? 'style="float: left;"' : 'style="float: right;"';
+                messagesHtml += `
+                    <div class="message-bubble ${messageClass}" ${align}>
+                        ${msg.text}
+                        <div class="message-time">${msg.time}</div>
+                    </div>
+                `;
+            });
+            
+            chatContainer.innerHTML = messagesHtml + '<div class="clearfix"></div>';
+            
+            closeInboxModal();
+            document.getElementById('chatModal').style.display = 'flex';
+        }
+        
+        function closeChatModal() {
+            document.getElementById('chatModal').style.display = 'none';
+        }
+        
+        // نافذة تأكيد التنبيه
+        function openEmergencyAlertModal() {
+            if (alertEnabledContacts.size === 0) {
+                openSuccessModal('لا توجد جهات محددة', 'الرجاء تفعيل مؤشر التنبيه على الأقل لجهة اتصال واحدة.');
+                return;
+            }
+            
+            const selectedList = document.getElementById('selectedContactsList');
+            selectedList.innerHTML = '';
+            
+            alertEnabledContacts.forEach(contactId => {
+                const contact = contacts.find(c => c.id === contactId);
+                if (contact) {
+                    const item = document.createElement('div');
+                    item.className = 'selected-contact-item';
+                    item.innerHTML = `
+                        <i class="fas fa-user"></i>
+                        <span style="flex-grow: 1; text-align: right;">${contact.name}</span>
+                        <span style="color: #666; font-size: 14px;">${contact.number}</span>
+                    `;
+                    selectedList.appendChild(item);
+                }
+            });
+            
+            document.getElementById('emergencyAlertModal').style.display = 'flex';
+        }
+        
+        function closeEmergencyAlertModal() {
+            document.getElementById('emergencyAlertModal').style.display = 'none';
+        }
+        
+        function openSuccessModal(title, message) {
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMessage').textContent = message;
+            document.getElementById('successModal').style.display = 'flex';
+        }
+        
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+        
+        function openAlertSuccessModal() {
+            document.getElementById('alertSuccessModal').style.display = 'flex';
+        }
+        
+        function closeAlertSuccessModal() {
+            document.getElementById('alertSuccessModal').style.display = 'none';
+        }
+        
+        // دوال نافذة تأكيد حذف المحادثة
+        function openDeleteConversationModal(contactId, event) {
+            event.stopPropagation(); // منع فتح المحادثة عند النقر على الحذف
+            conversationIdToDelete = contactId;
+            document.getElementById('deleteConversationModal').style.display = 'flex';
+        }
+        
+        function closeDeleteConversationModal() {
+            document.getElementById('deleteConversationModal').style.display = 'none';
+            conversationIdToDelete = null;
+        }
+        
+        function confirmDeleteConversation() {
+            if (conversationIdToDelete !== null) {
+                conversations = conversations.filter(conv => conv.contactId !== conversationIdToDelete);
+                saveConversations();
+                updateMailBadge();
+                renderConversations(); // إعادة رسم القائمة
+                closeDeleteConversationModal();
+            }
+        }
+        
+        document.getElementById('confirmDeleteConversationBtn').addEventListener('click', confirmDeleteConversation);
+
+        // ----------------------------------------------------
+        // دوال حفظ وتحميل وعرض جهات الاتصال (Local Storage)
+        // ----------------------------------------------------
+
+        function saveContactsToLocalStorage() {
+            localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(contacts));
+        }
+        
+        function saveAlertSettings() {
+            localStorage.setItem(ALERT_SETTINGS_KEY, JSON.stringify(Array.from(alertEnabledContacts)));
+        }
+        
+        function saveConversations() {
+            localStorage.setItem(CONVERSATIONS_KEY, JSON.stringify(conversations));
+        }
+        
+        function loadAlertSettings() {
+            const stored = localStorage.getItem(ALERT_SETTINGS_KEY);
+            if (stored) {
+                alertEnabledContacts = new Set(JSON.parse(stored));
+            }
+        }
+        
+        function loadConversations() {
+            const stored = localStorage.getItem(CONVERSATIONS_KEY);
+            if (stored) {
+                conversations = JSON.parse(stored);
+            } else {
+                // محادثات تجريبية
+                conversations = [
+                    {
+                        contactId: Date.now() + 1,
+                        contactName: 'الأب',
+                        messages: [
+                            { sentByMe: true, text: '🚨 حالة طوارئ! أنا بحاجة للمساعدة فوراً.', time: '10:30 صباحاً' },
+                            { sentByMe: false, text: 'أنا قادم فوراً، انتظرني', time: '10:32 صباحاً' },
+                            { sentByMe: false, text: 'هل أنت بخير؟', time: '10:35 صباحاً' }
+                        ]
+                    },
+                    {
+                        contactId: Date.now() + 2,
+                        contactName: 'الأم',
+                        messages: [
+                            { sentByMe: true, text: '🚨 حالة طوارئ! أنا بحاجة للمساعدة فوراً.', time: '9:15 صباحاً' },
+                            { sentByMe: false, text: 'تم استلام البلاغ، سأتواصل معك حالاً', time: '9:17 صباحاً' }
+                        ]
+                    }
+                ];
+                saveConversations();
+            }
+        }
+
+        function loadContacts() {
+            const storedContacts = localStorage.getItem(CONTACTS_STORAGE_KEY);
+            if (storedContacts && storedContacts !== '[]') { 
+                contacts = JSON.parse(storedContacts);
+            } else {
+                contacts = [
+                    { id: Date.now() + 1, name: 'الأب', number: '07701234567', image: 'https://i.imgur.com/K1Lg0sL.png' },
+                    { id: Date.now() + 2, name: 'الأم', number: '07707654321', image: 'https://i.imgur.com/K1Lg0sL.png' },
+                    { id: Date.now() + 3, name: 'الأخ', number: '07801112233', image: 'https://i.imgur.com/K1Lg0sL.png' }
+                ];
+                saveContactsToLocalStorage(); 
+            }
+            
+            loadAlertSettings();
+            loadConversations();
+            
+            contacts.forEach(contact => {
+                if (!alertEnabledContacts.has(contact.id) && contact.name === 'الأب') {
+                    alertEnabledContacts.add(contact.id);
+                }
+            });
+            saveAlertSettings();
+            
+            renderContacts();
+            updateMailBadge();
+            updateAlertButtonCount();
+        }
+        
+        function toggleAlert(contactId, element) {
+            if (alertEnabledContacts.has(contactId)) {
+                alertEnabledContacts.delete(contactId);
+                element.classList.remove('active');
+                element.innerHTML = '<i class="fas fa-bell-slash"></i>';
+            } else {
+                alertEnabledContacts.add(contactId);
+                element.classList.add('active');
+                element.innerHTML = '<i class="fas fa-bell"></i>';
+            }
+            saveAlertSettings();
+            updateAlertButtonCount();
+        }
+        
+        function updateAlertButtonCount() {
+            document.getElementById('alertBtnCount').textContent = alertEnabledContacts.size;
+        }
+        
+        function updateMailBadge() {
+            document.getElementById('mailBadge').textContent = conversations.length;
+        }
+        
+        function renderConversations() {
+            const container = document.getElementById('conversationsList');
+            container.innerHTML = '';
+            
+            if (conversations.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px; color: #95a5a6;">
+                        <i class="fas fa-envelope-open" style="font-size: 50px; margin-bottom: 15px;"></i>
+                        <p>لا توجد محادثات بعد</p>
+                        <p style="font-size: 14px;">عند إرسال تنبيه ستظهر المحادثات هنا</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            conversations.forEach(conv => {
+                const contact = contacts.find(c => c.id === conv.contactId) || { name: conv.contactName };
+                const lastMessage = conv.messages[conv.messages.length - 1];
+                const unreadCount = conv.messages.filter(m => !m.sentByMe && !m.read).length;
+                
+                const convDiv = document.createElement('div');
+                convDiv.className = 'conversation-item';
+                convDiv.onclick = () => openChatModal(conv.contactId);
+                
+                // إضافة زر الحذف مع استدعاء النافذة الجديدة
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-conversation-btn';
+                deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+                deleteBtn.onclick = (e) => openDeleteConversationModal(conv.contactId, e);
+                
+                convDiv.innerHTML = `
+                    <div class="conversation-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="conversation-info">
+                        <div class="conversation-name">${contact.name}</div>
+                        <div class="conversation-preview">
+                            <span>${lastMessage.text.substring(0, 30)}...</span>
+                            ${unreadCount > 0 ? `<span class="reply-badge"><i class="fas fa-reply"></i> ${unreadCount}</span>` : ''}
+                        </div>
+                    </div>
+                    <div class="conversation-time">${lastMessage.time}</div>
+                `;
+                
+                // إضافة زر الحذف بعد المحتوى
+                convDiv.appendChild(deleteBtn);
+                
+                container.appendChild(convDiv);
+            });
+        }
+        
+        function renderContacts() {
+            const container = document.getElementById('contactsContainer');
+            container.innerHTML = '';
+            
+            contacts.forEach(contact => {
+                const card = createContactCardElement(contact);
+                container.appendChild(card);
+            });
+        }
+        
+        function createContactCardElement(contact) {
+            const newCard = document.createElement('div');
+            newCard.classList.add('contact-card');
+            newCard.setAttribute('data-id', contact.id); 
+            
+            const isAlertEnabled = alertEnabledContacts.has(contact.id);
+            const alertIcon = isAlertEnabled ? 'fa-bell' : 'fa-bell-slash';
+            const alertActiveClass = isAlertEnabled ? 'active' : '';
+            
+            newCard.innerHTML = `
+                <img src="${contact.image}" alt="${contact.name}'s Photo" class="contact-avatar">
+                <div class="contact-info">
+                    <strong>${contact.name}</strong>
+                    <span><i class="fas fa-phone"></i> ${contact.number}</span>
+                </div>
+                <div class="alert-indicator ${alertActiveClass}" onclick="toggleAlert(${contact.id}, this)">
+                    <i class="fas ${alertIcon}"></i>
+                </div>
+                <button class="options-button" onclick="toggleOptionsMenu(this)">
+                    <i class="fas fa-ellipsis-v"></i>
+                </button>
+                <div class="options-menu">
+                    <button onclick="openEditModal(this)">تعديل</button>
+                    <button class="delete" onclick="prepareDelete(this)">حذف</button>
+                </div>
+            `;
+            return newCard;
+        }
+
+        // ----------------------------------------------------
+        // دوال القوائم والتفاعل
+        // ----------------------------------------------------
+
+        function toggleOptionsMenu(button) {
+            closeEditModal(); 
+            closeAddModal(); 
+            closeConfirmModal();
+            closeSuccessModal();
+            closeEmergencyAlertModal();
+            
+            const menu = button.nextElementSibling;
+            
+            document.querySelectorAll('.options-menu').forEach(openMenu => {
+                if (openMenu !== menu) {
+                    openMenu.style.display = 'none';
+                }
+            });
+
+            if (menu.style.display === 'flex') {
+                menu.style.display = 'none';
+            } else {
+                menu.style.display = 'flex';
+            }
+        }
+
+        document.addEventListener('click', function(event) {
+            if (!event.target.closest('.options-button') && !event.target.closest('.options-menu') && !event.target.closest('.modal-content') && !event.target.closest('.confirm-modal-content') && !event.target.closest('.success-modal-content')) {
+                document.querySelectorAll('.options-menu').forEach(menu => {
+                    menu.style.display = 'none';
+                });
+                
+                if (event.target.classList.contains('modal-overlay')) {
+                    closeEditModal();
+                    closeAddModal();
+                    closeConfirmModal();
+                    closeSuccessModal();
+                    closeEmergencyAlertModal();
+                    closeInboxModal();
+                    closeChatModal();
+                    closeDeleteConversationModal(); // إغلاق نافذة حذف المحادثة أيضاً
+                }
+            }
+        });
+        
+        function prepareDelete(button) {
+            const contactCard = button.closest('.contact-card');
+            button.closest('.options-menu').style.display = 'none';
+            openConfirmModal(contactCard);
+        }
+        
+        function confirmDelete() {
+            if (contactIdToDelete !== null) {
+                const contactCard = document.querySelector(`.contact-card[data-id="${contactIdToDelete}"]`);
+                
+                contacts = contacts.filter(contact => contact.id !== contactIdToDelete);
+                alertEnabledContacts.delete(contactIdToDelete);
+                
+                saveContactsToLocalStorage(); 
+                saveAlertSettings();
+                
+                if (contactCard) {
+                    contactCard.remove(); 
+                }
+                
+                closeConfirmModal(); 
+                openSuccessModal('تم الحذف بنجاح', 'تم حذف جهة الاتصال المختارة.');
+                updateAlertButtonCount();
+            }
+        }
+        
+        document.getElementById('confirmDeleteButton').addEventListener('click', confirmDelete);
+
+        function openEditModal(button) {
+            button.closest('.options-menu').style.display = 'none';
+            closeAddModal(); 
+            closeConfirmModal(); 
+            
+            currentContactCard = button.closest('.contact-card');
+            
+            const contactId = parseInt(currentContactCard.getAttribute('data-id'));
+            const contactToEdit = contacts.find(contact => contact.id === contactId);
+
+            if (contactToEdit) {
+                document.getElementById('editName').value = contactToEdit.name;
+                document.getElementById('editNumber').value = contactToEdit.number;
+                document.getElementById('editImage').value = contactToEdit.image;
+            
+                document.getElementById('editModal').style.display = 'flex';
+            }
+        }
+
+        function saveEdit() {
+            if (!currentContactCard) return;
+
+            const newName = document.getElementById('editName').value;
+            const newNumber = document.getElementById('editNumber').value;
+            const newImage = document.getElementById('editImage').value || 'https://i.imgur.com/K1Lg0sL.png'; 
+
+            const contactId = parseInt(currentContactCard.getAttribute('data-id'));
+            const contactIndex = contacts.findIndex(contact => contact.id === contactId);
+            
+            if (newName && newNumber && contactIndex !== -1) {
+                contacts[contactIndex].name = newName;
+                contacts[contactIndex].number = newNumber;
+                contacts[contactIndex].image = newImage;
+                
+                saveContactsToLocalStorage(); 
+                
+                currentContactCard.querySelector('.contact-info strong').textContent = newName;
+                currentContactCard.querySelector('.contact-info span').innerHTML = `<i class="fas fa-phone"></i> ${newNumber}`;
+                currentContactCard.querySelector('.contact-avatar').src = newImage;
+                
+                closeEditModal();
+                openSuccessModal('تم الحفظ بنجاح', 'تم تعديل بيانات جهة الاتصال.');
+                
+            } else {
+                alert('الاسم ورقم الهاتف مطلوبان.');
+            }
+        }
+
+        document.getElementById('addContactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            const name = document.getElementById('contactName').value;
+            const number = document.getElementById('contactNumber').value;
+            const imageURL = document.getElementById('contactImage').value || 'https://i.imgur.com/K1Lg0sL.png'; 
+
+            const newContact = {
+                id: Date.now(), 
+                name: name,
+                number: number,
+                image: imageURL
+            };
+            
+            contacts.push(newContact); 
+            saveContactsToLocalStorage(); 
+
+            const newCard = createContactCardElement(newContact); 
+
+            const container = document.getElementById('contactsContainer');
+            container.appendChild(newCard);
+
+            closeAddModal(); 
+            openSuccessModal('تمت الإضافة بنجاح', 'تم إضافة جهة الاتصال الجديدة إلى القائمة.');
+        });
+        
+        // دالة إرسال التنبيه
+        function sendEmergencyAlert() {
+            const targetNumbers = [];
+            alertEnabledContacts.forEach(contactId => {
+                const contact = contacts.find(c => c.id === contactId);
+                if (contact) {
+                    targetNumbers.push({
+                        name: contact.name,
+                        number: contact.number
+                    });
+                    
+                    // إضافة رسالة إلى المحادثة
+                    let conversation = conversations.find(c => c.contactId === contact.id);
+                    if (!conversation) {
+                        conversation = {
+                            contactId: contact.id,
+                            contactName: contact.name,
+                            messages: []
+                        };
+                        conversations.push(conversation);
+                    }
+                    
+                    const now = new Date();
+                    const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+                    
+                    conversation.messages.push({
+                        sentByMe: true,
+                        text: '🚨 حالة طوارئ! أنا بحاجة للمساعدة فوراً.',
+                        time: timeStr
+                    });
+                    
+                    // إضافة رد تلقائي بعد دقيقة (محاكاة)
+                    setTimeout(() => {
+                        const autoReplies = [
+                            'أنا قادم فوراً',
+                            'تم استلام البلاغ',
+                            'سأتواصل معك حالاً',
+                            'هل أنت بخير؟'
+                        ];
+                        const randomReply = autoReplies[Math.floor(Math.random() * autoReplies.length)];
+                        
+                        conversation.messages.push({
+                            sentByMe: false,
+                            text: randomReply,
+                            time: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+                        });
+                        
+                        saveConversations();
+                        updateMailBadge();
+                    }, 1000);
+                }
+            });
+            
+            saveConversations();
+            updateMailBadge();
+            
+            const alertMessage = encodeURIComponent("🚨 حالة طوارئ! أنا بحاجة للمساعدة فوراً.");
+            
+            closeEmergencyAlertModal();
+            
+            setTimeout(() => {
+                openAlertSuccessModal();
+            }, 500);
+            
+            if (targetNumbers.length > 0 && /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                setTimeout(() => {
+                    if (confirm('هل تريد إرسال رسالة نصية إلى أول جهة اتصال؟')) {
+                        window.location.href = `sms:${targetNumbers[0].number}?body=${alertMessage}`;
+                    }
+                }, 2000);
+            }
+        }
+        
+    </script>
+</body>
+</html>

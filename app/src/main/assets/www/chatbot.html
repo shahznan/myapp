@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المساعد الطبي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #ffffff;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* الحاوية الرئيسية */
+        .app-container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+
+        /* header علوي */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 2px solid #cc164f;
+            box-shadow: 0 5px 15px rgba(204, 22, 79, 0.1);
+            flex-shrink: 0;
+        }
+
+        /* الشعار */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #cc164f;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            background: #cc164f;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* زر العودة */
+        .home-button {
+            background: #cc164f;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(204, 22, 79, 0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            border: 2px solid #cc164f;
+            flex-shrink: 0;
+        }
+
+        .home-button:hover {
+            background: #e63e6e;
+            transform: translateY(-2px);
+        }
+
+        .home-button .home-icon {
+            font-size: 18px;
+        }
+
+        /* حاوية البوت */
+        #botpress-container {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            min-height: 0;
+            height: calc(100vh - 100px);
+            overflow: hidden;
+        }
+
+        /* إخفاء الأيقونات العائمة */
+        .bpw-floating-button,
+        .bpw-widget-btn {
+            display: none !important;
+        }
+
+        /* ===== تنسيق البوت بشكل صحيح ===== */
+        
+        .bpw-chat-container {
+            width: 100% !important;
+            height: 100% !important;
+            max-height: 100% !important;
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            box-shadow: 0 10px 30px rgba(204, 22, 79, 0.15) !important;
+            overflow: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            border: 2px solid #cc164f !important;
+        }
+
+        /* رأس البوت - حجم مناسب */
+        .bpw-header-container {
+            background: #cc164f !important;
+            padding: 12px 20px !important;
+            border-bottom: none !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* عنوان البوت */
+        .bpw-header-title {
+            color: white !important;
+            font-size: 1.2rem !important;
+            font-weight: 700 !important;
+        }
+
+        /* أيقونات الرأس */
+        .bpw-header-container::before {
+            color: white !important;
+            font-size: 20px !important;
+        }
+
+        .bpw-header-container::after {
+            color: white !important;
+            font-size: 18px !important;
+        }
+
+        /* منطقة الرسائل - هذه هي المهمة للتمرير */
+        .bpw-msg-list-container {
+            flex: 1 1 auto !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            min-height: 0 !important;
+            height: 100% !important;
+            background: #ffffff !important;
+        }
+
+        .bpw-msg-list {
+            padding: 15px !important;
+        }
+
+        /* فقاعات المحادثة - حجم مناسب */
+        .bpw-from-bot .bpw-chat-bubble {
+            background: #f8f8f8 !important;
+            color: #333333 !important;
+            border-radius: 15px 15px 15px 5px !important;
+            border-right: 3px solid #cc164f !important;
+            font-size: 14px !important;
+            line-height: 1.5 !important;
+            padding: 12px 15px !important;
+            margin: 5px 0 !important;
+            max-width: 85% !important;
+        }
+
+        .bpw-from-user .bpw-chat-bubble {
+            background: #cc164f !important;
+            color: white !important;
+            border-radius: 15px 15px 5px 15px !important;
+            font-size: 14px !important;
+            line-height: 1.5 !important;
+            padding: 12px 15px !important;
+            margin: 5px 0 !important;
+            max-width: 85% !important;
+        }
+
+        /* الصور الرمزية */
+        .bpw-bot-avatar {
+            background: #cc164f !important;
+            border-radius: 10px !important;
+            width: 35px !important;
+            height: 35px !important;
+        }
+
+        /* منطقة الكتابة */
+        .bpw-composer {
+            background: #ffffff !important;
+            padding: 12px 20px !important;
+            border-top: 2px solid #ffe0e9 !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* حقل الإدخال */
+        .bpw-input {
+            background: #ffffff !important;
+            border: 2px solid #ffe0e9 !important;
+            border-radius: 25px !important;
+            padding: 12px 18px !important;
+            font-size: 14px !important;
+            min-height: 45px !important;
+        }
+
+        .bpw-input:focus {
+            border-color: #cc164f !important;
+        }
+
+        /* زر الإرسال */
+        .bpw-send-button {
+            background: #cc164f !important;
+            border-radius: 50% !important;
+            width: 45px !important;
+            height: 45px !important;
+        }
+
+        /* شعار Botpress */
+        .bpw-powered {
+            background: #ffffff !important;
+            padding: 8px !important;
+            border-top: 2px solid #ffe0e9 !important;
+            font-size: 12px !important;
+            color: #cc164f !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* شريط التمرير */
+        .bpw-chat-container ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .bpw-chat-container ::-webkit-scrollbar-track {
+            background: #fff0f5;
+        }
+
+        .bpw-chat-container ::-webkit-scrollbar-thumb {
+            background: #ffb3c6;
+            border-radius: 10px;
+        }
+
+        .bpw-chat-container ::-webkit-scrollbar-thumb:hover {
+            background: #cc164f;
+        }
+
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .app-container {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 10px 15px;
+            }
+            
+            .logo span {
+                font-size: 16px;
+            }
+            
+            .logo-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+            
+            .home-button {
+                padding: 8px 18px;
+                font-size: 14px;
+            }
+            
+            .bpw-header-title {
+                font-size: 1rem !important;
+            }
+            
+            .bpw-from-bot .bpw-chat-bubble,
+            .bpw-from-user .bpw-chat-bubble {
+                font-size: 13px !important;
+                padding: 10px 12px !important;
+            }
+        }
+    </style>
+    <!-- خط Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header علوي -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">⚕️</span>
+                <span>المساعد الطبي</span>
+            </div>
+            
+            <!-- زر العودة -->
+            <a href="home.html" class="home-button">
+                <span class="home-icon">🏠</span>
+                <span>العودة</span>
+            </a>
+        </div>
+        
+        <!-- حاوية البوت -->
+        <div id="botpress-container"></div>
+    </div>
+
+    <!-- سكريبتات البوت -->
+    <script src="https://cdn.botpress.cloud/webchat/v3.6/inject.js"></script>
+    <script src="https://files.bpcontent.cloud/2026/02/23/22/20260223220108-056IRHWK.js" defer></script>
+
+    <script>
+        // تهيئة البوت
+        window.botpressWebChat.init({
+            container: '#botpress-container',
+            hideWidget: true,
+            disableAnimations: false,
+            showPoweredBy: true,
+            enableReset: false,
+            enableTranscriptButton: false
+        });
+
+        // فتح البوت
+        window.botpressWebChat.sendEvent({ type: 'show' });
+    </script>
+</body>
+</html>

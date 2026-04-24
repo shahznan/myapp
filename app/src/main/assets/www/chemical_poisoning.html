@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التسمم الكيميائي - دليل الإسعافات الأولية في العراق</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f5f7fa;
+            color: #1e293b;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        :root {
+            --primary: #e63946;
+            --primary-dark: #d12b39;
+            --primary-light: #fbebec;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 24px rgba(230, 57, 70, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 999px;
+        }
+
+        /* الهيدر الأحمر */
+        .header {
+            background: var(--primary);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 20px rgba(230, 57, 70, 0.3);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .back-button {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            backdrop-filter: blur(4px);
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: white;
+            line-height: 1.3;
+        }
+
+        .logo-text p {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        /* زر الطوارئ العائم */
+        .emergency-float-btn {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 99;
+            animation: softPulse 2s infinite;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .emergency-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 30px -10px #dc2626, 0 0 0 3px rgba(255, 255, 255, 0.8);
+        }
+
+        .emergency-float-btn i {
+            font-size: 1.8rem;
+            margin-bottom: 3px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .emergency-float-btn span {
+            font-size: 0.9rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 2px 6px;
+            border-radius: 20px;
+            backdrop-filter: blur(5px);
+            line-height: 1.2;
+        }
+
+        @keyframes softPulse {
+            0% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+            50% { box-shadow: 0 20px 30px -5px #dc2626, 0 0 0 4px rgba(255, 255, 255, 0.8); }
+            100% { box-shadow: 0 15px 25px -8px rgba(220, 38, 38, 0.5), 0 0 0 2px rgba(255, 255, 255, 0.5); }
+        }
+
+        /* نافذة الطوارئ - مصغرة جداً */
+        .emergency-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 10px;
+        }
+
+        .emergency-modal-content {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            width: 100%;
+            max-width: 320px;
+            border-radius: 20px;
+            padding: 15px;
+            box-shadow: 0 20px 40px -10px rgba(220, 38, 38, 0.3), 0 0 0 2px #dc2626;
+            animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1.5px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .emergency-modal-header {
+            text-align: center;
+            color: #dc2626;
+            margin-bottom: 8px;
+        }
+
+        .emergency-modal-header i {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            filter: drop-shadow(0 3px 5px rgba(220, 38, 38, 0.2));
+            animation: shake 0.5s infinite alternate;
+        }
+
+        @keyframes shake {
+            from { transform: translateX(-2px); }
+            to { transform: translateX(2px); }
+        }
+
+        .emergency-modal-header h2 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2px;
+        }
+
+        .modal-note {
+            color: #334155;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            text-align: center;
+        }
+        
+        .modal-time {
+            color: #dc2626;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .modal-time i {
+            font-size: 0.8rem;
+        }
+
+        /* تعليمات الجهاز */
+        #deviceInstructions {
+            background: #f0f9ff;
+            border: 1px solid #0ea5e9;
+            border-radius: 10px;
+            padding: 8px;
+            margin: 8px 0;
+            font-size: 0.75rem;
+            display: none;
+        }
+
+        #deviceInstructions h5 {
+            color: #0369a1;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+        }
+
+        #deviceInstructions ul {
+            padding-right: 15px;
+            margin: 4px 0;
+        }
+
+        #deviceInstructions li {
+            margin-bottom: 2px;
+            color: #0c4a6e;
+            font-size: 0.7rem;
+        }
+
+        /* معلومات الطوارئ */
+        .emergency-info {
+            background: #fdf2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 8px;
+            margin: 8px 0;
+            text-align: right;
+            color: #991b1b;
+            font-size: 0.7rem;
+        }
+
+        .emergency-info h5 {
+            margin-bottom: 4px;
+            color: #dc2626;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.8rem;
+        }
+
+        .emergency-info ul {
+            padding-right: 12px;
+            margin-bottom: 0;
+        }
+
+        .emergency-info li {
+            margin-bottom: 2px;
+            font-size: 0.7rem;
+        }
+
+        /* أرقام الطوارئ المصغرة */
+        .mini-emergency-numbers {
+            background: #f8f9fa;
+            border: 1px solid var(--gray-200);
+            border-radius: 8px;
+            padding: 8px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .mini-emergency-numbers h5 {
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .mini-numbers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 4px;
+        }
+
+        .mini-number {
+            background: white;
+            padding: 4px;
+            border-radius: 4px;
+            border: 1px solid var(--gray-200);
+            text-align: center;
+            font-size: 0.7rem;
+        }
+
+        .mini-number .number {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .mini-number .description {
+            font-size: 0.6rem;
+            color: var(--gray-500);
+        }
+
+        /* أزرار النافذة */
+        .emergency-modal-actions {
+            display: flex;
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .emergency-call-btn {
+            background: linear-gradient(145deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            padding: 8px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            flex: 2;
+            transition: all 0.2s;
+            box-shadow: 0 3px 8px rgba(220, 38, 38, 0.2);
+            text-decoration: none;
+            border: 1px solid transparent;
+        }
+
+        .emergency-call-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(220, 38, 38, 0.3);
+            border-color: white;
+        }
+
+        .emergency-call-btn i {
+            font-size: 0.9rem;
+        }
+
+        .emergency-cancel-btn {
+            background: #f1f5f9;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+            padding: 8px 10px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex: 1;
+            transition: all 0.2s;
+        }
+
+        .emergency-cancel-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        /* باقي التنسيقات */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            flex: 1;
+            width: 100%;
+        }
+
+        .case-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            background: white;
+            border: 1px solid var(--gray-200);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .case-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .case-card.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .case-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+            transition: all 0.2s;
+        }
+
+        .case-card.active .case-icon {
+            background: white;
+            color: var(--primary);
+        }
+
+        .case-info h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--gray-800);
+            margin-bottom: 4px;
+        }
+
+        .case-info p {
+            font-size: 0.8rem;
+            color: var(--gray-500);
+        }
+
+        .case-card.active .case-info h3,
+        .case-card.active .case-info p {
+            color: white;
+        }
+
+        .tabs-wrapper {
+            margin-bottom: 24px;
+        }
+
+        .tabs-grid {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 15px 30px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--gray-600);
+            background: white;
+            border: 2px solid var(--gray-200);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.15s;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .tab i {
+            font-size: 1.3rem;
+            color: var(--gray-400);
+        }
+
+        .tab:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .tab:hover i {
+            color: var(--primary);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tab.active i {
+            color: white;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-md);
+            min-height: 400px;
+        }
+
+        .info-content {
+            width: 100%;
+            height: 100%;
+        }
+
+        .big-box {
+            width: 100%;
+            max-height: 450px;
+            overflow-y: auto;
+            padding-left: 5px;
+        }
+
+        .big-box::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .big-box::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+
+        .big-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 3px;
+        }
+
+        .big-box p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+
+        .big-box h3 {
+            color: var(--primary);
+            font-size: 20px;
+            margin: 20px 0 12px 0;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #ffebee;
+            font-weight: 700;
+        }
+
+        .big-box ul {
+            padding-right: 20px;
+            margin: 12px 0;
+        }
+
+        .big-box li {
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+            padding-right: 8px;
+            color: #444;
+        }
+
+        .big-box li strong {
+            color: #333;
+            font-weight: 700;
+        }
+
+        .text-highlight {
+            background: #fff5f5;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-right: 4px solid var(--primary);
+        }
+
+        .alert-message {
+            background: #e8f4ff;
+            padding: 16px;
+            border-radius: 12px;
+            margin: 20px 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            border-right: 4px solid #1976d2;
+        }
+
+        .alert-message i {
+            color: #1976d2;
+            font-size: 20px;
+            margin-top: 2px;
+        }
+
+        .alert-message p {
+            margin: 0;
+            font-size: 15px;
+            color: #1565c0;
+            font-weight: 500;
+        }
+
+        .footer {
+            border-top: 1px solid var(--gray-200);
+            padding: 24px 40px;
+            text-align: center;
+            color: var(--gray-500);
+            font-size: 0.9rem;
+            font-weight: 500;
+            background: white;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .case-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs-grid {
+                gap: 10px;
+            }
+            
+            .tab {
+                padding: 12px 20px;
+                font-size: 1rem;
+                min-width: 120px;
+            }
+            
+            .tab i {
+                font-size: 1.1rem;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            .emergency-float-btn {
+                bottom: 20px;
+                left: 20px;
+                width: 55px;
+                height: 55px;
+            }
+            
+            .emergency-float-btn i {
+                font-size: 1.5rem;
+                margin-bottom: 2px;
+            }
+            
+            .emergency-float-btn span {
+                font-size: 0.8rem;
+                padding: 1px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="header-right">
+                <a href="menu.html" class="back-button" title="العودة للصفحة الرئيسية">
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>دليل التسمم الكيميائي</h1>
+                        <p>معلومات مهمة للحالات الطارئة - جمهورية العراق</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="emergency-float-btn" onclick="openEmergencyModal()">
+        <i class="fas fa-phone-alt"></i>
+        <span>911</span>
+    </div>
+
+    <div id="emergencyModal" class="emergency-modal">
+        <div class="emergency-modal-content">
+            <div class="emergency-modal-header">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>طوارئ 911</h2>
+                <div class="modal-note">هل تريد الاتصال بالطوارئ؟</div>
+            </div>
+            
+            <div class="modal-time">
+                <i class="fas fa-clock"></i> الخدمة 24 ساعة
+            </div>
+            
+            <div id="deviceInstructions" class="device-instructions">
+                <!-- سيتم ملؤها بواسطة JavaScript -->
+            </div>
+            
+            <div class="emergency-info">
+                <h5><i class="fas fa-info-circle"></i> حالات الطوارئ:</h5>
+                <ul>
+                    <li>صعوبة التنفس أو فقدان الوعي</li>
+                    <li>تسمم كيميائي حاد</li>
+                    <li>ابتلاع مواد سامة</li>
+                </ul>
+            </div>
+
+            <div class="mini-emergency-numbers">
+                <h5><i class="fas fa-flag"></i> أرقام أخرى:</h5>
+                <div class="mini-numbers-grid">
+                    <div class="mini-number">
+                        <div class="number">104</div>
+                        <div class="description">إسعاف</div>
+                    </div>
+                    <div class="mini-number">
+                        <div class="number">115</div>
+                        <div class="description">دفاع مدني</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="emergency-modal-actions">
+                <a id="realEmergencyBtn" href="#" class="emergency-call-btn" onclick="makeRealEmergencyCall(event)">
+                    <i class="fas fa-phone-alt"></i>
+                    <span id="callButtonText">اتصال</span>
+                </a>
+                
+                <button class="emergency-cancel-btn" onclick="closeEmergencyModal()">
+                    إلغاء
+                </button>
+            </div>
+            
+            <p style="margin-top: 8px; font-size: 0.6rem; color: var(--gray-500); text-align: center;">
+                <i class="fas fa-shield-alt"></i> خدمة مجانية - العراق
+            </p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="case-grid">
+            <div class="case-card active" onclick="setCategory('cleaners', this)">
+                <div class="case-icon">
+                    <i class="fas fa-pump-soap"></i>
+                </div>
+                <div class="case-info">
+                    <h3>المنظفات</h3>
+                    <p>المواد الكيميائية المنزلية والمطهرات</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('pesticides', this)">
+                <div class="case-icon">
+                    <i class="fas fa-spider"></i>
+                </div>
+                <div class="case-info">
+                    <h3>المبيدات</h3>
+                    <p>المبيدات الحشرية والزراعية</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('gases', this)">
+                <div class="case-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <div class="case-info">
+                    <h3>الغازات السامة</h3>
+                    <p>أول أكسيد الكربون والكلور</p>
+                </div>
+            </div>
+            
+            <div class="case-card" onclick="setCategory('petroleum', this)">
+                <div class="case-icon">
+                    <i class="fas fa-gas-pump"></i>
+                </div>
+                <div class="case-info">
+                    <h3>النفط ومشتقاته</h3>
+                    <p>البنزين والكيروسين والديزل</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tabs-wrapper">
+            <div class="tabs-grid">
+                <button class="tab active" onclick="setTab('definition', this)">
+                    <i class="fas fa-info-circle"></i>
+                    تعريف
+                </button>
+                <button class="tab" onclick="setTab('symptoms', this)">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    الأعراض
+                </button>
+                <button class="tab" onclick="setTab('emergency', this)">
+                    <i class="fas fa-ambulance"></i>
+                    الطوارئ
+                </button>
+                <button class="tab" onclick="setTab('firstAid', this)">
+                    <i class="fas fa-hands-helping"></i>
+                    الإسعافات
+                </button>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <div class="info-content">
+                <div class="big-box" id="content-text">
+                    <!-- المحتوى الديناميكي سيتم تحميله هنا -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>© 2024 دليل التسمم الكيميائي - جمهورية العراق | للأغراض التعليمية</p>
+        <p>وزارة الصحة العراقية - مديرية الصحة العامة</p>
+    </footer>
+
+    <script>
+        const chemicalData = {
+            cleaners: {
+                title: "التسمم بالمنظفات",
+                subtitle: "المواد الكيميائية المنزلية والمطهرات",
+                labelDef: "تعريف التسمم بالمنظفات",
+                content: {
+                    definition: `
+                        <p>التسمم بالمنظفات هو حالة طارئة تحدث عند ابتلاع أو استنشاق أو ملامسة مواد التنظيف المنزلية الكيميائية. تشمل المبيضات، المنظفات السائلة، مساحيق الغسيل، والمطهرات.</p>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>تحذير: لا تخلط أبداً بين المبيض (الكلور) والأمونيا - ينتج غاز الكلورامين السام!</span>
+                        </div>
+                        <p style="color: var(--primary); font-weight: 700;">معظم حالات التسمم بالمنظفات تحدث بين الأطفال تحت سن 5 سنوات بسبب الفضول وعدم الإدراك.</p>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: var(--primary);"><i class="fas fa-lightbulb"></i> معلومات مهمة:</h3>
+                            <ul>
+                                <li>أكثر المنظفات خطورة: المبيضات، منظفات الأفران، مزيلات الصدأ</li>
+                                <li>تخزين آمن: أبعد المنظفات عن متناول الأطفال في خزانات مرتفعة ومقفلة</li>
+                                <li>لا تستخدم أبداً عبوات المشروبات لحفظ المنظفات</li>
+                            </ul>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3 style="color: var(--primary);">أعراض التسمم بالمنظفات:</h3>
+                        <ul>
+                            <li>ألم شديد وحرقة في الفم والحلق</li>
+                            <li>صعوبة في البلع والتنفس</li>
+                            <li>تورم الشفاه واللسان والحلق</li>
+                            <li>غثيان وتقيؤ (قد يحتوي على دم)</li>
+                            <li>ألم شديد في المعدة والبطن</li>
+                            <li>تغير في الصوت أو البحة</li>
+                            <li>حروق كيميائية حول الفم</li>
+                            <li>ضعف عام ودوخة</li>
+                        </ul>
+                        <div class="warning-note" style="background: linear-gradient(135deg, #fef5e7, #fdebd0); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: #f39c12; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>الأطفال هم الأكثر عرضة للتسمم بالمنظفات بسبب فضولهم الطبيعي</span>
+                        </div>
+                    `,
+                    emergency:  `
+                        <h3 style="color: var(--primary);">متى تتصل بالطوارئ (911 أو 104):</h3>
+                        <ul>
+                            <li>إذا كان المصاب فاقداً للوعي أو لا يتنفس</li>
+                            <li>إذا كانت الأعراض شديدة (صعوبة تنفس، ألم مبرح)</li>
+                            <li>إذا ابتلع الطفل كمية كبيرة من المنظف</li>
+                            <li>إذا كان المنظف يحتوي على مواد كاوية مثل المبيض</li>
+                            <li>إذا ظهرت علامات الحروق الكيميائية</li>
+                            <li>إذا كان المصاب يعاني من أمراض مزمنة (قلب، رئة)</li>
+                        </ul>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>اتصل فوراً بـ 911 أو 104 (الإسعاف) في أي حالة تسمم خطيرة</span>
+                        </div>
+                    `,
+                    firstAid: `
+                        <h3 style="color: var(--primary);">خطوات الإسعافات الأولية:</h3>
+                        <ol>
+                            <li><strong style="color: var(--primary);">لا تحاول إحداث القيء للمصاب أبداً</strong></li>
+                            <li>أعطِ المصاب كوباً من الماء أو الحليب لتخفيف المادة (إذا كان واعياً)</li>
+                            <li>إذا كان التلوث عن طريق الجلد، انزع الملابس الملوثة واغسل بالماء الجاري 15 دقيقة</li>
+                            <li>إذا وصلت للعين، اغسل بماء جاري لمدة 20 دقيقة مع إبقاء الجفن مفتوحاً</li>
+                            <li>إذا كان عن طريق الاستنشاق، انقل المصاب لهواء نقي</li>
+                            <li>حافظ على المصاب دافئاً وهادئاً</li>
+                            <li>اتصل بمركز مكافحة السموم أو الطوارئ للحصول على إرشادات</li>
+                        </ol>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #f39c12;"><i class="fas fa-ban"></i> ممنوعات في حالة التسمم:</h3>
+                            <ul>
+                                <li>لا تعطِ أي أدوية أو علاجات منزلية</li>
+                                <li>لا تحاول تحييد المادة الكيميائية</li>
+                                <li>لا تعطِ المشروبات الغازية</li>
+                                <li>لا تضع أي شيء في فم شخص فاقد للوعي</li>
+                            </ul>
+                        </div>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #27ae60;"><i class="fas fa-shield-alt"></i> نصائح الوقاية:</h3>
+                            <ul>
+                                <li>خزن المنظفات في أماكن مرتفعة ومقفلة</li>
+                                <li>لا تخلط أبداً بين المواد الكيميائية المختلفة</li>
+                                <li>اقرأ تعليمات الاستخدام والتحذيرات</li>
+                                <li>ارتدِ قفازات ونظارات وقاية عند استخدام المنظفات القوية</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            },
+            pesticides: {
+                title: "التسمم بالمبيدات",
+                subtitle: "المبيدات الحشرية والزراعية",
+                labelDef: "تعريف التسمم بالمبيدات",
+                content: {
+                    definition: `
+                        <p>التسمم بالمبيدات الحشرية يحدث عند التعرض للمواد الكيميائية المصممة لقتل الحشرات والقوارض. يمكن أن يحدث التسمم عن طريق الاستنشاق، الابتلاع، أو الامتصاص عبر الجلد.</p>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>تحذير: المبيدات الفوسفاتية العضوية شديدة السمية وتؤثر على الجهاز العصبي!</span>
+                        </div>
+                        <p style="color: var(--primary); font-weight: 700;">غالبية حالات التسمم تحدث بين العمال الزراعيين أو بسبب سوء التخزين في المنازل.</p>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: var(--primary);"><i class="fas fa-lightbulb"></i> أنواع المبيدات الخطرة:</h3>
+                            <ul>
+                                <li>الفوسفاتية العضوية (مثل الباراثيون، الملاثيون)</li>
+                                <li>الكربامات (مثل الكاربريل، الكارباريل)</li>
+                                <li>الكلورينية العضوية (مثل DDT - محظور في العراق)</li>
+                                <li>البيريثرويدات (أقل سمية ولكنها خطيرة)</li>
+                            </ul>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3 style="color: var(--primary);">أعراض التسمم بالمبيدات:</h3>
+                        <ul>
+                            <li>صداع ودوخة وضعف عام</li>
+                            <li>غثيان وتقيؤ وإسهال</li>
+                            <li>تعرق غزير وسيلان اللعاب والدموع</li>
+                            <li>صعوبة في التنفس وآلام صدرية</li>
+                            <li>تشنجات عضلية ورعشة في الأطراف</li>
+                            <li>تشوش الرؤية وتضيق البؤبؤ</li>
+                            <li>آلام في البطن وإسهال</li>
+                            <li>فقدان الوعي في الحالات الشديدة</li>
+                        </ul>
+                        <div class="warning-note" style="background: linear-gradient(135deg, #fef5e7, #fdebd0); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: #f39c12; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>تظهر أعراض التسمم بالمبيدات الفوسفاتية خلال دقائق إلى ساعات</span>
+                        </div>
+                    `,
+                    emergency:  `
+                        <h3 style="color: var(--primary);">متى تتصل بالطوارئ فوراً (911 أو 104):</h3>
+                        <ul>
+                            <li>إذا ظهرت أعراض عصبية (تشنجات، رعشة)</li>
+                            <li>إذا كان هناك صعوبة شديدة في التنفس</li>
+                            <li>إذا فقد المصاب الوعي</li>
+                            <li>إذا ابتلع الطفل أي كمية من المبيد</li>
+                            <li>إذا كانت الأعراض تتفاقم بسرعة</li>
+                            <li>إذا كان المصاب يعمل في مجال الزراعة أو الرش</li>
+                        </ul>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>خذ عبوة المبيد معك إلى المستشفى - مهم للعلاج المناسب</span>
+                        </div>
+                    `,
+                    firstAid: `
+                        <h3 style="color: var(--primary);">خطوات الإسعافات الأولية:</h3>
+                        <ol>
+                            <li><strong style="color: var(--primary);">أبعد المصاب عن مصدر التلوث فوراً</strong></li>
+                            <li>إذا كان عن طريق الاستنشاق، انقل المصاب إلى مكان جيد التهوية</li>
+                            <li>إذا كان عن طريق الجلد، انزع الملابس الملوثة واغسل الجلد بالماء والصابون</li>
+                            <li>إذا كان عن طريق العين، اغسل بماء جاري لمدة 15 دقيقة</li>
+                            <li>إذا كان عن طريق الفم ولا يوجد قيء تلقائي، لا تحفز القيء</li>
+                            <li>حافظ على مجرى التنفس مفتوحاً إذا كان المصاب فاقداً للوعي</li>
+                            <li>اتصل بمركز مكافحة السموم أو الطوارئ فوراً (911)</li>
+                        </ol>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #f39c12;"><i class="fas fa-user-md"></i> علاج المستشفى:</h3>
+                            <ul>
+                                <li>يتم في المستشفى بإعطاء الأتروبين (للمبيدات الفوسفاتية)</li>
+                                <li>قد يحتاج المصاب إلى أكسجين أو تنفس صناعي</li>
+                                <li>يتم غسيل المعدة في حالات الابتلاع</li>
+                                <li>المتابعة في العناية المركزة للحالات الشديدة</li>
+                            </ul>
+                        </div>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #27ae60;"><i class="fas fa-shield-alt"></i> نصائح الوقاية:</h3>
+                            <ul>
+                                <li>ارتدِ ملابس واقية وقفازات عند استخدام المبيدات</li>
+                                <li>لا تأكل أو تشرب أثناء الرش</li>
+                                <li>اغسل يديك ووجهك جيداً بعد الاستخدام</li>
+                                <li>خزن المبيدات في عبواتها الأصلية بعيداً عن الطعام</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            },
+            gases: {
+                title: "التسمم بالغازات",
+                subtitle: "الغازات والأبخرة السامة",
+                labelDef: "تعريف التسمم بالغازات",
+                content: {
+                    definition: `
+                        <p>التسمم بالغازات السامة يحدث عند استنشاق غازات ضارة مثل أول أكسيد الكربون، الكلور، الأمونيا، أو أبخرة المواد الكيميائية. تعمل هذه الغازات على منع وصول الأكسجين للخلايا أو تسبب تهيجاً شديداً للجهاز التنفسي.</p>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>تحذير: أول أكسيد الكربون غاز عديم اللون والرائحة - قاتل صامت!</span>
+                        </div>
+                        <p style="color: var(--primary); font-weight: 700;">ينتج أول أكسيد الكربون من الاحتراق غير الكامل للوقود (سخانات، مواقد، سيارات).</p>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: var(--primary);"><i class="fas fa-lightbulb"></i> مصادر الغازات السامة في العراق:</h3>
+                            <ul>
+                                <li>سخانات الغاز المنزلية غير الصالحة</li>
+                                <li>مواقد الفحم أو الحطب في الأماكن المغلقة</li>
+                                <li>مولدات الكهرباء داخل المنازل</li>
+                                <li>سيارات في كراجات مغلقة</li>
+                                <li>حرائق المواد البلاستيكية</li>
+                            </ul>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3 style="color: var(--primary);">أعراض التسمم بالغازات:</h3>
+                        <ul>
+                            <li>صداع ودوخة وضعف عام</li>
+                            <li>غثيان وتقيؤ وإحساس بالإعياء</li>
+                            <li>صعوبة في التنفس وسعال</li>
+                            <li>ألم في الصدر وخفقان القلب</li>
+                            <li>تشوش الرؤية وطنين الأذن</li>
+                            <li>زرقة في الشفاه والأطراف</li>
+                            <li>تشنجات وفقدان الوعي</li>
+                            <li>السكتة القلبية والتنفسية</li>
+                        </ul>
+                        <div class="warning-note" style="background: linear-gradient(135deg, #fef5e7, #fdebd0); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: #f39c12; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>أول أكسيد الكربون يسبب أعراضاً تشبه الإنفلونزا ولكن بدون حرارة</span>
+                        </div>
+                    `,
+                    emergency:  `
+                        <h3 style="color: var(--primary);">متى تتصل بالطوارئ فوراً (911 أو 115):</h3>
+                        <ul>
+                            <li>إذا وجدت شخصاً فاقداً للوعي في مكان مغلق</li>
+                            <li>إذا كان هناك صعوبة شديدة في التنفس</li>
+                            <li>إذا كانت هناك رائحة غاز قوية</li>
+                            <li>إذا ظهرت أعراض التسمم بأول أكسيد الكربون</li>
+                            <li>إذا كان هناك أكثر من شخص يعاني من أعراض متشابهة</li>
+                            <li>في حالة تسرب الغاز أو انفجار</li>
+                        </ul>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>اتصل بـ 115 (الدفاع المدني) في حالات تسرب الغاز والحرائق</span>
+                        </div>
+                    `,
+                    firstAid: `
+                        <h3 style="color: var(--primary);">خطوات الإسعافات الأولية:</h3>
+                        <ol>
+                            <li><strong style="color: var(--primary);">لا تدخل منطقة الخطروحدك - اطلب المساعدة أولاً (911 أو 115)</strong></li>
+                            <li>أبعد المصاب عن مصدر الغاز بأسرع وقت ممكن</li>
+                            <li>انقل المصاب إلى مكان جيد التهوية وهواء نقي</li>
+                            <li>افحص التنفس والنبض - أجرِ الإنعاش القلبي الرئوي إذا لزم</li>
+                            <li>أعطِ الأكسجين إذا كان متوفراً</li>
+                            <li>حافظ على دفء المصاب</li>
+                            <li>افتح النوافذ والأبواب لتهوية المكان</li>
+                            <li>اتصل بالطوارئ فوراً (911 أو 115 للدفاع المدني)</li>
+                        </ol>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #f39c12;"><i class="fas fa-shield-alt"></i> الوقاية من تسمم الغازات:</h3>
+                            <ul>
+                                <li>افحص سخانات الماء والغاز بانتظام</li>
+                                <li>لا تشغل المولدات الكهربائية داخل المنزل</li>
+                                <li>ثبت كاشف أول أكسيد الكربون في المنزل</li>
+                                <li>تأكد من تهوية الأماكن المغلقة جيداً</li>
+                                <li>لا تترك السيارة تعمل في كراج مغلق</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            },
+            petroleum: {
+                title: "التسمم بالنفط",
+                subtitle: "النفط ومشتقاته البترولية",
+                labelDef: "تعريف التسمم بالنفط",
+                content: {
+                    definition: `
+                        <p>التسمم بالنفط ومشتقاته يشمل البنزين، الكيروسين، الديزل، والزيوت المعدنية. يمكن أن يحدث التسمم عن طريق الابتلاع، الاستنشاق، أو الامتصاص عبر الجلد. الابتلاع هو الأخطر لأنه قد يؤدي للالتهاب الرئوي الكيميائي.</p>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <span>تحذير: لا تحاول إحداث القيء أبداً في حالات ابتلاع مشتقات النفط!</span>
+                        </div>
+                        <p style="color: var(--primary); font-weight: 700;">غالباً ما تحدث حالات التسمم عند الأطفال بسبب تخزين الوقود في عبوات مشروبات، أو عند العمال في محطات الوقود.</p>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: var(--primary);"><i class="fas fa-lightbulb"></i> منتجات النفط الخطرة:</h3>
+                            <ul>
+                                <li>البنزين (الجازولين) - شديد السمية والاشتعال</li>
+                                <li>الكيروسين (الكاز) - يستخدم في السخانات والإضاءة</li>
+                                <li>الديزل (السولار) - أقل سمية ولكن خطير</li>
+                                <li>الزيوت المعدنية - تسبب الالتهاب الرئوي</li>
+                                <li>مذيبات الطلاء والدهانات</li>
+                            </ul>
+                        </div>
+                    `,
+                    symptoms: `
+                        <h3 style="color: var(--primary);">أعراض التسمم بالنفط:</h3>
+                        <ul>
+                            <li>رائحة نفط من الفم والملابس</li>
+                            <li>حرقة في الفم والحلق والمريء</li>
+                            <li>غثيان وتقيؤ (قد يحتوي على دم)</li>
+                            <li>ألم في البطن وإسهال</li>
+                            <li>صعوبة في التنفس وسعال</li>
+                            <li>دوخة وصداع ونعاس</li>
+                            <li>ضعف وتشنجات عضلية</li>
+                            <li>فقدان الوعي والغيبوبة</li>
+                            <li>التهاب رئوي كيميائي (إذا دخل للرئتين)</li>
+                        </ul>
+                        <div class="warning-note" style="background: linear-gradient(135deg, #fef5e7, #fdebd0); border: 2px solid #f39c12; border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: #f39c12; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>الالتهاب الرئوي الكيميائي قد يتأخر ظهوره 6-24 ساعة بعد الابتلاع</span>
+                        </div>
+                    `,
+                    emergency:  `
+                        <h3 style="color: var(--primary);">متى تتصل بالطوارئ فوراً (911 أو 104):</h3>
+                        <ul>
+                            <li>إذا ابتلع أي كمية من مشتقات النفط</li>
+                            <li>إذا ظهرت أعراض صعوبة التنفس أو السعال</li>
+                            <li>إذا فقد المصاب الوعي</li>
+                            <li>إذا كانت الكمية المبتلعة كبيرة</li>
+                            <li>إذا كان المصاب طفلاً أو مسناً</li>
+                            <li>إذا كانت هناك علامات التهاب رئوي</li>
+                        </ul>
+                        <div class="important-note" style="background: linear-gradient(135deg, #fee, #fdd); border: 2px solid var(--primary); border-radius: 10px; padding: 12px; margin: 15px 0; text-align: center; font-weight: 700; color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>أخبر الطوارئ بنوع المنتج النفطي المبتلع - مهم للعلاج</span>
+                        </div>
+                    `,
+                    firstAid: `
+                        <h3 style="color: var(--primary);">خطوات الإسعافات الأولية:</h3>
+                        <ol>
+                            <li><strong style="color: var(--primary);">أبعد المصاب عن مصدر الخطر فوراً</strong></li>
+                            <li>إذا كان عن طريق الاستنشاق، انقل المصاب لهواء نقي</li>
+                            <li>إذا كان عن طريق الجلد، انزع الملابس الملوثة واغسل بالماء والصابون</li>
+                            <li>إذا كان عن طريق العين، اغسل بماء جاري لمدة 20 دقيقة</li>
+                            <li><strong style="color: var(--primary);">إذا كان عن طريق البلع: لا تعطِ أي شيء عن طريق الفم، لا تحفز القيء</strong></li>
+                            <li>حافظ على مجرى التنفس مفتوحاً</li>
+                            <li>إذا كان المصاب واعياً، اجعله يجلس منتصباً لتقليل خطر الاستنشاق</li>
+                            <li>اتصل بالطوارئ فوراً (911 أو 104 للإسعاف)</li>
+                        </ol>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #f39c12;"><i class="fas fa-hospital"></i> العلاج في المستشفى:</h3>
+                            <ul>
+                                <li>مراقبة تنفسية مشددة لمدة 24 ساعة</li>
+                                <li>أشعة سينية على الصدر</li>
+                                <li>أكسجين أو تنفس صناعي إذا لزم</li>
+                                <li>مضادات حيوية للوقاية من الالتهاب الرئوي</li>
+                                <li>علاج داعم حسب الأعراض</li>
+                            </ul>
+                        </div>
+                        <div class="info-container" style="margin: 20px 0; padding: 15px; background: white; border-radius: 12px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);">
+                            <h3 style="color: #27ae60;"><i class="fas fa-shield-alt"></i> نصائح الوقاية:</h3>
+                            <ul>
+                                <li>خزن وقود السيارات في حاويات آمنة معلمة</li>
+                                <li>لا تشفط البنزين بالفم أبداً</li>
+                                <li>ارتدِ قفازات ونظارات وقاية عند التعامل مع الوقود</li>
+                                <li>لا تخزن الوقود في المنزل أو قريباً من مصادر الحرارة</li>
+                            </ul>
+                        </div>
+                    `
+                }
+            }
+        };
+
+        let currentCategory = 'cleaners';
+        let currentTab = 'definition';
+
+        window.onload = function() {
+            renderContent();
+        };
+
+        function openEmergencyModal() {
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            const deviceInstructions = document.getElementById('deviceInstructions');
+            const callButton = document.getElementById('realEmergencyBtn');
+            const callButtonText = document.getElementById('callButtonText');
+            
+            if (isMobile) {
+                deviceInstructions.innerHTML = `
+                    <h5><i class="fas fa-mobile-alt"></i> تعليمات:</h5>
+                    <ul>
+                        <li>اضغط "اتصال" عند ظهور الرقم 911</li>
+                        <li>اشرح الموقع والحالة بوضوح</li>
+                    </ul>
+                `;
+                callButtonText.textContent = 'اتصال';
+                callButton.href = 'tel:911';
+            } else {
+                deviceInstructions.innerHTML = `
+                    <h5><i class="fas fa-desktop"></i> للحاسوب:</h5>
+                    <ul>
+                        <li>استخدم هاتفك للاتصال بـ 911</li>
+                    </ul>
+                `;
+                callButtonText.textContent = 'تعليمات';
+                callButton.href = '#';
+            }
+            
+            deviceInstructions.style.display = 'block';
+            document.getElementById('emergencyModal').style.display = 'flex';
+        }
+
+        function closeEmergencyModal() {
+            document.getElementById('emergencyModal').style.display = 'none';
+        }
+
+        function makeRealEmergencyCall(event) {
+            if (event) event.preventDefault();
+            
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                window.location.href = 'tel:911';
+                setTimeout(() => {
+                    closeEmergencyModal();
+                }, 500);
+            } else {
+                alert('📞 استخدم هاتفك للاتصال بـ 911');
+                closeEmergencyModal();
+            }
+        }
+
+        document.getElementById('emergencyModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeEmergencyModal();
+            }
+        });
+
+        function setCategory(catKey, element) {
+            currentCategory = catKey;
+            
+            document.querySelectorAll('.case-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            currentTab = 'definition';
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelectorAll('.tab')[0].classList.add('active');
+            
+            renderContent();
+        }
+
+        function setTab(tabKey, element) {
+            currentTab = tabKey;
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            element.classList.add('active');
+            
+            renderContent();
+        }
+
+        function renderContent() {
+            const data = chemicalData[currentCategory];
+            const contentDiv = document.getElementById('content-text');
+
+            if (!data || !contentDiv) return;
+
+            contentDiv.classList.remove('fade-in');
+            void contentDiv.offsetWidth;
+            
+            if (data.content && data.content[currentTab]) {
+                contentDiv.innerHTML = data.content[currentTab];
+            } else {
+                contentDiv.innerHTML = '<p>المحتوى غير متاح حالياً</p>';
+            }
+            
+            contentDiv.classList.add('fade-in');
+            contentDiv.scrollTop = 0;
+        }
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeOut {
+                from { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                to { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(15px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+            
+            .fade-in {
+                animation: fadeIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
